@@ -1,0 +1,1235 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Grazing Collisions Give 3D Soft-Potential Gases Uniform Entropy Production Without Chaos},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title[Grazing Collisions and Soft-Potential Entropy Production]{Grazing Collisions Give 3D Soft-Potential Gases Uniform Entropy Production Without Chaos}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q20; Secondary 82C40, 82C22, 60K35}
+\keywords{Kac's program, non-cutoff Boltzmann equation, Landau equation, Coulomb potential, soft potentials, entropy production, logarithmic Sobolev inequality, quantitative relaxation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25835521}{December 31, 2026, 14:05 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/RFPLW.VLTFK}{mathpreprints.org/RFPLW.VLTFK}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove uniform-in-$N$ entropy-production inequalities and quantitative entropic relaxation rates for three-dimensional $N$-particle non-cutoff Boltzmann and Landau systems with soft potentials, without propagation of chaos, $L^\infty$ bounds, lower bounds, or Fisher information, and we prove that both fail for cutoff soft potentials. On the three-particle Boltzmann sphere $\mathcal S_3$, an elementary small-angle averaging, divided-difference sublevel, and Rothaus argument gives $H(G)\le C_1\log(1+\mathcal D_0(G))+C_2$ and $H(G)\le C_3\mathcal D_0(G)$ (including a tight three-particle Landau logarithmic Sobolev inequality) for all non-cutoff kernels $b(\cos\theta)\ge b_1\theta^{-2-\nu}$ ($0<\nu<2$) and Landau diffusion. Combined with a weighted sphere inequality for triples, this yields zero-$1/N$, uniform-in-$N$ static entropy-production bounds on $\mathcal S_N$ ($N\ge3$) for non-cutoff Boltzmann ($-4\le\gamma\le0$, $0<\nu<2$) and Landau ($-3\le\gamma\le0$, including Coulomb $\gamma=-3$). Passing to $N=\infty$ via a convolution-convexity estimate gives a static nonlinear Villani--Cercignani inequality on $\mathbb{R}^3$ with entropy-cap-independent constants and no smoothness, lower-bound, $L^\infty$, or Fisher-information assumptions. Dynamically, for $-2\le\gamma\le0$, pointwise 3D Povzner bounds on $\mathcal S_N$ give uniform-in-$N$ polynomial relaxation of every order for non-cutoff Boltzmann ($0<\nu<2$, under weak angular integrability) and Landau from weighted-entropy and moment data, while a pointwise Gaussian Lyapunov bound at $a=\frac{1}{2000}$ gives uniform-in-$N$ stretched-exponential relaxation $\exp(-c_\gamma t^{\frac{2}{4+|\gamma|}})$ for $N$-particle Landau. Conversely, for any cutoff soft potential ($-3<\gamma<0$, $b\in L^1$), we construct symmetric densities $F_N(0)\le\mathrm e^N$ with equilibrium-converging one-particle marginals and moments (polynomial of every fixed order, and Gaussian with $0<a\le\frac14$) and uniformly bounded polynomial weighted entropies whose entropy production is $O(R^\gamma)$ and whose relative entropy per particle stays at least $\frac12\mathrm e^{-C_\gamma R^\gamma t}-\varepsilon$ for all $t\ge0$.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/RFPLW.VLTFK}{mathpreprints.org/RFPLW.VLTFK} and \href{https://github.com/david44hello/paper_soft_potential_boltzmann_landau/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-31, 14:05 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25835521}{doi:10.5281/zenodo.25835521} (latest \href{https://doi.org/10.5281/zenodo.25835520}{25835520}) \textperiodcentered{} \href{https://github.com/david44hello/paper_soft_potential_boltzmann_landau/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_soft_potential_boltzmann_landau/tree/main/lean}}
+\setcounter{footnote}{2}
+
+
+\section{Introduction and main results}\label{sec:intro}
+
+A central open problem in Kac's program for kinetic theory is to establish \emph{uniform-in-$N$} quantitative entropic relaxation for $N$-particle Boltzmann and Landau systems with \emph{soft potentials} ($\gamma<0$), without assuming propagation of chaos, $L^\infty$ bounds on the one-particle marginals, lower bounds, or Fisher information. Even at the static single-time level, two sharp obstructions have long blocked progress:
+\begin{enumerate}
+\item For soft potentials $\gamma<0$, the collision rate $|v_i-v_j|^\gamma$ degenerates at high relative velocity. On the Boltzmann sphere $\mathcal S_N=\{V\in(\R^3)^N:\sum v_i=0,\ \sum|v_i|^2=3N\}$, standard fixed-particle entropy-production inequalities lose a factor $e_t^{|\gamma|/2}$ on triples of internal energy $e_t$, which destroys $N$-uniformity on the fast-particle tail unless the high-energy entropy is controlled by a strictly sublinear (logarithmic) function of the entropy production.
+\item For \emph{cutoff} soft potentials ($-3<\gamma<0$, integrable $b$), high-energy particles collide at arbitrarily small rate $|v_i-v_j|^\gamma\sim R^\gamma$. Without an $L^\infty$ bound on the marginal or chaos, entropy can be trapped on rare high-energy spikes where collisions essentially switch off.
+\end{enumerate}
+
+This paper resolves both sides of this dichotomy by self-contained methods centered on an elementary three-particle subelliptic argument. We prove that the grazing singularity of the \emph{non-cutoff} Boltzmann kernel ($0<\nu<2$)---and its grazing limit, the \emph{Landau} diffusion---completely overcomes the soft-potential degeneracy at the $N$-particle level, yielding uniform-in-$N$ static entropy-production inequalities across the full physical ranges (including Coulomb Landau $\gamma=-3$ and very soft Boltzmann potentials down to $\gamma=-4$), uniform-in-$N$ quantitative dynamic relaxation rates for all $-2\le\gamma\le0$ (polynomial of every order for non-cutoff Boltzmann under \eqref{eq:b-weak-int} and Landau from weighted-entropy and moment data, and stretched exponential $\exp(-c_\gamma t^{\frac{2}{4+|\gamma|}})$ for $N$-particle Landau), and a static nonlinear Villani--Cercignani inequality on $\R^3$ for \emph{every} measurable density of finite entropy with entropy-cap-independent constants and no smoothness, lower-bound, $L^\infty$, or Fisher-information assumptions. Conversely, we prove that for \emph{cutoff} soft potentials ($-3<\gamma<0$), both uniform-in-$N$ static entropy-production coercivity and uniform-in-$N$ dynamic relaxation fail completely---even qualitatively---along sequences with equilibrium-converging one-particle marginals and moments and uniformly bounded weighted entropies.
+
+\subsection{Summary of main contributions}
+Let $\mathcal S_N=\{V=(v_1,\dots,v_N)\in(\R^3)^N:\sum_{i=1}^Nv_i=0,\ \sum_{i=1}^N|v_i|^2=3N\}$ carry its uniform probability measure $\pi_N$, let $h(F):=\frac1N\int_{\mathcal S_N}F\log F\dd\pi_N$ be the relative entropy per particle, and let $M(v)=(2\pi)^{-3/2}\mathrm e^{-|v|^2/2}$. For $k>1$, $\beta\in(0,2]$, $a>0$, recall $\eta(x):=x\log x-x+1\ge0$ and the moments and weighted entropies
+\[
+M_{2k}(F):=\E_F[|v_1|^{2k}],\qquad u_k(F):=\frac1N\int_{\mathcal S_N}\eta(F)\Bigl(1+\frac1N\sum_{i=1}^N|v_i|^{2k}\Bigr)\dd\pi_N,
+\]
+\[
+E_{\beta,a}(F):=\E_F[\mathrm e^{a|v_1|^\beta}],\qquad u_{\beta,a}(F):=\frac1N\int_{\mathcal S_N}\eta(F)\Bigl(\frac1N\sum_{i=1}^N\mathrm e^{a|v_i|^\beta}\Bigr)\dd\pi_N.
+\]
+Our four main results are:
+
+\begin{itemize}
+\item \textbf{Elementary subelliptic logarithmic bound and tight Landau LSI on $\mathcal S_3$ (Theorem~\ref{thm:subelliptic-S3}, Corollary~\ref{cor:triple-soft}).} For three particles on $\mathcal S_3$, writing $\mathcal D_0$ for either the non-cutoff Boltzmann entropy production $\mathcal D_{\mathrm B,0}$ (assuming $b(\cos\theta)\ge b_1\theta^{-2-\nu}$ on $(0,\theta_0]$ for any $0<\nu<2$) or the Landau entropy production $\mathcal D_{\mathrm L,0}$, both satisfy
+\[
+H(G)\le C_1\log\bigl(1+\mathcal D_0(G)\bigr)+C_2\qquad\text{and}\qquad H(G)\le C_3\,\mathcal D_0(G).
+\]
+In particular, $\mathcal D_{\mathrm L,0}$ satisfies a tight logarithmic Sobolev inequality on $\mathcal S_3$. The proof uses no microlocal analysis or fractional Sobolev embedding: it combines an exact small-angle $SO(3)$ cap-density calculation, an elementary divided-difference 1D sublevel lemma, quantitative inverse-function spreading along a 10-step alternating collision walk, and Rothaus's lemma. Under affine rescaling to any triple $t$ of internal energy $e_t>0$, the logarithmic bound absorbs the soft-potential factor $(2e_t)^{|\gamma|/2}$ into an additive $\frac{|\gamma|C_1}{2}\log(2e_t+1)$ term.
+
+\item \textbf{Uniform-in-$N$ static entropy-production inequalities for $-4\le\gamma\le0$ Boltzmann and $-3\le\gamma\le0$ Landau, including Coulomb $\gamma=-3$ (Proposition~\ref{prop:static-master}, Theorem~\ref{thm:static-N}, Corollary~\ref{cor:rousset-villani}).} Combining the three-particle bounds of Section~\ref{sec:subelliptic} with a self-contained weighted sphere inequality for triples (Lemma~\ref{lem:weight-3d}) and a fast/slow entropy decomposition yields, for all $N\ge3$ and every symmetric density $F$ of finite entropy on $\mathcal S_N$, \emph{zero-$1/N$} uniform-in-$N$ entropy-production bounds:
+\begin{align*}
+D_\gamma(F)&\ge c_{k,\gamma,b}\,\frac{h(F)^{1+\frac{1+|\gamma|/2}{k-1}}}{\bigl(u_k(F)+M_{2k}(F)\bigr)^{\frac{1+|\gamma|/2}{k-1}}},\\
+D_\gamma(F)&\ge c_{\gamma,b}\,\frac{h(F)}{\Bigl(1+\frac2a\log\frac{C_{\beta,a,\gamma,b}\,(u_{\beta,a}(F)+E_{\beta,a}(F))}{h(F)}\Bigr)^{\frac{2+|\gamma|}{\beta}}},
+\end{align*}
+(interpreting the right-hand sides as $0$ at $h(F)=0$), together with the parallel bounds replacing $u_k+M_{2k}$ by $(1+K)M_{2k}$ when $F\le\mathrm e^{KN}$. Applying the weighted sphere inequality directly on $\mathcal S_N$ yields the unconditional lower bound $D_\gamma(F)\ge c_{\gamma,b}N^{-(1+|\gamma|/2)}h(F)$ for $-4\le\gamma\le0$ (non-cutoff Boltzmann) and $-3\le\gamma\le0$ (Landau), matching the formal exponent of Villani's cutoff scaling \cite{Vi03,Ro14}.
+
+\item \textbf{Static nonlinear Villani--Cercignani inequality with entropy-cap-independent constants (Theorem~\ref{thm:nonlinear-static}, Corollary~\ref{cor:pde-relax}).} Conditioning i.i.d.\ samples $f^{\otimes N}$ on their empirical momentum and energy---and bounding the empirical-invariant differential entropy via the convolution identity $q_N=q_3*\mu_{N-3}$ and convexity of $x\log^+x$---passes Proposition~\ref{prop:static-master} directly to $N=\infty$. For \emph{every} measurable probability density $f$ on $\R^3$ with $\int vf=0$, $\int|v|^2f=3$, and $H(f\,|\,M)<\infty$ (in all non-cutoff cases $-4\le\gamma\le0$, $0<\nu<2$, and all Landau cases $-3\le\gamma\le0$, including Coulomb $\gamma=-3$, with $D_{\mathrm L,\gamma}^{\mathrm{nl}}(f):=+\infty$ unless $\sqrt f\in H^1_{\mathrm{loc}}(\R^3)$),
+\[
+D_\gamma^{\mathrm{nl}}(f)\ge c_{k,\gamma,b}\,\frac{H(f\,|\,M)\,\min(1,H(f\,|\,M))^{\frac{1+|\gamma|/2}{k-1}}}{M_{2k}(f)^{\frac{1+|\gamma|/2}{k-1}}},
+\]
+and analogously for stretched-exponential/Gaussian moments $E_{\beta,a}(f)$. Unlike the classical soft-potential entropy-production inequalities of Toscani--Villani \cite{TV00} and Desvillettes--Villani \cite{DV00} (which require smoothness, lower bounds, or Fisher information in the soft-potential cases, whereas for Maxwell Landau $\gamma=0$, \cite{DV00} already establishes a linear inequality without higher moments with an entropy-cap-dependent constant $C(\bar H)$), and complementing the regularity-free Coulomb Landau weighted relative Fisher-information inequality of Carrapatoso, Desvillettes, and He \cite[Theorem~1 and Remark~1.1]{CDH17} (whose constant depends on an entropy cap $\bar H$ and $M_5(f)$, and whose weighted Fisher-information lower bound yields faster Coulomb decay exponents at the same stretched-exponential moment order in their range and at high polynomial moments), the constants here are completely independent of any entropy cap, require only a single moment $M_{2k}(f)$ ($k>1$), and hold simultaneously for non-cutoff Boltzmann ($-4\le\gamma\le0$) and Landau ($-3\le\gamma\le0$). Consequently, every measurable density curve obeying the all-interval entropy-dissipation inequality \eqref{eq:pde-H-ineq} and a moment bound relaxes quantitatively with constants linear in $1+H(f(0)\,|\,M)$ (Corollary~\ref{cor:pde-relax}).
+
+\item \textbf{Uniform-in-$N$ quantitative dynamic relaxation without chaos---and failure for cutoff soft potentials (Theorems~\ref{thm:boltz-relax}, \ref{thm:landau-relax}, \ref{thm:cutoff-counter-N}, Proposition~\ref{prop:cutoff-counter-eq}).} Using canonical monotone closed-form semigroups (Lemma~\ref{lem:semigroup}) and self-contained pointwise 3D Povzner bounds on $\mathcal S_N$ (Proposition~\ref{prop:povzner-soft}), we prove that for all $-2\le\gamma\le0$ and $k>2+\frac{|\gamma|}{2}$, every symmetric solution $F(t)=S_tF_0$ of the $N$-particle non-cutoff Boltzmann ($0<\nu<2$, assuming \eqref{eq:b-weak-int}) or Landau system satisfies
+\[
+h\bigl(F(t)\bigr)\le C_{k,\gamma,b}\,\bigl(u_k(F_0)+M_{2k}(F_0)\bigr)\,(1+t)^{-\frac{k-2-|\gamma|/2}{1+|\gamma|/2}}
+\]
+(and $(1+t)^{-(k-1)}$ when $\gamma=0$, covering the strong-singularity Maxwell range $1\le\nu<2$). For $N$-particle Landau with $-2\le\gamma\le0$, a pointwise Gaussian Lyapunov bound at $a_*=\frac{1}{2000}$ (Proposition~\ref{prop:landau-gauss}) upgrades this to uniform-in-$N$ stretched-exponential relaxation without chaos or Fisher information:
+\[
+h\bigl(F(t)\bigr)\le C_\gamma\,\bigl(u_{2,a_*}(F_0)+E_{2,a_*}(F_0)\bigr)\,\exp\Bigl(-c_\gamma\,t^{\frac{2}{4+|\gamma|}}\Bigr)\qquad(\forall N\ge3,\ \forall t\ge0).
+\]
+Conversely, for any cutoff soft potential ($-3<\gamma<0$, integrable $b$), Theorem~\ref{thm:cutoff-counter-N} constructs symmetric densities $F_N(0)\le\mathrm e^N$ whose one-particle marginals converge in total variation to $M$, whose polynomial moments of every fixed order and Gaussian moments ($0<a\le\frac14$) converge to equilibrium, and whose polynomial weighted entropies $u_k(F_N(0))$ stay uniformly bounded in $N$ and $R$, yet $D_\gamma^{\mathrm{cut}}(F_N(0))\le C_\gamma R^\gamma$ and $h(F_N(t))\ge\frac12\mathrm e^{-C_\gamma R^\gamma t}-\varepsilon$ for all $t\ge0$; Proposition~\ref{prop:cutoff-counter-eq} establishes the matching static failure at $N=\infty$ for every fixed polynomial moment order using narrow shifted Gaussian spikes.
+\end{itemize}
+
+\subsection{Idea of the proof}\label{sec:intro-idea}
+The argument rests on four self-contained ingredients.
+
+\emph{1. Three-particle subellipticity on $\mathcal S_3$ (Section~\ref{sec:subelliptic}).}
+For a triple of particles with internal energy $e_t$, soft-potential collision rates carry the factor $(2e_t)^{-|\gamma|/2}$, which degrades any linear entropy-production bound on fast triples. We instead prove a \emph{logarithmic} entropy bound $H(G)\le C_1\log(1+\mathcal D_0(G))+C_2$ on the three-particle Boltzmann sphere $\mathcal S_3$ without microlocal analysis. In the non-cutoff Boltzmann case, averaging over rotations of angle at most $\tau$ in $SO(3)$ yields a spherical-cap density bounded by $C\tau^{-2}$ (by exact cancellation of $\sin^2(\alpha/2)$), so the grazing singularity $b(\cos\theta)\ge b_1\theta^{-2-\nu}$ controls the $L^2$ approximation error by $C\tau^\nu\mathcal E_{\mathrm B,0}(u)$; in the Landau case, integrating the spherical gradient along rotation arcs gives the analogous $\tau^2\mathcal E_{\mathrm L,0}(u)$ bound directly by Cauchy--Schwarz. Meanwhile, a 10-step alternating collision walk has real-analytic Jacobian whose sum of squares of $5\times5$ minors never vanishes identically (by a Lie-algebraic rank argument); a divided-difference 1D sublevel lemma and quantitative inverse-function spreading bound its transition mass on a set $B$ by $C\tau^{-q_0}\pi_3(B)^\kappa$. Optimizing $\tau$ on superlevel sets $\{G>\lambda\}$ yields the logarithmic bound, which absorbs $(2e_t)^{|\gamma|/2}$ into an additive $\frac{|\gamma|C_1}{2}\log(2e_t+1)$ term upon rescaling, while Rothaus's lemma and a compactness spectral gap tighten it to $H(G)\le C_3\mathcal D_0(G)$ (a tight Landau logarithmic Sobolev inequality on $\mathcal S_3$).
+
+\emph{2. Fast/slow splitting and passage to $N=\infty$ (Section~\ref{sec:static}).}
+Splitting particles at an energy threshold $L\ge48$, the slow particles ($|v_i|^2\le L$) lie on a reduced sphere whose entropy is bounded by the weighted sphere inequality for triples (Lemma~\ref{lem:weight-3d}) together with the tight three-particle inequality, costing $C_{\gamma,b}(L^{1+|\gamma|/2}D_\gamma(F)+\mathsf T_{L/3}(F))$. To control the entropy of fast particles ($|v_i|^2>L$) without losing another power of $L^{|\gamma|/2}$, each particle is paired with two uniformly chosen very slow partners ($|v_j|^2,|v_l|^2\le L/4$); the logarithmic three-particle bound pays only $C_{\gamma,b}(D_\gamma(F)+\mathsf T_{L/3}(F))$. On the bad event $\mathcal B_L$ where fast particles hold over half the total energy, the pointwise bound $\mathbf1_{\mathcal B_L}\le\frac23 L^{-(k-1)}\Psi_k$ eliminates $L^\infty$ hypotheses in favor of $u_k(F)$ with zero $+1/N$ error. Conditioning i.i.d.\ samples $f^{\otimes N}$ on their empirical momentum and energy---using $q_N=q_3*\mu_{N-3}$ and convexity of $x\log^+x$ to control the invariant density---passes the master inequality directly to the nonlinear Villani--Cercignani inequality on $\R^3$ with entropy-cap-independent constants.
+
+\emph{3. Uniform-in-$N$ dynamics for $-2\le\gamma\le0$ (Section~\ref{sec:dynamics}).}
+Monotone convergence of closed Dirichlet forms constructs the canonical symmetric Markov semigroups with all-interval entropy dissipation. Pointwise 3D Povzner bounds on $\mathcal S_N$ propagate $M_{2k}$ and $u_k$ linearly in $t$ (uniformly at $\gamma=0$), while for $N$-particle Landau the exact radial identity \eqref{eq:landau-radial-id} yields a pointwise Gaussian Lyapunov bound at $a_*=\frac{1}{2000}$; an integral ODE lemma for monotone functions then integrates the static inequalities into uniform-in-$N$ polynomial and stretched-exponential relaxation rates.
+
+\emph{4. Sharp failure for cutoff soft potentials (Section~\ref{sec:cutoff-counter}).}
+For any cutoff soft potential ($-3<\gamma<0$, $b\in L^1$), placing half the mass on a tiny symmetric neighborhood of a single velocity near $Re_1$ keeps polynomial and Gaussian ($0<a\le\frac14$) moments and one-particle marginals near equilibrium and keeps polynomial weighted entropies $u_k$ uniformly bounded, while lowering the collision hazard of the fast particle to $O(R^\gamma)$ and trapping per-particle entropy at $\ge\frac12\mathrm e^{-C_\gamma R^\gamma t}-\varepsilon$; at $N=\infty$, narrow shifted Gaussian spikes cancel same-spike collisions identically by Maxwellian invariance.
+
+\subsection{Context in the literature}\label{sec:intro-lit}
+For the spatially homogeneous nonlinear equations, entropy-production lower bounds (``Cercignani's conjecture'' in its weak/power-law form) were pioneered by Toscani and Villani \cite{TV99,TV00}, Villani \cite{Vi03}, and Desvillettes and Villani \cite{DV00} for Landau and non-cutoff Boltzmann equations (under regularity, lower-bound, or smoothness assumptions in the soft-potential cases, while \cite{DV00} also establishes a linear inequality without higher moments for Maxwell Landau $\gamma=0$ with an entropy-cap constant). For nonlinear moderately soft Landau potentials ($-2<\gamma<0$), Carrapatoso \cite{Ca15b} proved polynomial convergence to equilibrium (and exponential convergence for $-1<\gamma<0$). For Coulomb Landau ($\gamma=-3$), Carrapatoso, Desvillettes, and He \cite[Theorems~1 and~2]{CDH17} bound dissipation from below by weighted relative Fisher information with a coefficient depending on an entropy cap $\bar H$ and fifth moment $M_5(f)$ (with no smoothness, lower-bound, or $L^\infty$ hypothesis), and obtain algebraic or logarithmically corrected stretched-exponential decay for global weak or $H$-solutions under their respective initial moment conditions (while \cite[Remarks~1.1(1) and~2.1(5)]{CDH17} discuss adaptations to other soft potentials with a different moment order $2-\gamma$ and modified rates; see also Guillen and Silvestre \cite{GS25} for monotone Fisher information for classical solutions of the nonlinear Landau equation). Those nonlinear results do not pass to the $N$-particle Kac/Landau master equations without chaos, and in \cite{CDH17} the constant depends on an entropy cap $\bar H$ and $M_5(f)$.
+
+At the $N$-particle level, Kac's program \cite{Ka56} asks for quantitative convergence to equilibrium uniformly in $N$. For Kac's one-dimensional model, Carlen, Carvalho, Le Roux, Loss, and Villani \cite{CCLLV} studied entropic chaos and constructed chaotic families with arbitrarily small entropy-production to entropy ratios. For hard spheres and true Maxwell molecules, uniform-in-$N$ propagation of chaos and relaxation were studied by Mischler and Mouhot \cite{MM13} (using chaos, and finite Fisher information for their entropic Maxwell relaxation estimate) and Carrapatoso \cite{Ca16} (for the $N$-particle Landau system with Maxwell molecules $\gamma=0$ via consistency--stability and chaos; see also \cite{Ca15} for the nonlinear hard-potential Landau equation). For soft potentials $\gamma<0$, Fournier and Gu\'erin \cite{FG09} established global well-posedness for the nonlinear homogeneous Landau equation in the moderately soft range $\gamma\in(-2,0)$, and Fournier and Hauray \cite{FH16} proved propagation of chaos on finite time intervals for a non-conservative $N$-particle Landau system with $\gamma\in(-2,0)$ (quantitative rates for $\gamma\in(-1,0)$ and convergence for $\gamma\in(-2,0)$), while Rousset \cite{Ro14} studied Wasserstein contraction for the conservative Kac particle system with Maxwell molecules. In a companion paper on hard potentials ($0<\gamma\le1$) \cite{Go26}, we established uniform-in-$N$ entropic relaxation without chaos for hard spheres and non-cutoff hard potentials; the present paper shares with \cite{Go26} (in self-contained form) the weighted sphere inequality for triples (Lemma~\ref{lem:weight-3d}), the Lie-algebraic full-rank step on $\mathcal S_3$, and the fast/slow splitting framework, while the subelliptic logarithmic bound and tight Landau logarithmic Sobolev inequality on $\mathcal S_3$, the zero-$1/N$ soft-potential and Coulomb-Landau static inequalities, the entropy-cap-free nonlinear Villani--Cercignani theorem, the uniform-in-$N$ soft-potential and Landau dynamic relaxation theorems, and the cutoff soft-potential counterexamples are new here. To our knowledge, Theorems~\ref{thm:static-N}, \ref{thm:boltz-relax}, and \ref{thm:landau-relax} give the first uniform-in-$N$ static entropy-production inequalities across $-4\le\gamma\le0$ (non-cutoff Boltzmann) and $-3\le\gamma\le0$ (Landau, including Coulomb), the first uniform-in-$N$ quantitative entropic relaxation rates for soft-potential non-cutoff Boltzmann and $N$-particle Landau ($-2\le\gamma\le0$) without chaos or Fisher information, and Theorem~\ref{thm:cutoff-counter-N} shows why angular non-cutoff (or Landau diffusion) is indispensable for uniform-in-$N$ coercivity and relaxation once chaos is removed.
+
+\subsection{Organization of the paper}
+Section~\ref{sec:subelliptic} proves the elementary subelliptic logarithmic entropy bound and tight linear inequality (including the Landau LSI) on $\mathcal S_3$. Section~\ref{sec:static} proves the weighted sphere inequality for triples, the master static inequality on $\mathcal S_N$, the uniform-in-$N$ static bounds, the unconditional $N^{-(1+|\gamma|/2)}$ corollary, and the static nonlinear Villani--Cercignani theorem without smoothness. Section~\ref{sec:dynamics} constructs the canonical monotone closed-form semigroups, proves the pointwise 3D Povzner and Landau Gaussian Lyapunov bounds, and deduces the uniform-in-$N$ dynamic relaxation theorems and nonlinear PDE corollary. Section~\ref{sec:cutoff-counter} proves the sharp finite-$N$ and $N=\infty$ counterexamples for cutoff soft potentials.
+
+\section{Three-particle subelliptic entropy inequalities on \texorpdfstring{$\mathcal S_3$}{S\_3}}\label{sec:subelliptic}
+
+Let $\mathcal S_3=\{V=(v_1,v_2,v_3)\in(\R^3)^3:v_1+v_2+v_3=0,\ |v_1|^2+|v_2|^2+|v_3|^2=9\}$ be the three-particle Boltzmann sphere (a five-dimensional sphere of radius $3$ in the six-dimensional subspace $E=\{V\in(\R^3)^3:v_1+v_2+v_3=0\}$), equipped with its uniform probability measure $\pi_3$. For each pair $e=(i,j)$ ($1\le i<j\le 3$) and each rotation $A\in SO(3)$, let $T^e_A:\mathcal S_3\to\mathcal S_3$ be the linear isometry replacing $(v_i,v_j)$ by
+\[
+v_i'=\frac{v_i+v_j}{2}+A\,\frac{v_i-v_j}{2},\qquad v_j'=\frac{v_i+v_j}{2}-A\,\frac{v_i-v_j}{2},
+\]
+leaving the third velocity unchanged. Similarly, for $\omega\in\Sph$, let $V_{e,\omega}$ replace $(v_i,v_j)$ by $(\frac{v_i+v_j}2+\frac{|v_i-v_j|}2\omega,\frac{v_i+v_j}2-\frac{|v_i-v_j|}2\omega)$. Here and throughout, $\sigma_{\Sph}$ denotes the normalized uniform probability measure on $\Sph$ (so that in polar coordinates about any unit vector $e_0\in\Sph$, the polar angle $\theta=\angle(e_0,\omega)\in[0,\pi]$ has density $\frac12\sin\theta\dd\theta$).
+
+For a measurable angular kernel $b:[-1,1]\to[0,\infty]$ satisfying the grazing lower bound
+\begin{equation}\label{eq:b-grazing}
+b(\cos\theta)\ge b_1\,\theta^{-2-\nu}\qquad\text{for all }\theta\in(0,\theta_0],
+\end{equation}
+with constants $b_1>0$, $\theta_0\in(0,\frac\pi2]$, and $\nu\in(0,2)$, the three-particle Maxwell ($\gamma=0$) Boltzmann entropy production and quadratic Dirichlet form on $\mathcal S_3$ are
+\begin{align*}
+\mathcal D_{\mathrm B,0}(G)&:=\frac12\sum_{1\le i<j\le3}\int_{\mathcal S_3}\int_{\Sph}b\Bigl(\frac{v_i-v_j}{|v_i-v_j|}\cdot\omega\Bigr)\bigl(G(V)-G(V_{ij,\omega})\bigr)\log\frac{G(V)}{G(V_{ij,\omega})}\dd\sigma_{\Sph}(\omega)\dd\pi_3(V),\\
+\mathcal E_{\mathrm B,0}(u)&:=\frac12\sum_{1\le i<j\le3}\int_{\mathcal S_3}\int_{\Sph}b\Bigl(\frac{v_i-v_j}{|v_i-v_j|}\cdot\omega\Bigr)\bigl(u(V)-u(V_{ij,\omega})\bigr)^2\dd\sigma_{\Sph}(\omega)\dd\pi_3(V),
+\end{align*}
+where $\frac{v_i-v_j}{|v_i-v_j|}$ is fixed arbitrarily on the null set $\{v_i=v_j\}$ (where $V_{ij,\omega}=V$). By the elementary inequality $(x-y)\log(x/y)\ge4(\sqrt x-\sqrt y)^2$ ($x,y\ge0$), every probability density $G$ on $\mathcal S_3$ satisfies
+\begin{equation}\label{eq:DB-EB}
+\mathcal D_{\mathrm B,0}(G)\ge4\,\mathcal E_{\mathrm B,0}\bigl(\sqrt G\bigr).
+\end{equation}
+
+For the Landau collision operator at $\gamma=0$, let $\Pi(z):=I_3-\frac{z\otimes z}{|z|^2}$ for $z\in\R^3\setminus\{0\}$, and for a smooth function $u\in C^\infty(\mathcal S_3)$ and a pair $e=(i,j)$, let $\nabla_{\Sph_e}u(V)$ denote the gradient of $\omega\mapsto u(V_{e,\omega})$ on the unit sphere $\Sph$ evaluated at $\omega=\frac{v_i-v_j}{|v_i-v_j|}$; by the chain rule,
+\[
+|\nabla_{\Sph_e}u(V)|^2=\frac{|v_i-v_j|^2}{4}\bigl|\Pi(v_i-v_j)(\nabla_{v_i}-\nabla_{v_j})u(V)\bigr|^2.
+\]
+The three-particle Maxwell ($\gamma=0$) Landau Dirichlet form on $C^\infty(\mathcal S_3)$ is
+\[
+\mathcal E_{\mathrm L,0}(u):=2\sum_{1\le i<j\le3}\int_{\mathcal S_3}|\nabla_{\Sph_{ij}}u|^2\dd\pi_3=2\sum_{1\le i<j\le3}\langle-\Delta_{\Sph_{ij}}u,u\rangle_{L^2(\pi_3)},
+\]
+where $\Delta_{\Sph_{ij}}$ is the symmetric spherical Laplacian on the collision spheres $\Sph_{ij}$ (which preserve $\pi_3$). Being associated with the symmetric nonnegative operator $-2\sum_{i<j}\Delta_{\Sph_{ij}}$ on $C^\infty(\mathcal S_3)$, $\mathcal E_{\mathrm L,0}$ is closable on $L^2(\pi_3)$; we denote its closed extension on $L^2(\pi_3)$ by the same symbol $\mathcal E_{\mathrm L,0}$ with domain $\mathscr D(\mathcal E_{\mathrm L,0})\subset L^2(\pi_3)$. We define the three-particle Maxwell Landau entropy production for any probability density $G$ on $\mathcal S_3$ with $\sqrt G\in\mathscr D(\mathcal E_{\mathrm L,0})$ by $\mathcal D_{\mathrm L,0}(G):=4\,\mathcal E_{\mathrm L,0}(\sqrt G)$ (and $+\infty$ otherwise); for smooth positive $G\in C^\infty(\mathcal S_3)$, this coincides with
+\begin{align*}
+\mathcal D_{\mathrm L,0}(G)&=\frac12\sum_{1\le i<j\le3}\int_{\mathcal S_3}|v_i-v_j|^2\bigl|\Pi(v_i-v_j)(\nabla_{v_i}-\nabla_{v_j})\log G\bigr|^2G\dd\pi_3\\
+&=2\sum_{1\le i<j\le3}\int_{\mathcal S_3}|\nabla_{\Sph_{ij}}\log G|^2G\dd\pi_3.
+\end{align*}
+
+The main result of this section establishes both a logarithmic entropy bound (which absorbs arbitrary velocity-power weights $e_t^{|\gamma|/2}$ into an additive logarithm) and a tight linear entropy-production inequality (a logarithmic Sobolev inequality in the Landau case) on $\mathcal S_3$, by a completely elementary argument that requires no microlocal analysis.
+
+\begin{theorem}[Subelliptic logarithmic and tight entropy bounds on $\mathcal S_3$]\label{thm:subelliptic-S3}
+Let $H(G):=\int_{\mathcal S_3}G\log G\dd\pi_3$.
+\begin{enumerate}
+\item[(a)] \emph{(Non-cutoff Boltzmann, $0<\nu<2$.)} Assume \eqref{eq:b-grazing}. There exist constants $C_1,C_2,C_3>0$ depending only on $b_1,\theta_0,\nu$ such that for every probability density $G$ on $\mathcal S_3$,
+\begin{equation}\label{eq:S3-log-B}
+H(G)\le C_1\log\bigl(1+\mathcal D_{\mathrm B,0}(G)\bigr)+C_2
+\end{equation}
+and
+\begin{equation}\label{eq:S3-tight-B}
+H(G)\le C_3\,\mathcal D_{\mathrm B,0}(G).
+\end{equation}
+\item[(b)] \emph{(Landau.)} There exist absolute constants $C_1,C_2,C_3>0$ such that for every probability density $G$ on $\mathcal S_3$ with $\sqrt G\in\mathscr D(\mathcal E_{\mathrm L,0})$,
+\begin{equation}\label{eq:S3-log-L}
+H(G)\le C_1\log\bigl(1+\mathcal D_{\mathrm L,0}(G)\bigr)+C_2
+\end{equation}
+and
+\begin{equation}\label{eq:S3-tight-L}
+H(G)\le C_3\,\mathcal D_{\mathrm L,0}(G).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Rescaled soft-potential bounds on any triple]\label{cor:triple-soft}
+Let $\gamma\le0$, let $t=\{i,j,l\}$ be a triple of particles with fixed momentum $p_t=\sum_{r\in t}v_r$ and positive internal energy $e_t=\sum_{r\in t}|v_r-\bar v_t|^2>0$ ($\bar v_t=\frac13p_t$), and let $\varphi$ be a probability density on the $5$-sphere $\mathcal S_t$ of states of $t$ with momentum $p_t$ and internal energy $e_t$ (with respect to its uniform probability measure $\pi_t$), with entropy $H(\varphi):=\int_{\mathcal S_t}\varphi\log\varphi\dd\pi_t$. Write $\hat u_{rs}:=(v_r-v_s)/|v_r-v_s|$ (fixed arbitrarily on $\{v_r=v_s\}$) and let $G$ be the pushforward of $\varphi$ to $\mathcal S_3$ under the affine rescaling $\tilde v_r:=\frac{3}{\sqrt{e_t}}(v_r-\bar v_t)$. Let $D_{\gamma,t}(\varphi)\in[0,\infty]$ denote either the Boltzmann entropy production $\frac12\sum_{r<s\in t}\int_{\mathcal S_t}\int_{\Sph}|v_r-v_s|^\gamma b(\hat u_{rs}\cdot\omega)(\varphi(V)-\varphi(V_{rs,\omega}))\log\frac{\varphi(V)}{\varphi(V_{rs,\omega})}\dd\sigma_{\Sph}(\omega)\dd\pi_t(V)$ with $b$ satisfying \eqref{eq:b-grazing}, or the Landau entropy production $8\sum_{r<s\in t}\int_{\mathcal S_t}|v_r-v_s|^\gamma|\nabla_{\Sph_{rs}}\sqrt\varphi|^2\dd\pi_t$ (with weak collision-sphere gradient pulled back from $\mathcal S_3$) when $\sqrt G\in\mathscr D(\mathcal E_{\mathrm L,0})$ (and $+\infty$ otherwise; for smooth positive $\varphi$, this equals $\frac12\sum_{r<s\in t}\int_{\mathcal S_t}|v_r-v_s|^{\gamma+2}|\Pi(v_r-v_s)(\nabla_{v_r}-\nabla_{v_s})\log\varphi|^2\varphi\dd\pi_t$). Then with $C_1,C_2,C_3$ from Theorem~\ref{thm:subelliptic-S3},
+\begin{align}
+H(\varphi)&\le C_3\,(2e_t)^{|\gamma|/2}\,D_{\gamma,t}(\varphi),\label{eq:triple-tight}\\
+H(\varphi)&\le C_1\,D_{\gamma,t}(\varphi)+\frac{|\gamma|\,C_1}{2}\log(2e_t+1)+C_2+C_1\log2.\label{eq:triple-log}
+\end{align}
+\end{corollary}
+\begin{proof}
+The affine map $\tilde v_r:=\frac{3}{\sqrt{e_t}}(v_r-\bar v_t)$ ($r\in t$) maps $(\mathcal S_t,\pi_t)$ bijectively onto $(\mathcal S_3,\pi_3)$, pushing $\varphi$ forward to a probability density $G$ on $\mathcal S_3$ with $H(G)=H(\varphi)$. For every pair $r<s$ in $t$,
+\[
+|\tilde v_r-\tilde v_s|^2=2\bigl(|\tilde v_r|^2+|\tilde v_s|^2\bigr)-|\tilde v_r+\tilde v_s|^2=18-3|\tilde v_q|^2\le18
+\]
+(where $\{r,s,q\}=t$). Since $\gamma\le0$, it follows that $|v_r-v_s|^\gamma=(e_t/9)^{\gamma/2}|\tilde v_r-\tilde v_s|^\gamma\ge(2e_t)^{\gamma/2}=(2e_t)^{-|\gamma|/2}$ everywhere on $\mathcal S_t$, and hence $D_{\gamma,t}(\varphi)\ge(2e_t)^{-|\gamma|/2}\mathcal D_0(G)$ in both the Boltzmann and Landau cases (for Landau, the unit-sphere angular gradient $\nabla_{\Sph_{rs}}$ is invariant under the affine rescaling $V\mapsto\tilde V$, so $8\sum_{r<s\in t}\int_{\mathcal S_t}|v_r-v_s|^\gamma|\nabla_{\Sph_{rs}}\sqrt\varphi|^2\dd\pi_t\ge(2e_t)^{-|\gamma|/2}\mathcal D_{\mathrm L,0}(G)$). Substituting $\mathcal D_0(G)\le(2e_t)^{|\gamma|/2}D_{\gamma,t}(\varphi)$ into \eqref{eq:S3-tight-B}/\eqref{eq:S3-tight-L} yields \eqref{eq:triple-tight}. Substituting it into \eqref{eq:S3-log-B}/\eqref{eq:S3-log-L} and using the elementary inequality $\log(1+Ax)\le\log((1+A)(1+x))\le\log(1+A)+x$ ($A,x\ge0$) with $A=(2e_t)^{|\gamma|/2}$ and $x=D_{\gamma,t}(\varphi)$ gives
+\[
+H(\varphi)\le C_1\log\bigl(1+(2e_t)^{|\gamma|/2}\bigr)+C_1\,D_{\gamma,t}(\varphi)+C_2.
+\]
+Finally, $1+(2e_t)^{|\gamma|/2}\le2(2e_t+1)^{|\gamma|/2}$ for all $\gamma\le0$ and $e_t>0$, yielding \eqref{eq:triple-log}.
+\end{proof}
+
+We now assemble the proof of Theorem~\ref{thm:subelliptic-S3} in five short lemmas.
+
+\subsection{Small-angle \texorpdfstring{$SO(3)$}{SO(3)} averaging and \texorpdfstring{$L^2$}{L2} approximation}
+Let $\mu_{\mathrm H}$ be the Haar probability measure on $SO(3)$. For $\tau\in(0,1]$, let $U_\tau\subset SO(3)$ be the symmetric neighborhood of rotations of angle at most $\tau$, and for each pair $e\in\{(1,2),(2,3)\}$ define the symmetric Markov operator on $L^2(\pi_3)$,
+\[
+(\tilde P_{e,\tau}u)(V):=\frac{1}{\mu_{\mathrm H}(U_\tau)}\int_{U_\tau}u(T^e_AV)\dd\mu_{\mathrm H}(A).
+\]
+In exponential coordinates $A=\exp(X)$ on $B_\tau(0)=\{X\in\R^3:|X|\le\tau\}$ (identifying $X\in\R^3$ with the skew matrix $J_Xy=X\times y$, so $|X|=\alpha\in[0,\tau]$ is the rotation angle), the Haar measure is proportional to $\frac{\sin^2(\alpha/2)}{(\alpha/2)^2}\dd X$, so normalized Haar measure on $U_\tau$ has density bounded above and below by positive absolute constants relative to normalized Lebesgue measure on $B_\tau(0)$.
+
+\begin{lemma}[Small-angle $L^2$ approximation on $\mathcal S_3$]\label{lem:small-angle-L2}
+\begin{enumerate}
+\item[(a)] For every $\tau\in(0,1]$ and every unit vector $e_0\in\Sph$, the pushforward of $\mu_{\mathrm H}(\cdot\mid U_\tau)$ under $A\mapsto Ae_0$ is supported on the spherical cap $\{\omega\in\Sph:\angle(e_0,\omega)\le\tau\}$ and has density $\rho_\tau(\theta)$ with respect to $\sigma_{\Sph}$ satisfying $\rho_\tau(\theta)\le C_{\mathrm{abs}}\,\tau^{-2}$ for all $\theta\in(0,\tau)$, with an absolute constant $C_{\mathrm{abs}}$.
+\item[(b)] If $b$ satisfies \eqref{eq:b-grazing}, then for all $\tau\in(0,\min\{1,\theta_0\}]$ and $u\in L^2(\pi_3)$,
+\[
+\|u-\tilde P_{e,\tau}u\|_{L^2(\pi_3)}^2\le\frac{2C_{\mathrm{abs}}}{b_1}\,\tau^\nu\,\mathcal E_{\mathrm B,0}(u)\qquad(e\in\{(1,2),(2,3)\}).
+\]
+\item[(c)] For Landau, for all $\tau\in(0,1]$ and $u\in\mathscr D(\mathcal E_{\mathrm L,0})$,
+\[
+\|u-\tilde P_{e,\tau}u\|_{L^2(\pi_3)}^2\le\frac12\,\tau^2\,\mathcal E_{\mathrm L,0}(u)\qquad(e\in\{(1,2),(2,3)\}).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) In axis-angle coordinates $A=\exp(\alpha J_n)$ ($\alpha\in[0,\tau]$, $n\in\Sph$), the normalized Haar measure on $U_\tau$ is $Z_\tau^{-1}\sin^2(\frac\alpha2)\dd\alpha\dd\sigma_{\Sph}(n)$ with $Z_\tau=\int_0^\tau\sin^2(\frac s2)\dd s\ge c_{\mathrm{abs}}\tau^3$. For fixed $\alpha\in(0,\tau]$ and random $n\sim\sigma_{\Sph}$, the angle $\theta=\angle(e_0,Ae_0)\in[0,\alpha]$ satisfies $\sin(\frac\theta2)=\sin(\frac\alpha2)\sin\psi$, where $\psi=\angle(n,e_0)$ has density $\frac12\sin\psi\dd\psi$ on $[0,\pi]$. Hence $\PP(\theta\le\theta_*\mid\alpha)=1-(1-\sin^2(\frac{\theta_*}2)/\sin^2(\frac\alpha2))^{1/2}$ for $0<\theta_*<\alpha$, and differentiating with respect to $\theta_*$ gives the conditional density
+\[
+p(\theta\mid\alpha)=\frac{\frac12\sin(\frac\theta2)\cos(\frac\theta2)}{\sin^2(\frac\alpha2)\bigl(1-\sin^2(\frac\theta2)/\sin^2(\frac\alpha2)\bigr)^{1/2}}\qquad(0<\theta<\alpha).
+\]
+Integrating against $Z_\tau^{-1}\sin^2(\frac\alpha2)\dd\alpha$ on $[\theta,\tau]$, the factor $\sin^2(\frac\alpha2)$ cancels identically:
+\[
+p(\theta)=\frac{\sin\theta}{4Z_\tau}\int_\theta^\tau\frac{\sin(\frac\alpha2)\dd\alpha}{\bigl(\sin^2(\frac\alpha2)-\sin^2(\frac\theta2)\bigr)^{1/2}}.
+\]
+For $0<\theta<\alpha\le\tau\le1$, $\sin(\frac\alpha2)-\sin(\frac\theta2)\ge\frac14(\alpha-\theta)$ and $\sin(\frac\alpha2)+\sin(\frac\theta2)\ge\frac14(\alpha+\theta)$, while $\sin(\frac\alpha2)\le\frac\alpha2$, so the integral is at most $2\int_\theta^\tau\frac{\alpha\dd\alpha}{(\alpha^2-\theta^2)^{1/2}}=2\sqrt{\tau^2-\theta^2}\le2\tau$. Dividing by the $\sigma_{\Sph}$ area density $\frac12\sin\theta$ yields $\rho_\tau(\theta)=p(\theta)/(\frac12\sin\theta)\le\frac{\tau}{Z_\tau}\le C_{\mathrm{abs}}\tau^{-2}$.
+
+(b) For $\tau\in(0,\min\{1,\theta_0\}]$, part (a) and \eqref{eq:b-grazing} give $\rho_\tau(\theta)\mathbf1_{\{\theta\le\tau\}}\le C_{\mathrm{abs}}\tau^\nu\theta^{-2-\nu}\mathbf1_{\{\theta\le\tau\}}\le\frac{C_{\mathrm{abs}}}{b_1}\tau^\nu b(\cos\theta)$. By Jensen's inequality on $U_\tau$,
+\[
+\|u-\tilde P_{e,\tau}u\|_{L^2(\pi_3)}^2\le\int_{\mathcal S_3}\int_{\Sph}\rho_\tau(\theta)\bigl(u(V)-u(V_{e,\omega})\bigr)^2\dd\sigma_{\Sph}(\omega)\dd\pi_3(V)\le\frac{2C_{\mathrm{abs}}}{b_1}\,\tau^\nu\,\mathcal E_{\mathrm B,0}(u).
+\]
+
+(c) By density it suffices to take $u\in C^\infty(\mathcal S_3)$. For any $A=\exp(\alpha J_n)\in U_\tau$ ($\alpha\le\tau$, $n\in\Sph$), the path $s\mapsto T^e_{\exp(sJ_n)}V$ ($0\le s\le\alpha$) moves along the collision sphere $\Sph_e$ with unit-sphere speed $|n\times\hat u_e|\le1$, so Cauchy--Schwarz gives
+\[
+\bigl|u(T^e_AV)-u(V)\bigr|^2\le\alpha\int_0^\alpha\bigl|\nabla_{\Sph_e}u(T^e_{\exp(sJ_n)}V)\bigr|^2\dd s.
+\]
+Integrating over $V\in\mathcal S_3$ (using invariance of $\pi_3$ under $T^e_{\exp(sJ_n)}$), averaging over $A\in U_\tau$ (with $\alpha^2\le\tau^2$), and applying Jensen's inequality gives $\|u-\tilde P_{e,\tau}u\|_{L^2(\pi_3)}^2\le\tau^2\int_{\mathcal S_3}|\nabla_{\Sph_e}u|^2\dd\pi_3\le\frac12\tau^2\mathcal E_{\mathrm L,0}(u)$.
+\end{proof}
+
+\subsection{Elementary 1D sublevel lemma and 10-step spreading at scale \texorpdfstring{$\tau$}{tau}}
+We next record an elementary divided-difference sublevel lemma and apply it to the 10-step alternating walk.
+
+\begin{lemma}[1D sublevel lemma via divided differences]\label{lem:1d-sublevel}
+Let $k\ge1$, $I\subset\R$ be a bounded interval, and $f\in C^k(I)$ satisfy $|f^{(k)}(t)|\ge\Lambda>0$ for all $t\in I$. Then for every $\eta>0$,
+\[
+\mathrm{Leb}\bigl(\{t\in I:|f(t)|<\eta\}\bigr)\le 2(2k+1)\Bigl(\frac{\eta}{\Lambda}\Bigr)^{1/k}.
+\]
+\end{lemma}
+\begin{proof}
+Let $E=\{t\in I:|f(t)|<\eta\}$ and $m=\mathrm{Leb}(E)$. We may assume $m>0$. Define the $1$-Lipschitz function $F(x):=\mathrm{Leb}(E\cap(-\infty,x])$ on $I$, which increases continuously from $0$ to $m$. For each $j=0,1,\dots,k$, let $I_j:=\{x\in I:\frac{2j}{2k+1}m<F(x)<\frac{2j+1}{2k+1}m\}$; then $\mathrm{Leb}(E\cap I_j)=\frac{m}{2k+1}>0$, so we may pick $t_j\in E\cap I_j$. Between $I_j$ and $I_{j+1}$, $F$ increases by at least $\frac{m}{2k+1}$, so $1$-Lipschitzness of $F$ gives $t_{j+1}-t_j\ge\frac{m}{2k+1}$ and hence $t_j-t_i\ge(j-i)\frac{m}{2k+1}$ for all $0\le i<j\le k$. By the mean value theorem for $k$-th divided differences (iterated Rolle's theorem), there exists $\xi\in(t_0,t_k)\subset I$ such that
+\[
+\frac{|f^{(k)}(\xi)|}{k!}=\bigl|f[t_0,\dots,t_k]\bigr|=\Bigl|\sum_{j=0}^k\frac{f(t_j)}{\prod_{i\ne j}(t_j-t_i)}\Bigr|\le\sum_{j=0}^k\frac{\eta}{j!(k-j)!}\Bigl(\frac{2k+1}{m}\Bigr)^k=\frac{2^k\eta}{k!}\Bigl(\frac{2k+1}{m}\Bigr)^k.
+\]
+Using $|f^{(k)}(\xi)|\ge\Lambda$ and solving for $m$ yields $m\le 2(2k+1)(\eta/\Lambda)^{1/k}$.
+\end{proof}
+
+Fix the alternating 10-step word $(e_1,\dots,e_{10})$ with $e_{2m-1}=(1,2)$ and $e_{2m}=(2,3)$, and define the 10-step operator $T_\tau:=\tilde P_{e_1,\tau}\tilde P_{e_2,\tau}\cdots\tilde P_{e_{10},\tau}$ on $L^2(\pi_3)$ and the real-analytic map
+\[
+\Phi_V:SO(3)^{10}\to\mathcal S_3,\qquad \Phi_V(A_1,\dots,A_{10}):=T^{e_{10}}_{A_{10}}\cdots T^{e_1}_{A_1}V,
+\]
+so that $(T_\tau u)(V)=\E[u(\Phi_V(A_1,\dots,A_{10}))]$ for independent $A_1,\dots,A_{10}\sim\mu_{\mathrm H}(\cdot\mid U_\tau)$. Notice that $T_\tau^*=\tilde P_{e_{10},\tau}\cdots\tilde P_{e_1,\tau}$ corresponds to the reversed alternating walk $\Phi_V^{\mathrm{rev}}(B_1,\dots,B_{10}):=T^{e_1}_{B_{10}}\cdots T^{e_{10}}_{B_1}V$ starting with $e_{10}=(2,3)$ and ending with $e_1=(1,2)$, which is conjugate to $\Phi_V$ under swapping particles $1$ and $3$.
+
+\begin{lemma}[10-step spreading at scale $\tau$]\label{lem:10step-spread}
+There exist absolute constants $\tau_0\in(0,1]$, $q_0\in(0,5]$, $\kappa\in(0,1)$, and $C\ge1$ such that for every $\tau\in(0,\tau_0]$, every $V\in\mathcal S_3$, and every Borel set $B\subset\mathcal S_3$,
+\begin{equation}\label{eq:Ttau-spread}
+(T_\tau\mathbf1_B)(V)\le C\,\tau^{-q_0}\,\pi_3(B)^\kappa\qquad\text{and}\qquad(T_\tau^*\mathbf1_B)(V)\le C\,\tau^{-q_0}\,\pi_3(B)^\kappa.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By swapping particles $1$ and $3$, the bound for $T_\tau^*$ follows from that for $T_\tau$.
+
+\emph{Step 1: Full rank of $\Phi_V$.} We verify that for every $V\in\mathcal S_3$, the differential $\mathrm D\Phi_V$ achieves rank $5$ at some point of $SO(3)^{10}$. Write $E=\R^3\otimes W$, where $W=\{w\in\R^3:\sum w_i=0\}$ has dimension $2$, and let $u_{12},u_{23}\in W$ be unit vectors at angle $2\pi/3$ corresponding to the pairs $(1,2)$ and $(2,3)$. Let $r_m\le5$ be the maximum rank of the $2m$-step map $(A_1,\dots,A_{2m})\mapsto T^{(2,3)}_{A_{2m}}\cdots T^{(1,2)}_{A_1}V$. If $r_m=r_{m-1}=r$, pick a point $p\in SO(3)^{2(m-1)}$ of rank $r$; by the constant rank theorem, since $r_m=r_{m-1}=r$ is maximal, both the $2(m-1)$- and $2m$-step maps have constant rank $r$ near $(p,I,I)$, so near the image of $p$ an $r$-dimensional submanifold $\mathcal N\subset\mathcal S_3$ is invariant under $T^{(1,2)}_A$ and $T^{(2,3)}_A$ for $A$ near $I$, hence tangent to the Lie algebra $\mathfrak g\subset\mathfrak{so}(E)$ generated by $J_a\otimes P_{u_{12}}$ and $J_a\otimes P_{u_{23}}$ ($a\in\R^3$), where $J_ay=a\times y$ and $P_u=u\otimes u$. Using
+\[
+[J_a\otimes P_u,J_{a'}\otimes P_{u'}]=\tfrac12[J_a,J_{a'}]\otimes(P_uP_{u'}+P_{u'}P_u)+\tfrac12(J_aJ_{a'}+J_{a'}J_a)\otimes[P_u,P_{u'}],
+\]
+summing $a=a'$ over an orthonormal basis of $\R^3$ (where $\sum J_a^2=-2I_{\R^3}$) yields $I_{\R^3}\otimes[P_{u_{12}},P_{u_{23}}]\in\mathfrak g$, which generates all rotations of $W$. Conjugating $J_a\otimes P_{u_{12}}$ by these rotations places $J_a\otimes P_u\in\mathfrak g$ for all unit $u\in W$, hence $J_a\otimes Q\in\mathfrak g$ for all symmetric $Q$ on $W$. In the commutator identity above, the first term $\frac12[J_a,J_{a'}]\otimes(P_{u_{12}}P_{u_{23}}+P_{u_{23}}P_{u_{12}})$ is already of the form $J_b\otimes Q\in\mathfrak g$, leaving $(J_aJ_{a'}+J_{a'}J_a)\otimes Z\in\mathfrak g$ for all skew $Z$ on $W$. Thus $\mathfrak g=\mathfrak{so}(E)$, which acts transitively on $\mathcal S_3$, forcing $r=5$. Therefore $r_m$ increases in every round until $r_5=5$.
+
+\emph{Step 2: Non-vanishing directional derivative at the identity.} Parametrize $SO(3)^{10}$ near the identity by $X=(X_1,\dots,X_{10})\in\R^{30}$ via $A_s=\exp(X_s)$ (noting $\exp:\overline{B_\pi(0)}\to SO(3)$ is surjective with invertible differential on $B_\pi(0)$). Viewing $\Phi_V(\exp X)$ as a map into $E\cong\R^6$ (with its Euclidean metric), let $J_V(X)$ be the sum of squares of all $5\times5$ minors of the $6\times30$ Jacobian matrix $\mathrm D_X(\Phi_V\circ\exp)$; because $\mathrm D_X(\Phi_V\circ\exp)$ takes values in $T_{\Phi_V}\mathcal S_3\subset E$, $J_V(X)$ equals $\det(\mathrm D_X(\Phi_V\circ\exp)\,\mathrm D_X(\Phi_V\circ\exp)^{\mathsf T})$ in any orthonormal frame of $T_{\Phi_V}\mathcal S_3$, and is globally real analytic on $\R^{30}$. For every $V\in\mathcal S_3$, $J_V$ does not vanish identically on $\R^{30}$ by Step~1 (since $SO(3)^{10}$ is connected), while $J_V(0)=0$ because the tangent spaces to the two collision spheres $\Sph_{12}$ and $\Sph_{23}$ at $V$ span at most dimension $4<5$. Hence the Taylor series of $J_V$ at $X=0$ has a nonzero homogeneous term $P_{V,k}(X)$ of some minimal degree $k=k_V\ge1$, and choosing $e_V\in\mathbb S^{29}$ with $P_{V,k}(e_V)\ne0$ gives $\partial_{e_V}^k J_V(0)=k!P_{V,k}(e_V)\ne0$. By continuity of $(V,X)\mapsto\partial_{e}^k J_V(X)$ and compactness of $\mathcal S_3$, there exist absolute constants $m_0\ge1$, $c_0>0$, and $\tau_0\in(0,1]$ such that for every $V\in\mathcal S_3$ there exist $e_V\in\mathbb S^{29}$ and $1\le k\le m_0$ with
+\[
+\bigl|\partial_{e_V}^k J_V(X)\bigr|\ge c_0\qquad\text{for all }X\in B_{\sqrt{10}\tau_0}(0).
+\]
+
+\emph{Step 3: Rescaled sublevel and pushforward bounds.} Fix $\tau\in(0,\tau_0]$ and $V\in\mathcal S_3$, and rescale $X=\tau Y$ on $D:=B_1(0)^{10}\subset\R^{30}$ (note $\tau D\subset B_{\sqrt{10}\tau_0}(0)$), setting $\tilde\Phi_{V,\tau}(Y):=\Phi_V(\exp(\tau Y))$ and $g(Y):=J_V(\tau Y)$. The normalized Haar measure on $U_\tau^{10}$ pulls back to a probability measure on $D$ with density bounded by an absolute constant $C$ relative to normalized Lebesgue measure $\lambda_D$ on $D$.
+
+Along every line segment $t\mapsto Y_0+te_V$ intersecting $D$ (of length at most $2\sqrt{10}$), the function $h(t)=g(Y_0+te_V)$ satisfies $|h^{(k)}(t)|=\tau^k|\partial_{e_V}^k J_V(\tau(Y_0+te_V))|\ge c_0\tau^k$. Applying Lemma~\ref{lem:1d-sublevel} on each line and integrating over $e_V^\perp$ by Fubini's theorem gives, for every $\eta\in(0,\tau^{m_0}]$,
+\begin{equation}\label{eq:sublevel-tau}
+\lambda_D(\Omega_\eta)\le C\Bigl(\frac{\eta}{\tau^k}\Bigr)^{1/k}\le C\Bigl(\frac{\eta}{\tau^{m_0}}\Bigr)^{1/m_0},\qquad \Omega_\eta:=\{Y\in D:g(Y)<\eta\}.
+\end{equation}
+
+On $\Omega_\eta^c=\{Y\in D:g(Y)\ge\eta\}$, at least one of the $\binom{30}{5}$ coordinate $5$-tuples $I\subset\{1,\dots,30\}$ satisfies $|\det_{\mathcal S_3}\mathrm D_{Y_I}\tilde\Phi_{V,\tau}(Y)|\ge\binom{30}{5}^{-1/2}\tau^5\sqrt\eta=:c_1\tau^5\sqrt\eta$ (where $\det_{\mathcal S_3}$ is the $5\times5$ determinant in an orthonormal frame of $T_{\tilde\Phi_{V,\tau}(Y)}\mathcal S_3$). Write $Y=(Y_I,Y_{I^c})\in\R^5\times\R^{25}$, fix $I$ and $Y_{I^c}$, and note that the slice $D_{I,Y_{I^c}}:=\{z\in\R^5:(z,Y_{I^c})\in D\}$ lies inside $[-1,1]^5\subset B_{\sqrt5}^5$. Set $F(z):=\tilde\Phi_{V,\tau}(z,Y_{I^c})$ for $z\in B_4(0)\subset\R^5$ (for $z\in B_4(0)$ and $Y_{I^c}$ from a slice of $D$, $(z,Y_{I^c})$ lies in $B_6(0)\subset\R^{30}$, where $\Phi_V\circ\exp$ is smooth with derivatives uniformly bounded over $V\in\mathcal S_3$). At any $z_0\in D_{I,Y_{I^c}}$ with $|\det_{\mathcal S_3}\mathrm DF(z_0)|\ge c_1\tau^5\sqrt\eta$, let $\Pi_{W_0}:\mathcal S_3\to T_{W_0}\mathcal S_3\cong\R^5$ be the orthogonal projection onto the tangent space at $W_0:=F(z_0)$ (a diffeomorphism with Jacobian $\ge\frac12$ on $B_{\mathcal S_3}(W_0,1)$), and set $\hat F:=\Pi_{W_0}\circ F$. Then $\|\mathrm D\hat F\|\le C_*\tau$ and $\|\mathrm D^2\hat F\|\le C_*\tau^2$ uniformly on $B_1(z_0)$, while Cramer's rule gives $\|(\mathrm D\hat F(z_0))^{-1}\|\le C_2(\tau\sqrt\eta)^{-1}$. Taking $\rho:=c_3\sqrt\eta$ with $c_3:=\min\{1,(2C_*C_2)^{-1},(2C_*)^{-1}\}$ ensures $F(B_\rho(z_0))\subset B_{\mathcal S_3}(W_0,1)$ and, for all $z\in B_\rho(z_0)$,
+\[
+\bigl\|(\mathrm D\hat F(z_0))^{-1}\bigl(\mathrm D\hat F(z)-\mathrm D\hat F(z_0)\bigr)\bigr\|\le C_2(\tau\sqrt\eta)^{-1}\cdot C_*\tau^2\cdot c_3\sqrt\eta\le\frac{\tau}{2}\le\frac12.
+\]
+Thus $\hat F$ (and hence $F$) is injective on $B_\rho(z_0)$ with $|\det\mathrm D\hat F(z)|\ge 2^{-5}c_1\tau^5\sqrt\eta$ on $B_\rho(z_0)$, so change of variables yields $\mathrm{Leb}_5(B_\rho(z_0)\cap F^{-1}(B))\le C\tau^{-5}\eta^{-1/2}\pi_3(B)$. Covering $[-1,1]^5$ by at most $C\rho^{-5}=C\eta^{-5/2}$ cubes of diameter $\rho$, picking one point $z_0$ in each cube that meets $D_{I,Y_{I^c}}\cap\{|\det_{\mathcal S_3}\mathrm DF|\ge c_1\tau^5\sqrt\eta\}$ (so $B_\rho(z_0)$ covers that cube), integrating over $Y_{I^c}$, and summing over all $\binom{30}{5}$ choices of $I$ gives
+\begin{equation}\label{eq:pushforward-tau}
+\lambda_D\bigl(\Omega_\eta^c\cap\tilde\Phi_{V,\tau}^{-1}(B)\bigr)\le C\,\tau^{-5}\eta^{-3}\,\pi_3(B).
+\end{equation}
+Combining \eqref{eq:sublevel-tau} and \eqref{eq:pushforward-tau} with $u:=\eta/\tau^{m_0}=(\tau^{-5-3m_0}\pi_3(B))^{\frac{m_0}{3m_0+1}}$ when $0<\tau^{-5-3m_0}\pi_3(B)\le1$ (sending $\eta\downarrow0$ when $\pi_3(B)=0$, and noting \eqref{eq:Ttau-spread} is trivial otherwise) gives \eqref{eq:Ttau-spread} with $q_0=\frac{5+3m_0}{3m_0+1}\in(0,5]$ and $\kappa=\frac{1}{3m_0+1}\in(0,1)$.
+\end{proof}
+
+\subsection{Spectral gap, Rothaus's lemma, and proof of Theorem~\ref{thm:subelliptic-S3}}
+\begin{lemma}[Spectral gap on $\mathcal S_3$]\label{lem:S3-gap}
+There exist constants $C_P>0$ (depending only on $b_1,\theta_0,\nu$ in the Boltzmann case, and absolute in the Landau case) such that for every $u\in L^2(\pi_3)$ (respectively $u\in\mathscr D(\mathcal E_{\mathrm L,0})$),
+\[
+\mathrm{Var}_{\pi_3}(u)\le C_P\,\mathcal E_{\mathrm B,0}(u)\qquad\text{and}\qquad\mathrm{Var}_{\pi_3}(u)\le C_P\,\mathcal E_{\mathrm L,0}(u).
+\]
+\end{lemma}
+\begin{proof}
+Fix $\tau_1=\min\{\tau_0,\theta_0\}$ (or $\tau_1=\tau_0$ for Landau). For any $u\in L^2(\pi_3)$, telescoping $u-T_{\tau_1}u=\sum_{s=1}^{10}\tilde P_{e_1,\tau_1}\cdots\tilde P_{e_{s-1},\tau_1}(u-\tilde P_{e_s,\tau_1}u)$ with $\|\tilde P_{e,\tau_1}\|_{L^2\to L^2}\le1$ and Lemma~\ref{lem:small-angle-L2} gives
+\begin{equation}\label{eq:u-Ttau}
+\|u-T_{\tau_1}u\|_{L^2(\pi_3)}^2\le C\,\mathcal E(u),
+\end{equation}
+where $\mathcal E$ denotes $\mathcal E_{\mathrm B,0}$ or $\mathcal E_{\mathrm L,0}$. Splitting the integral defining $T_{\tau_1}$ into $\Omega_\eta(V)^c$ and $\Omega_\eta(V)=\{Y\in D:J_V(\tau_1 Y)<\eta\}$ from the proof of Lemma~\ref{lem:10step-spread} writes $T_{\tau_1}=T_1+T_2$. By \eqref{eq:pushforward-tau}, $T_1$ is bounded from $L^1(\pi_3)$ to $L^\infty(\pi_3)$, hence bounded from $L^2(\pi_3)$ to $L^\infty(\pi_3)$; any bounded operator $L^2\to L^\infty$ on a probability space is Hilbert--Schmidt (for any orthonormal basis $\{e_j\}$, $\sum_j\|T_1e_j\|_{L^2}^2\le\|T_1\|_{L^2\to L^\infty}^2<\infty$), so $T_1$ is compact on $L^2(\pi_3)$. For $T_2$, \eqref{eq:sublevel-tau} gives the row-sum bound $(T_2\mathbf1)(V)\le C(\eta/\tau_1^{m_0})^{1/m_0}$. To bound the column sums $(T_2^*\mathbf1)(W)$, set $F(V,X):=\Phi_V(\exp X)=T^{e_{10}}_{\exp X_{10}}\cdots T^{e_1}_{\exp X_1}V$ and $G(W,X):=T^{e_1}_{\exp(-X_1)}\cdots T^{e_{10}}_{\exp(-X_{10})}W=\Phi_W^{\mathrm{rev}}(\exp(-X^{\mathrm{rev}}))$ (where $X^{\mathrm{rev}}:=(X_{10},\dots,X_1)$). Differentiating $G(F(V,X),X)\equiv V$ in $X$ at $W=F(V,X)$ gives $\mathrm D_X G(W,X)=-\mathrm D_W G(W,X)\,\mathrm D_X F(V,X)$. Because $W\mapsto G(W,X)$ is a linear isometry of $\mathcal S_3$ and $X\mapsto-X^{\mathrm{rev}}$ is orthogonal on $\R^{30}$, the sums of squares of $5\times5$ minors coincide identically: $J_V(\tau_1 Y)=J_W^{\mathrm{rev}}(-\tau_1 Y^{\mathrm{rev}})$ whenever $W=\Phi_V(\exp(\tau_1 Y))$ (where $J_W^{\mathrm{rev}}$ is the sum of squares of $5\times5$ minors of $\mathrm D_Z(\Phi_W^{\mathrm{rev}}\circ\exp)$ for the reversed walk $T_{\tau_1}^*$). Under the measure-preserving bijection $(V,Y)\mapsto(W,-Y^{\mathrm{rev}})$ on $\mathcal S_3\times D$, we have $Y\in\Omega_\eta(V)\iff-Y^{\mathrm{rev}}\in\Omega_\eta^{\mathrm{rev}}(W)$, whence $(T_2^*\mathbf1)(W)\le C(\eta/\tau_1^{m_0})^{1/m_0}$ as well. Fixing $\eta=\eta(\tau_1)>0$ small enough that $C(\eta/\tau_1^{m_0})^{1/m_0}\le\frac12$, Schur's test gives $\|T_2\|_{L^2\to L^2}\le\frac12$.
+
+If $\mathcal E(u)=0$, then $\|u-\tilde P_{e,\tau_1}u\|_{L^2(\pi_3)}=0$ for $e\in\{(1,2),(2,3)\}$. By strict convexity of $x\mapsto x^2$, $u(T^e_AV)=u(V)$ for almost every $(V,A)\in\mathcal S_3\times U_{\tau_1}$. Since $U_{\tau_1}$ generates the connected group $SO(3)$, $u$ is invariant under the subgroup generated by $\{T^{(1,2)}_A,T^{(2,3)}_A:A\in SO(3)\}$, whose Lie algebra is $\mathfrak{so}(E)$ by Step~1 of Lemma~\ref{lem:10step-spread}; as $SO(E)$ acts transitively on $\mathcal S_3$, $u$ is constant almost everywhere.
+
+In the Boltzmann case, set $b_{\min}(\cos\theta):=b_1\theta^{-2-\nu}\mathbf1_{\{\theta\le\theta_0\}}$; since $b\ge b_{\min}$ implies $\mathcal E_{\mathrm B,0}\ge\mathcal E_{b_{\min}}$, we replace $\mathcal E_{\mathrm B,0}$ by $\mathcal E_{b_{\min}}$ so that the resulting constant depends only on $(b_1,\theta_0,\nu)$. Now suppose no finite $C_P$ exists: choose $u_n\in L^2(\pi_3)$ with $\int u_n\dd\pi_3=0$, $\|u_n\|_{L^2(\pi_3)}=1$, and $\mathcal E(u_n)\to0$. Passing to a subsequence, $u_n\rightharpoonup u_\infty$ weakly in $L^2(\pi_3)$ and $T_1u_n\to T_1u_\infty$ strongly. Since $\|u_n-T_{\tau_1}u_n\|_{L^2}\to0$ by \eqref{eq:u-Ttau} and $\|(I-T_2)^{-1}\|_{L^2\to L^2}\le2$, we get $u_n=(I-T_2)^{-1}(T_1u_n+u_n-T_{\tau_1}u_n)\to(I-T_2)^{-1}T_1u_\infty=u_\infty$ strongly in $L^2(\pi_3)$. Hence $\|u_\infty\|_{L^2}=1$, $\int u_\infty\dd\pi_3=0$, yet $\|u_\infty-\tilde P_{e,\tau_1}u_\infty\|_{L^2}=0$ for $e\in\{(1,2),(2,3)\}$, contradicting the constancy of $u_\infty$.
+\end{proof}
+
+\begin{lemma}[Rothaus's lemma]\label{lem:rothaus}
+Let $(\Omega,\mu)$ be a probability space, and let $u\in L^2(\mu)$ satisfy $\int u^2\dd\mu=1$. Set $\bar u:=\int u\dd\mu$ and $w:=u-\bar u$. Then
+\[
+\mathrm{Ent}_\mu(u^2)\le\mathrm{Ent}_\mu(w^2)+2\int w^2\dd\mu,
+\]
+where $\mathrm{Ent}_\mu(h):=\int h\log h\dd\mu-(\int h\dd\mu)\log(\int h\dd\mu)$ for $h\ge0$.
+\end{lemma}
+\begin{proof}
+If $w=0$ a.e.\ both sides vanish. Otherwise set $v:=w/\|w\|_{L^2(\mu)}$ (so $\int v\dd\mu=0$ and $\int v^2\dd\mu=1$). By replacing $u$ with $-u$ if needed we may assume $\bar u\ge0$. If $\bar u=0$ then $u=w$ and the bound is trivial; if $\bar u>0$, write $t:=\|w\|_{L^2(\mu)}/\bar u>0$, so $u^2=(1+tv)^2/(1+t^2)$ and $\mathrm{Ent}_\mu(u^2)=\frac{1}{1+t^2}\mathrm{Ent}_\mu((1+tv)^2)$ while $\mathrm{Ent}_\mu(w^2)+2\int w^2\dd\mu=\frac{t^2}{1+t^2}(\mathrm{Ent}_\mu(v^2)+2)$. It therefore suffices to show that for every bounded $v$ with $\int v\dd\mu=0$, $\int v^2\dd\mu=1$ (general $v\in L^2(\mu)$ with $\mathrm{Ent}_\mu(v^2)<\infty$ follows by truncating $v$, re-centering, and renormalizing) and every $t\ge0$,
+\[
+\Phi(t):=\int(1+tv)^2\log(1+tv)^2\dd\mu-(1+t^2)\log(1+t^2)-t^2\int v^2\log v^2\dd\mu-2t^2\le0.
+\]
+For $\varepsilon>0$, set $\Phi_\varepsilon(t):=\int(1+tv)^2\log((1+tv)^2+\varepsilon)\dd\mu-(1+t^2)\log(1+t^2)-t^2\int v^2\log v^2\dd\mu-2t^2$. Since $h_\varepsilon(x):=x^2\log(x^2+\varepsilon)$ satisfies $h_\varepsilon''(x)=2\log(x^2+\varepsilon)+\frac{6x^4+10\varepsilon x^2}{(x^2+\varepsilon)^2}\le2\log(x^2+\varepsilon)+6$ for all $x\in\R$, differentiating twice gives
+\[
+\frac12\Phi_\varepsilon''(t)\le\int v^2\log\frac{(1+tv)^2+\varepsilon}{v^2(1+t^2)}\dd\mu-\frac{2t^2}{1+t^2}\le\log\int\frac{(1+tv)^2+\varepsilon}{1+t^2}\dd\mu=\log\Bigl(1+\frac{\varepsilon}{1+t^2}\Bigr)\le\varepsilon,
+\]
+using Jensen's inequality for $\log$ with the probability measure $v^2\dd\mu$. Since $\Phi_\varepsilon(0)=\log(1+\varepsilon)$ and $\Phi_\varepsilon'(0)=0$ (as $\int v\dd\mu=0$), integrating twice gives $\Phi_\varepsilon(t)\le\log(1+\varepsilon)+\varepsilon t^2$. Letting $\varepsilon\downarrow0$ yields $\Phi(t)\le0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:subelliptic-S3}]
+Treat both cases simultaneously by setting $\mathcal E=\mathcal E_{\mathrm B,0}$ (with $\nu\in(0,2)$, $\tau_1=\min\{\tau_0,\theta_0\}$, $c_b=b_1$) or $\mathcal E=\mathcal E_{\mathrm L,0}$ (with $\nu=2$, $\tau_1=\tau_0$, $c_b=1$), and writing $\mathcal D$ for $\mathcal D_{\mathrm B,0}$ or $\mathcal D_{\mathrm L,0}$, so that $\mathcal D(G)\ge4\,\mathcal E(\sqrt G)$.
+
+\emph{Step 1: Logarithmic entropy bound \eqref{eq:S3-log-B} and \eqref{eq:S3-log-L}.} Put $u=\sqrt G$ (so $\|u\|_{L^2(\pi_3)}=1$). For every $\lambda\ge1$, let $B_\lambda:=\{V\in\mathcal S_3:G(V)>\lambda\}$; by Markov's inequality $\pi_3(B_\lambda)\le\lambda^{-1}$. For any $\tau\in(0,\tau_1]$, telescoping $u-T_\tau u$ with Lemma~\ref{lem:small-angle-L2} gives $\|u-T_\tau u\|_{L^2(\pi_3)}^2\le C\,\tau^\nu\mathcal E(u)$, while Jensen's inequality $(T_\tau u)^2\le T_\tau(u^2)$ and Lemma~\ref{lem:10step-spread} give
+\[
+\int_{B_\lambda}(T_\tau u)^2\dd\pi_3\le\int_{B_\lambda}T_\tau(u^2)\dd\pi_3=\int_{\mathcal S_3}u^2\,(T_\tau^*\mathbf1_{B_\lambda})\dd\pi_3\le\|T_\tau^*\mathbf1_{B_\lambda}\|_{L^\infty}\le C\,\tau^{-q_0}\lambda^{-\kappa}.
+\]
+Using $u^2\le2(u-T_\tau u)^2+2(T_\tau u)^2$ on $B_\lambda$, we obtain for all $\tau\in(0,\tau_1]$ and $\lambda\ge1$:
+\[
+\int_{\{G>\lambda\}}G\dd\pi_3\le C_0\,\tau^\nu\,\mathcal E(u)+C_0\,\tau^{-q_0}\lambda^{-\kappa}.
+\]
+Choosing $\tau:=\tau_1\bigl(\lambda^{-\kappa}/(1+\mathcal E(u))\bigr)^{\frac{1}{\nu+q_0}}\in(0,\tau_1]$ yields
+\[
+\int_{\{G>\lambda\}}G\dd\pi_3\le\min\bigl\{1,\,A\,\lambda^{-\beta}\bigr\},\qquad\beta:=\frac{\nu\kappa}{\nu+q_0}>0,\quad A:=C_0'\bigl(1+\mathcal E(u)\bigr)^{\frac{q_0}{\nu+q_0}}.
+\]
+Integrating $\frac{\dd\lambda}{\lambda}$ over $[1,\infty)$ via Fubini's theorem (using $G\log G\le G\log_+G$) gives
+\begin{equation}\label{eq:log-E-bound}
+\begin{split}
+H(G)&\le\int_1^\infty\frac{1}{\lambda}\Bigl(\int_{\{G>\lambda\}}G\dd\pi_3\Bigr)\dd\lambda\\
+&\le\int_1^{\max\{1,A^{1/\beta}\}}\frac{\dd\lambda}{\lambda}+\int_{\max\{1,A^{1/\beta}\}}^\infty A\lambda^{-1-\beta}\dd\lambda\le\frac1\beta\log_+(A)+\frac1\beta.
+\end{split}
+\end{equation}
+Since $1+\mathcal E(u)\le1+\mathcal D(G)$, \eqref{eq:log-E-bound} yields \eqref{eq:S3-log-B} and \eqref{eq:S3-log-L}.
+
+\emph{Step 2: Tight bound \eqref{eq:S3-tight-B} and \eqref{eq:S3-tight-L} via Rothaus's lemma.} Using $\log(1+x)\le x$ in \eqref{eq:log-E-bound}, every probability density $G_0=v^2$ on $\mathcal S_3$ satisfies the defective bound $H(v^2)\le C_1\mathcal E(v)+C_2$. Now let $G=u^2$ ($\|u\|_{L^2(\pi_3)}=1$), set $\bar u=\int u\dd\pi_3$ and $w=u-\bar u$. If $w=0$ a.e.\ then $H(G)=0$; otherwise apply the defective bound to $v=|w|/\|w\|_{L^2(\pi_3)}$, noting that $|w|$ lies in the form domain with $\mathcal E(|w|)\le\mathcal E(w)=\mathcal E(u)$: for $\mathcal E_{\mathrm B,0}$ this is immediate from $\bigl||w(V)|-|w(V')|\bigr|\le|w(V)-w(V')|=|u(V)-u(V')|$, while for $\mathcal E_{\mathrm L,0}$ approximating $w\in\mathscr D(\mathcal E_{\mathrm L,0})$ by $w_n\in C^\infty(\mathcal S_3)$ in $\mathscr D(\mathcal E_{\mathrm L,0})$ and setting $w_{n,\delta}:=(w_n^2+\delta^2)^{1/2}-\delta\in C^\infty(\mathcal S_3)$ gives $|\nabla_{\Sph_e}w_{n,\delta}|=\frac{|w_n|}{(w_n^2+\delta^2)^{1/2}}|\nabla_{\Sph_e}w_n|\le|\nabla_{\Sph_e}w_n|$, so lower semicontinuity of the closed form $\mathcal E_{\mathrm L,0}$ as $\delta\downarrow0$ and then $n\to\infty$ yields $|w|\in\mathscr D(\mathcal E_{\mathrm L,0})$ and $\mathcal E_{\mathrm L,0}(|w|)\le\mathcal E_{\mathrm L,0}(w)=\mathcal E_{\mathrm L,0}(u)$. Multiplying by $\|w\|_{L^2(\pi_3)}^2=\mathrm{Var}_{\pi_3}(u)$ yields
+\[
+\mathrm{Ent}_{\pi_3}(w^2)=\|w\|_{L^2(\pi_3)}^2\,H(v^2)\le C_1\,\mathcal E(|w|)+C_2\,\mathrm{Var}_{\pi_3}(u)\le C_1\,\mathcal E(u)+C_2\,\mathrm{Var}_{\pi_3}(u).
+\]
+Combining this with Lemma~\ref{lem:rothaus} and Lemma~\ref{lem:S3-gap} gives
+\[
+H(G)=\mathrm{Ent}_{\pi_3}(u^2)\le C_1\,\mathcal E(u)+(C_2+2)\,\mathrm{Var}_{\pi_3}(u)\le\bigl(C_1+(C_2+2)C_P\bigr)\mathcal E(u)\le C_3\,\mathcal D(G),
+\]
+proving \eqref{eq:S3-tight-B} and \eqref{eq:S3-tight-L}.
+\end{proof}
+
+
+\section{Uniform-in-\texorpdfstring{$N$}{N} and nonlinear entropy-production inequalities}\label{sec:static}
+
+In this section we turn the three-particle bounds of Section~\ref{sec:subelliptic} into uniform-in-$N$ single-time entropy-production inequalities on $\mathcal S_N$ and into a static nonlinear entropy-production inequality on $\R^3$ with no smoothness, lower-bound, $L^\infty$, or Fisher-information assumptions. Throughout this section, $\gamma\le 0$ and $D_\gamma(F)\in[0,\infty]$ denotes the $N$-particle entropy production per particle of either:
+\begin{enumerate}
+\item[(i)] the three-dimensional non-cutoff Boltzmann collision model with $-4\le\gamma\le 0$ and angular lower bound $b(\cos\theta)\ge b_1\theta^{-2-\nu}$ on $(0,\theta_0]$ for some $0<\nu<2$, $b_1>0$, $\theta_0\in(0,\frac\pi2]$, defined for every probability density $F$ on $\mathcal S_N$ by
+\begin{multline*}
+D_{\mathrm B,\gamma}(F):=\frac{1}{N(N-1)}\sum_{1\le i<j\le N}\int_{\mathcal S_N}\int_{\Sph}|v_i-v_j|^\gamma\,b(\hat u_{ij}\cdot\omega)\\
+\times\bigl(F(V)-F(V_{ij,\omega})\bigr)\log\frac{F(V)}{F(V_{ij,\omega})}\dd\sigma_{\Sph}(\omega)\dd\pi_N(V),
+\end{multline*}
+where $\hat u_{ij}=(v_i-v_j)/|v_i-v_j|$ (fixed arbitrarily on the null set $\{v_i=v_j\}$) and $(x-y)\log(x/y)$ is $0$ when $x=y=0$ and $+\infty$ when exactly one of $x,y$ vanishes; or
+\item[(ii)] the three-dimensional Landau diffusion model with $-3\le\gamma\le 0$ (including the physical Coulomb case $\gamma=-3$), defined as follows. For each pair $\{i,j\}$, recall from Section~\ref{sec:subelliptic} the smooth collision-sphere angular gradient $\nabla_{\Sph_{ij}}$ on $\mathcal S_N$, satisfying $|\nabla_{\Sph_{ij}}u|^2=\frac14|v_i-v_j|^2|\Pi(v_i-v_j)(\nabla_{v_i}-\nabla_{v_j})u|^2$ where $\Pi(z)=\Pi_{z^\perp}=I_3-\frac{z\otimes z}{|z|^2}$. Let $\mathcal E_{\mathrm L,0}^{(N)}$ be the Friedrichs closure on $L^2(\pi_N)$ of the Maxwell angular energy $\frac{4}{N-1}\sum_{i<j}\int_{\mathcal S_N}|\nabla_{\Sph_{ij}}u|^2\dd\pi_N$ on $C^\infty(\mathcal S_N)$, with domain $\mathscr D(\mathcal E_{\mathrm L,0}^{(N)})$ (on which the weak pair angular gradients $\nabla_{\Sph_{ij}}u$ lie in $L^2(\pi_N)$). We define the $N$-particle Landau entropy production per particle for every probability density $F$ on $\mathcal S_N$ and all $-3\le\gamma\le0$ as the extended weighted integral
+\begin{equation}\label{eq:DL-def}
+D_{\mathrm L,\gamma}(F):=\frac{16}{N(N-1)}\sum_{1\le i<j\le N}\int_{\mathcal S_N}|v_i-v_j|^\gamma\bigl|\nabla_{\Sph_{ij}}\sqrt F\bigr|^2\dd\pi_N(V)\in[0,\infty]
+\end{equation}
+when $\sqrt F\in\mathscr D(\mathcal E_{\mathrm L,0}^{(N)})$, and $D_{\mathrm L,\gamma}(F):=+\infty$ otherwise. This is finite on $C^\infty(\mathcal S_N)$ for all $N\ge3$ and $-3\le\gamma\le0$ because $|v_i-v_j|^{\gamma+2}\in L^1(\pi_N)$ (indeed, $|v_1-v_2|^2/(6N)\sim\mathrm{Beta}(\frac32,\frac{3N-6}{2})$ under $\pi_N$, so $|v_1-v_2|^{\gamma+2}\in L^1(\pi_N)$ for every $\gamma>-5$, and for smooth nonnegative $F$ that may vanish, $\sqrt F$ is Lipschitz by nonnegativity and bounded second derivatives along unit geodesics, giving the same integrability). Moreover, for each $\varepsilon\in(0,1]$ the regularized form
+\[
+\mathcal E_{\mathrm L,\varepsilon}(u):=\frac{4}{N-1}\sum_{1\le i<j\le N}\int_{\mathcal S_N}\bigl(|v_i-v_j|^2+\varepsilon\bigr)^{\gamma/2}\bigl|\nabla_{\Sph_{ij}}u\bigr|^2\dd\pi_N(V)
+\]
+has weight bounded above and below by positive constants (for fixed $N,\varepsilon$), so its Friedrichs closure $\overline{\mathcal E_{\mathrm L,\varepsilon}}$ has the same domain $\mathscr D(\mathcal E_{\mathrm L,0}^{(N)})$, and monotone convergence as $\varepsilon\downarrow0$ yields the equivalent closed-form representation $D_{\mathrm L,\gamma}(F)=\frac4N\sup_{\varepsilon\in(0,1]}\overline{\mathcal E_{\mathrm L,\varepsilon}}(\sqrt F)$ (matching Lemma~\ref{lem:semigroup}(b)). In particular, whenever $\sqrt F\in H^1(\mathcal S_N)\subset\mathscr D(\mathcal E_{\mathrm L,0}^{(N)})$, $D_{\mathrm L,\gamma}(F)$ coincides with the weak-gradient integral
+\begin{equation}\label{eq:DL-H1}
+D_{\mathrm L,\gamma}(F)=\frac{4}{N(N-1)}\sum_{1\le i<j\le N}\int_{\mathcal S_N}|v_i-v_j|^{\gamma+2}\bigl|\Pi(v_i-v_j)(\nabla_{v_i}-\nabla_{v_j})\sqrt F\bigr|^2\dd\pi_N(V).
+\end{equation}
+\end{enumerate}
+Constants $c_{\gamma,b},C_{\gamma,b}>0$ depend only on $\gamma$ and $(b_1,\theta_0,\nu)$ in case~(i), or only on $\gamma$ in case~(ii).
+
+For a triple $t=\{i,j,l\}\subset\{1,\dots,N\}$ and fixed velocities of the remaining $N-3$ particles, let $\bar v_t=\frac13\sum_{r\in t}v_r$ and $e_t=\sum_{r\in t}|v_r-\bar v_t|^2$, and let $\varphi=F_t$ be the conditional density of $(v_r)_{r\in t}$ relative to the uniform probability measure $\pi_t$ on the $5$-sphere $\mathcal S_t$ of states of $t$ with momentum $3\bar v_t$ and internal energy $e_t$. Let $\widetilde\varphi$ be the pushforward of $\varphi$ to $\mathcal S_3$ under the affine rescaling $\tilde v_r=3e_t^{-1/2}(v_r-\bar v_t)$, and set $\widetilde D_{\gamma,t}(\varphi):=D_{\gamma,t}(\varphi)$ (from Corollary~\ref{cor:triple-soft}) in case~(i) and $\widetilde D_{\gamma,t}(\varphi):=(2e_t)^{-|\gamma|/2}\mathcal D_{\mathrm L,0}(\widetilde\varphi)$ in case~(ii). Averaging over all $\binom{N}{3}$ triples yields, for every probability density $F$ on $\mathcal S_N$ and all $-4\le\gamma\le0$ in case~(i) (resp.\ $-3\le\gamma\le0$ in case~(ii)),
+\begin{equation}\label{eq:triple-avg-D}
+\frac{1}{\binom{N}{3}}\sum_t\E_F\bigl[\widetilde D_{\gamma,t}(F_t)\bigr]\le 3\,D_\gamma(F).
+\end{equation}
+Indeed, in case~(i) equality holds in \eqref{eq:triple-avg-D} by Fubini's theorem since each unordered pair lies in $N-2$ triples and $\frac{N-2}{2\binom{N}{3}}=\frac{3}{N(N-1)}$; in case~(ii), if $D_{\mathrm L,\gamma}(F)<\infty$ then $\sqrt F\in\mathscr D(\mathcal E_{\mathrm L,0}^{(N)})$, so approximating $\sqrt F$ in the Maxwell norm by smooth functions and passing to a subsequence identifies the slice weak angular derivatives $\sqrt{\widetilde F_t}\in\mathscr D(\mathcal E_{\mathrm L,0})$ on a.e.\ $\mathcal S_t$, and since $|v_r-v_s|^\gamma\ge(2e_t)^{-|\gamma|/2}$ on $\mathcal S_t$ while each pair lies in $N-2$ triples, nonnegative integration of \eqref{eq:DL-def} gives \eqref{eq:triple-avg-D}. Consequently, Theorem~\ref{thm:subelliptic-S3} and Corollary~\ref{cor:triple-soft} of Section~\ref{sec:subelliptic} (see \eqref{eq:triple-tight}--\eqref{eq:triple-log}) yield, for every triple $t$ with $e_t>0$ and every probability density $\varphi$ on $\mathcal S_t$,
+\begin{align}
+H(\varphi)&\le C_0\,(2e_t)^{|\gamma|/2}\,\widetilde D_{\gamma,t}(\varphi),\label{eq:3p-tight}\\
+H(\varphi)&\le C_1\log\bigl(1+(2e_t)^{|\gamma|/2}\,\widetilde D_{\gamma,t}(\varphi)\bigr)+C_2,\label{eq:3p-log}
+\end{align}
+with constants $C_0,C_1,C_2>0$ depending only on $(b_1,\theta_0,\nu)$ in case~(i) and absolute in case~(ii).
+
+\subsection{Weighted sphere inequality for triples}\label{sec:static-weight}
+Let $m\ge4$, $u\in\R^3$, and $\tau>0$, and let $\mathcal S_m(u,\tau)=\{V=(v_1,\dots,v_m)\in(\R^3)^m:\frac1m\sum_{i=1}^mv_i=u,\;\sum_{i=1}^m|v_i-u|^2=3m\tau\}$ with uniform probability measure $\mu$. For each triple $t\subset\{1,\dots,m\}$, let $G_t$ be the conditional density of $(v_r)_{r\in t}$ given all other velocities, relative to $\pi_t$.
+
+\begin{lemma}[Weighted sphere inequality for triples]\label{lem:weight-3d}
+For every $m\ge4$, $u\in\R^3$, $\tau>0$, and every bounded probability density $G$ on $\mathcal S_m(u,\tau)$,
+\[
+H(G)=\int_{\mathcal S_m(u,\tau)}G\log G\dd\mu\le\frac1{m(m-2)}\sum_t\int_{\mathcal S_m(u,\tau)}\Bigl(13+\frac{e_t}{\tau}\Bigr)H(G_t)\,G\dd\mu,
+\]
+where the sum runs over all $\binom{m}{3}$ triples $t\subset\{1,\dots,m\}$.
+\end{lemma}
+\begin{proof}
+By translation and scaling we set $u=0$ and $\tau=1$. Replacing $G$ by $(1-\varepsilon)G+\varepsilon$ (using convexity of $G\mapsto\int w\,G\,H(G_t)\dd\mu$) and letting $\varepsilon\downarrow0$ reduces to $G\ge\varepsilon>0$. Then $\mathcal S=\mathcal S_m(0,1)$ is the sphere of radius $(3m)^{1/2}$ in $E=\R^3\otimes W$, where $W=\{w\in\R^m:\sum_{i=1}^mw_i=0\}$ has dimension $m-1$. Let $\nabla,\Delta$ be the gradient and Laplacian on $\mathcal S$, and set $G_s=\mathrm e^{s\Delta}G$ ($s>0$). For each triple $t$, the states of $t$ with fixed momentum and energy are orbits of the rotation group $K_t$ of a $6$-dimensional subspace $E_t=\R^3\otimes W_t\subset E$, each orbit being a sphere $S^5$ of radius $e_t^{1/2}$. Let $Q_t$ be the average over $K_t$, $g=Q_tG_s$, $\rho=\log(G_s/g)$, $w=13+e_t$, and $\Phi_t(s)=\int w\,G_s\,\rho\dd\mu$.
+
+Since $Q_t$ commutes with $\Delta$ and $w,g,\Delta g$ are $K_t$-invariant, differentiating and integrating by parts (using $\int a\cdot G_s\nabla\rho\dd\mu=0$ for $K_t$-equivariant vector fields $a=w\nabla\log g$ and $a=\nabla w$) gives
+\[
+\Phi_t'(s)=-\int w\,|\nabla\rho|^2G_s\dd\mu+\int(\Delta w)\,\rho\,G_s\dd\mu.
+\]
+On $\mathcal S$ (dimension $3m-4$, radius $(3m)^{1/2}$), $\Delta e_t=12-2(1-\frac1m)e_t\le12-\frac32e_t$. Since $H((G_s)_t)\ge0$ on each orbit, the second integral is at most $12\int_{\{e_t<8\}}\rho\,G_s\dd\mu$. On the sphere $S^5$ of radius $e_t^{1/2}$, the Ricci curvature is $4/e_t$, so the Bakry--\'Emery logarithmic Sobolev inequality \cite{BE} yields $H((G_s)_t)\le\frac{e_t}8\E[|\nabla^o\log G_s|^2\,|\,t]$, where $\nabla^o$ is the gradient along the orbit (and $\nabla^o\log G_s=\nabla^o\rho$). Hence the second integral is at most $12\int|\nabla\rho|^2G_s\dd\mu$, giving
+\[
+\Phi_t'(s)\le-\int(1+e_t)|\nabla\rho|^2G_s\dd\mu\le-\int e_t|\nabla^o\log G_s|^2G_s\dd\mu.
+\]
+For a smooth function $\psi$ on $\mathcal S$ and $x\in\mathcal S$, the skew map $Z=x\otimes\nabla\psi-\nabla\psi\otimes x$ of $E$ satisfies $\|Z\|^2:=\frac12\operatorname{tr}(Z^{\mathsf T}Z)=3m|\nabla\psi|^2$ and $\|P_tZP_t\|^2=e_t|\nabla^o\psi|^2$, where $P_t=I_{\R^3}\otimes\Pi_t$ is the orthogonal projection onto $E_t$. Every skew map of $\R^3\otimes W$ decomposes orthogonally into $(\text{skew})\otimes(\text{symmetric})$ and $(\text{symmetric})\otimes(\text{skew})$. For an $m\times m$ matrix $Q=(q_{ij})$ with zero row sums and $|Q|^2=\sum_{i,j}q_{ij}^2$:
+\begin{itemize}
+\item If $Q$ is skew, then $|\Pi_tQ\Pi_t|^2=\frac23(q_{ij}+q_{jl}+q_{li})^2$ for $t=\{i,j,l\}$, and summing over all triples gives $\sum_t|\Pi_tQ\Pi_t|^2=\frac m3|Q|^2\ge\frac{m-2}3|Q|^2$ (the cross terms sum to $+|Q|^2$ by zero row sums and skew-symmetry).
+\item If $Q$ is symmetric, setting $d_{ij}=q_{ii}+q_{jj}-2q_{ij}$, we have $|\Pi_tQ\Pi_t|^2=\frac5{18}(d_{ij}^2+d_{jl}^2+d_{li}^2)-\frac19(d_{ij}d_{jl}+d_{jl}d_{li}+d_{li}d_{ij})\ge\frac16(d_{ij}^2+d_{jl}^2+d_{li}^2)$, and since each pair lies in $m-2$ triples and $\sum_{i<j}d_{ij}^2=m\sum_iq_{ii}^2+(\operatorname{tr}Q)^2+2|Q|^2\ge2|Q|^2$, we obtain $\sum_t|\Pi_tQ\Pi_t|^2\ge\frac{m-2}3|Q|^2$.
+\end{itemize}
+Therefore $\sum_t\Phi_t'(s)\le-m(m-2)\int|\nabla\log G_s|^2G_s\dd\mu=m(m-2)\frac{\dd}{\dd s}\int G_s\log G_s\dd\mu$. Integrating over $s\in(0,\infty)$ (with $G_s\to1$ as $s\to\infty$ and $\Phi_t(s)\to\Phi_t(0)$ as $s\downarrow0$ since $G$ is bounded above and below by positive constants) finishes the proof.
+\end{proof}
+
+\subsection{Master static inequality on \texorpdfstring{$\mathcal S_N$}{S\_N} and uniform-in-\texorpdfstring{$N$}{N} bounds}\label{sec:static-N}
+For $\lambda>0$ and a symmetric probability density $F$ on $\mathcal S_N$, define the energy tail
+\[
+\mathsf T_\lambda(F):=\int_{\{|v_1|^2>\lambda\}}|v_1|^2\,F\dd\pi_N,
+\]
+and for $L\ge48$ define the bad event on which fast particles carry more than half of the total energy:
+\[
+\mathcal B_L:=\Bigl\{V\in\mathcal S_N:\sum_{i=1}^N|v_i|^2\mathbf1_{\{|v_i|^2>L\}}>\frac32N\Bigr\}.
+\]
+
+\begin{proposition}[Master static inequality on $\mathcal S_N$]\label{prop:static-master}
+Assume case~(i) ($-4\le\gamma\le0$, $0<\nu<2$) or case~(ii) (Landau, $-3\le\gamma\le0$). There exists $C_{\gamma,b}>0$ such that for all $N\ge4$, all $L\ge48$, and every symmetric probability density $F$ on $\mathcal S_N$ with $H(F)<\infty$,
+\begin{equation}\label{eq:static-master}
+h(F)\le\frac1N\E_F\bigl[\log F\,;\,\mathcal B_L\bigr]+C_{\gamma,b}\,L^{1+|\gamma|/2}\,D_\gamma(F)+C_{\gamma,b}\,\mathsf T_{L/3}(F).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first assume that $F$ is bounded (and $D_\gamma(F)<\infty$, else the inequality is trivial). Let $\E$ and $\PP$ refer to $F\dd\pi_N$. Call particle $i$ \emph{fast} if $|v_i|^2>L$ and \emph{very slow} if $|v_i|^2\le\frac L4$. Since $\sum_{i=1}^N|v_i|^2=3N$ and $L\ge48$, at most $\frac{3N}{L}\le\frac N{16}$ particles are fast and at most $\frac{12N}{L}\le\frac N4$ are not very slow (so at least $\frac34N$ particles are very slow).
+
+\emph{Splitting fast and slow particles.} Set $\xi_i:=v_i$ if $|v_i|^2>L$ and $\xi_i:=*$ otherwise, and write $\xi=(\xi_1,\dots,\xi_N)$. Given $\xi$, let $n$ be the number of fast particles, $\mathsf e=\sum_{|v_i|^2>L}|v_i|^2$ their energy, and $p=\sum_{|v_i|^2>L}v_i$ their momentum. The remaining $n'=N-n\ge\frac{15}{16}N$ slow particles lie on the sphere $\mathcal S_\xi=\mathcal S_{n'}(-p/n',\tau)$ with
+\[
+3n'\tau=3N-\mathsf e-\frac{|p|^2}{n'}.
+\]
+On $\mathcal B_L^c$ ($\mathsf e\le\frac32N$), Cauchy--Schwarz gives $|p|^2\le n\mathsf e\le\frac N{16}\mathsf e$, whence $1-\tau=\frac1{3n'}(\mathsf e-3n+\frac{|p|^2}{n'})\le\frac{\mathsf e}{2N}$ and $\tau\ge\frac14$. Let $G_\xi$ be the conditional density of the $n'$ slow particles relative to the uniform measure on $\mathcal S_\xi$ (note $G_\xi$ is bounded for a.e.\ $\xi$ because $F$ is bounded, and vanishes where any of these $n'$ particles is fast). Let $g(\xi)$ be the unrestricted marginal Lebesgue density of the $n$ fast velocities on their given set of $n$ indices under $\pi_N$ (before imposing slowness on the remaining $n'$ particles, with $g=1$ when $n=0$). Assuming $\PP(\mathcal B_L^c)>0$ (otherwise \eqref{eq:static-master} holds immediately), let $f(\xi)$ be the density of $\xi$ conditioned on $\mathcal B_L^c$ with respect to $m^{\otimes N}$, where $m$ is Lebesgue measure on $\{w\in\R^3:|w|^2>L\}$ plus unit mass at $*$. Because $\mathcal B_L$ depends only on $\xi$, on $\mathcal B_L^c$ we have
+\[
+\log F=\log\PP(\mathcal B_L^c)+\log f(\xi)-\log g(\xi)+\log G_\xi,
+\]
+and therefore
+\begin{equation}\label{eq:static-Isum}
+N\,h(F)\le\E\bigl[\log F\,;\,\mathcal B_L\bigr]+I_1+I_2+I_3,
+\end{equation}
+where $I_1:=\E[\log f(\xi);\mathcal B_L^c]$, $I_2:=\E[\log\frac1{g(\xi)};\mathcal B_L^c]$, and $I_3:=\E[H(G_\xi);\mathcal B_L^c]$. For a triple $t=\{i,j,l\}$, write $\epsilon_t:=|v_i|^2+|v_j|^2+|v_l|^2\ge e_t$; by symmetry and Markov's inequality,
+\begin{equation}\label{eq:static-ptail}
+\PP(\epsilon_t>L)\le 3\,\PP\bigl(|v_1|^2>\tfrac L3\bigr)\le\frac9L\,\mathsf T_{L/3}(F).
+\end{equation}
+
+\emph{The term $I_3$ (slow triples).} On $\mathcal B_L^c$ we have $n'\ge\frac{15}{16}N\ge4$ (for $N\ge5$; if $N=4$, then on $\mathcal B_L^c$ we have $\mathsf e\le6<48\le L$, so $n=0$ and $n'=4$) and $\tau\ge\frac14$. Every triple $t$ of slow particles satisfies $e_t\le\epsilon_t\le3L$, so $13+\frac{e_t}\tau\le 13+12L\le 13L$. Applying Lemma~\ref{lem:weight-3d} to $G_\xi$ on $\mathcal S_\xi$ yields
+\begin{equation}\label{eq:static-I3}
+I_3\le\frac{CL}{N^2}\,\E\Bigl[\sum_{t\text{ slow}}H\bigl((G_\xi)_t\bigr)\,;\,\mathcal B_L^c\Bigr].
+\end{equation}
+For a given triple $t$ of slow particles, let $\varphi=F_t$ be the conditional density of $t$ given all other velocities under $F\dd\pi_N$, let $A\subset\mathcal S_t$ be the region where all three particles are slow, and let $a:=\int_A\varphi\dd\pi_t$. Then $(G_\xi)_t=a^{-1}\varphi\mathbf1_A$ (because on $A$, the other $N-3$ particles determine whether the state lies in $\mathcal B_L^c$). If $\epsilon_t\le L$, then $A=\mathcal S_t$ and $H((G_\xi)_t)=H(\varphi)$; in general, since $\int_{A^c}\varphi\log\varphi\dd\pi_t\ge(1-a)\log(1-a)$ by Jensen's inequality,
+\[
+a\,H\bigl((G_\xi)_t\bigr)=\int_A\varphi\log\varphi\dd\pi_t+a\log\frac1a\le H(\varphi)+a\log\frac1a+(1-a)\log\frac1{1-a}\le H(\varphi)+\log2.
+\]
+Using the tight three-particle inequality \eqref{eq:3p-tight} with $e_t\le3L$ gives $H(\varphi)\le C_0(6L)^{|\gamma|/2}\widetilde D_{\gamma,t}(\varphi)$ whenever $t$ is slow. Summing over all $\binom{N}{3}\le\frac{N^3}{6}$ triples and using \eqref{eq:triple-avg-D} and \eqref{eq:static-ptail} yields
+\[
+I_3\le C_{\gamma,b}\,N\,L^{1+|\gamma|/2}\,D_\gamma(F)+CLN\,\PP(\epsilon_t>L)\le C_{\gamma,b}\,N\,\bigl(L^{1+|\gamma|/2}\,D_\gamma(F)+\mathsf T_{L/3}(F)\bigr).
+\]
+
+\emph{The term $I_2$ (spherical Jacobian).} For $n\ge1$ on $\mathcal B_L^c$, the explicit formula for the marginal density of $n$ coordinates on $\mathcal S_N$ is
+\[
+g(\xi)=\Bigl(\frac{N}{n'}\Bigr)^{3/2}\frac{|S^{3n'-4}|}{|S^{3N-4}|}\,(3N)^{-\frac{3N-5}{2}}\,(3n'\tau)^{\frac{3n'-5}{2}},\qquad |S^{d-1}|=\frac{2\pi^{d/2}}{\Gamma(d/2)}.
+\]
+By Stirling's formula, $\log\frac1{g(\xi)}\le Cn+\frac{3n'-5}{2}\log\frac1\tau$. For $\tau\ge\frac14$ we have $\log\frac1\tau\le C(1-\tau)_+\le C\frac{\mathsf e}{N}$, and since $n\le\frac{\mathsf e}{L}\le\mathsf e$, we get $\log\frac1{g(\xi)}\le C\mathsf e$. Taking expectations yields $I_2\le CN\,\mathsf T_L(F)\le CN\,\mathsf T_{L/3}(F)$.
+
+\emph{The term $I_1$ (fast particles via the subelliptic logarithmic bound).} If $N=4$, then on $\mathcal B_L^c$ we have $\mathsf e\le6<L$, so $n=0$ and $I_1=0$ trivially; assume $N\ge5$. Since $F$ is bounded, $\mathcal S_N$ is compact, and on $\mathcal B_L^c$ any subset $J\subset\{1,\dots,i\}$ of fast indices satisfies $|J|\le\frac{3N}{2L}\le\frac{N}{32}$ (so $N-|J|\ge4$ and the marginal $\pi_N$-density of $(v_j)_{j\in J}$ is bounded on $\R^{3|J|}$), the joint density of $(\xi_1,\dots,\xi_i)$ with respect to $m^{\otimes i}$ under $\PP(\,\cdot\mid\mathcal B_L^c)$ is bounded with bounded support for every $1\le i\le N$. Hence all joint entropies of $(\xi_1,\dots,\xi_i)$ are finite, justifying the chain rule $I_1=\PP(\mathcal B_L^c)\sum_{i=1}^N\E[\log f_i(\xi_i)\mid\mathcal B_L^c]$, where $f_i$ is the conditional density of $\xi_i$ given $(\xi_1,\dots,\xi_{i-1})$. Conditioning on more information can only increase the mean of $\log f_i$ (by convexity of $x\mapsto x\log x$ and Jensen's inequality). For each $i\in\{1,\dots,N\}$, pick an ordered pair $(j,l)$ uniformly at random from the $\mathsf p$ ordered pairs of very slow particles in $\{1,\dots,N\}\setminus\{i\}$, and reveal $(j,l)$ together with all velocities except $(v_i,v_j,v_l)$. This $\sigma$-algebra determines $(\xi_1,\dots,\xi_{i-1})$ (since $\xi_j=\xi_l=*$), and $\mathsf p\ge(\frac34N-1)(\frac34N-2)\ge\frac{N^2}{16}$ (for $N\ge5$). Conditioned on this data and $\mathcal B_L^c$, the law of $t=\{i,j,l\}$ on $\mathcal S_t$ has density $a^{-1}\varphi\mathbf1_A$, where $A\subset\mathcal S_t$ is the set where $j,l$ are very slow and the state lies in $\mathcal B_L^c$, and $a=\int_A\varphi\dd\pi_t$ (note that the count $\mathsf p$ of eligible ordered pairs is constant on $A$, since $i$ is excluded, $j,l$ are very slow on $A$, and all other velocities are fixed).
+
+Let $\tilde f_i$ denote the refined conditional density of $\xi_i$ with respect to $m$ given this data and $\mathcal B_L^c$, and set $A':=A\cap\{|v_i|^2>L\}$. If $A'=\emptyset$, then $\xi_i=*$ a.s.\ under this conditioning and $\int\tilde f_i\log\tilde f_i\dd m=0$. If $A'\ne\emptyset$, then $\epsilon_t>L$ and on $A'$ we have $|v_i|>L^{1/2}$ while $|v_j|\le\frac12L^{1/2}$, so $|v_i-v_j|\ge\frac12L^{1/2}$ and $e_t\ge\frac12|v_i-v_j|^2\ge\frac L8\ge6$. Under the uniform measure $\pi_t$ on the $5$-sphere $\mathcal S_t$ of radius $e_t^{1/2}\ge\sqrt6$, the marginal Lebesgue density $q(w)$ of $v_i$ is bounded by an absolute constant $C_{\mathrm{abs}}$ (explicitly $q(w)\le C_{\mathrm{abs}}e_t^{-3/2}\le C_{\mathrm{abs}}$). The conditional density $\tilde f_i(w)$ on $\{|w|^2>L\}$ is $a^{-1}q(w)\hat\varphi(w)$, where $\hat\varphi(w)$ is the conditional $\pi_t$-average of $\varphi\mathbf1_A$ given $v_i=w$. By Jensen's inequality for $x\log x$ (and since the atom at $*$ has mass $\le1$, contributing $\le0$),
+\[
+\int\tilde f_i\log\tilde f_i\dd m\le\frac1a\Bigl(\int_{A'}\varphi\log\varphi\dd\pi_t+C_{\mathrm{abs}}a+a\log\frac1a\Bigr)\le\frac1a\bigl(H(\varphi)+C\bigr),
+\]
+where we used $\int_{(A')^c}\varphi\log\varphi\dd\pi_t\ge(1-a')\log(1-a')$ with $a'=\int_{A'}\varphi\le a$ and $-a\log a-(1-a')\log(1-a')\le C$.
+
+Now apply the subelliptic logarithmic bound \eqref{eq:3p-log} together with $\log(1+Ax)\le\log(1+A)+x$ (valid for all $A,x\ge0$) and $1+(2e_t)^{|\gamma|/2}\le 2(2e_t+1)^{|\gamma|/2}$:
+\[
+H(\varphi)\le C_1\log\bigl(1+(2e_t)^{|\gamma|/2}\widetilde D_{\gamma,t}(\varphi)\bigr)+C_2\le C_1\,\widetilde D_{\gamma,t}(\varphi)+\frac{|\gamma|C_1}{2}\log(2e_t+1)+C_2+C_1\log2.
+\]
+Whenever $A'\ne\emptyset$, we have $\epsilon_t>L\ge48$ and $2e_t+1\le2\epsilon_t+1$, so $\log(2e_t+1)+1\le C\,\frac{\log(2L+1)}{L}\,\epsilon_t\le C\,\epsilon_t$ (as $s\mapsto\frac{\log(2s+1)}{s}$ is decreasing for $s\ge1$). The probability of choosing $(j,l)$ and seeing the remaining velocities under $\PP(\,\cdot\mid\mathcal B_L^c)$ is the unconditional probability times $\frac{a}{\mathsf p\,\PP(\mathcal B_L^c)}$, so $a$ and $\PP(\mathcal B_L^c)$ cancel identically. Summing over all $N$ choices of $i$ and at most $N^2$ ordered pairs $(j,l)$ (with $\mathsf p\ge\frac{N^2}{16}$) gives
+\[
+I_1\le C_{\gamma,b}\,N\,D_\gamma(F)+C_{\gamma,b}\,N\,\E\bigl[\epsilon_t\mathbf1_{\{\epsilon_t>L\}}\bigr].
+\]
+Since $\epsilon_t\mathbf1_{\{\epsilon_t>L\}}\le 3\sum_{r\in t}|v_r|^2\mathbf1_{\{|v_r|^2>L/3\}}$ (the largest of the three terms exceeds $L/3$ and dominates $\epsilon_t/3$), taking expectations gives $\E[\epsilon_t\mathbf1_{\{\epsilon_t>L\}}]\le 9\,\mathsf T_{L/3}(F)$, and hence
+\[
+I_1\le C_{\gamma,b}\,N\,\bigl(D_\gamma(F)+\mathsf T_{L/3}(F)\bigr).
+\]
+Substituting the bounds on $I_1,I_2,I_3$ into \eqref{eq:static-Isum} and dividing by $N$ proves \eqref{eq:static-master} for every bounded symmetric density $F$.
+
+\emph{Extension to general symmetric densities $F$ with $H(F)<\infty$.} For $R\ge2$, set $F_R:=c_R^{-1}\min(F,R)$ where $c_R:=\int_{\mathcal S_N}\min(F,R)\dd\pi_N\uparrow1$. Because $|\min(F,R)\log\min(F,R)|\le\mathrm e^{-1}+F\log^+F\in L^1(\pi_N)$, dominated convergence gives $h(F_R)\to h(F)$ and $\E_{F_R}[\log F_R;\mathcal B_L]\to\E_F[\log F;\mathcal B_L]$ as $R\to\infty$. Meanwhile $\mathsf T_{L/3}(F_R)\le c_R^{-1}\mathsf T_{L/3}(F)$, and $D_\gamma(F_R)\le c_R^{-1}D_\gamma(F)$ (in case~(i), $x\mapsto\min(x,R)$ is non-decreasing and $1$-Lipschitz, so truncation does not increase $(a-b)\log(a/b)$; in case~(ii), $\sqrt{\min(F,R)}=\min(\sqrt F,\sqrt R)$ is a $1$-Lipschitz normal contraction, which does not increase $|\nabla_{\Sph_{ij}}\sqrt F|$ by the Lipschitz chain rule and preserves $\mathscr D(\mathcal E_{\mathrm L,0}^{(N)})$). Passing $R\to\infty$ yields \eqref{eq:static-master} for all symmetric $F$ with $H(F)<\infty$.
+\end{proof}
+
+We now record the resulting uniform-in-$N$ entropy-production inequalities on $\mathcal S_N$; in particular, no additive $C/N$ error appears, even without an $L^\infty$ bound $F\le\mathrm e^{KN}$. Recall $\eta(x):=x\log x-x+1\ge0$, $\Psi_k(V):=1+\frac1N\sum_{i=1}^N|v_i|^{2k}$, $M_{2k}(F):=\E_F[|v_1|^{2k}]$, $u_k(F):=\frac1N\int_{\mathcal S_N}\eta(F)\Psi_k\dd\pi_N$, and for $\beta\in(0,2]$ and $a>0$, $\Psi_{\beta,a}(V):=\frac1N\sum_{i=1}^N\mathrm e^{a|v_i|^\beta}$, $E_{\beta,a}(F):=\E_F[\mathrm e^{a|v_1|^\beta}]$, and $u_{\beta,a}(F):=\frac1N\int_{\mathcal S_N}\eta(F)\Psi_{\beta,a}\dd\pi_N$.
+
+\begin{theorem}[Uniform-in-$N$ static entropy-production inequalities]\label{thm:static-N}
+Assume case~(i) ($-4\le\gamma\le0$, $0<\nu<2$) or case~(ii) (Landau, $-3\le\gamma\le0$). There exist constants $C_{\gamma,b}\ge1$ and $c_{\gamma,b}>0$ (independent of $N,k,\beta,a$), together with $c_{k,\gamma,b}>0$ (for each $k>1$) and $C_{\beta,a,\gamma,b}>0$ (for each $\beta\in(0,2]$, $a>0$), such that for all $N\ge3$, all $L\ge48$, and every symmetric probability density $F$ on $\mathcal S_N$ with $H(F)<\infty$:
+\begin{enumerate}
+\item[(a)] \emph{(Bounded densities $F\le\mathrm e^{KN}$, $K\ge0$.)}
+\begin{equation}\label{eq:static-N-K}
+h(F)\le C_{\gamma,b}\,L^{1+|\gamma|/2}\,D_\gamma(F)+C_{\gamma,b}\,(1+K)\,\mathsf T_{L/3}(F).
+\end{equation}
+In particular, for every $k>1$,
+\begin{equation}\label{eq:static-N-K-poly}
+D_\gamma(F)\ge c_{k,\gamma,b}\,\frac{h(F)^{1+\frac{1+|\gamma|/2}{k-1}}}{\bigl((1+K)\,M_{2k}(F)\bigr)^{\frac{1+|\gamma|/2}{k-1}}},
+\end{equation}
+and for every $\beta\in(0,2]$ and $a>0$ (interpreting the right-hand side as $0$ when $h(F)=0$),
+\begin{equation}\label{eq:static-N-K-exp}
+D_\gamma(F)\ge c_{\gamma,b}\,\frac{h(F)}{\Bigl(1+\frac2a\log\frac{C_{\beta,a,\gamma,b}\,(1+K)\,E_{\beta,a}(F)}{h(F)}\Bigr)^{\frac{2+|\gamma|}{\beta}}}.
+\end{equation}
+\item[(b)] \emph{(Unbounded densities via weighted entropy, zero $+1/N$ error.)} For every $k>1$,
+\begin{equation}\label{eq:static-N-uk}
+h(F)\le C_{\gamma,b}\,L^{1+|\gamma|/2}\,D_\gamma(F)+C_{\gamma,b}\,3^{k-1}\,L^{-(k-1)}\bigl(u_k(F)+M_{2k}(F)\bigr),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:static-N-uk-opt}
+D_\gamma(F)\ge c_{k,\gamma,b}\,\frac{h(F)^{1+\frac{1+|\gamma|/2}{k-1}}}{\bigl(u_k(F)+M_{2k}(F)\bigr)^{\frac{1+|\gamma|/2}{k-1}}}.
+\end{equation}
+Similarly, for every $\beta\in(0,2]$ and $a>0$, setting $A_{\beta,a}:=\bigl(\frac{4}{a\beta\mathrm e}\bigr)^{2/\beta}$,
+\begin{equation}\label{eq:static-N-uexp}
+h(F)\le C_{\gamma,b}\,L^{1+|\gamma|/2}\,D_\gamma(F)+C_{\gamma,b}\,A_{\beta,a}\,\mathrm e^{-\frac{a}{2}(L/3)^{\beta/2}}\bigl(u_{\beta,a}(F)+E_{\beta,a}(F)\bigr),
+\end{equation}
+and consequently (interpreting the right-hand side as $0$ when $h(F)=0$)
+\begin{equation}\label{eq:static-N-uexp-opt}
+D_\gamma(F)\ge c_{\gamma,b}\,\frac{h(F)}{\Bigl(1+\frac2a\log\frac{C_{\beta,a,\gamma,b}\,(u_{\beta,a}(F)+E_{\beta,a}(F))}{h(F)}\Bigr)^{\frac{2+|\gamma|}{\beta}}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $N=3$, on $\mathcal S_3$ we have $e_t=9$, so the tight three-particle inequality \eqref{eq:3p-tight} gives $H(F)\le C_{\gamma,b}\,\widetilde D_{\gamma,t}(F)\le 3C_{\gamma,b}\,D_\gamma(F)$, i.e.\ $h(F)\le C_{\gamma,b}\,D_\gamma(F)$, which implies all claims immediately (since $L\ge48$, $h(F)\le K\le(1+K)M_{2k}(F)$, $h(F)\le u_k(F)$, and $h(F)\le u_{\beta,a}(F)$).
+
+Now let $N\ge4$ and $L\ge48$, and invoke Proposition~\ref{prop:static-master}. By Markov's inequality, $\PP_F(\mathcal B_L)\le\frac23\mathsf T_L(F)\le\mathsf T_{L/3}(F)$.
+\begin{itemize}
+\item For~(a), $F\le\mathrm e^{KN}$ gives $\frac1N\E_F[\log F;\mathcal B_L]\le K\,\PP_F(\mathcal B_L)\le K\,\mathsf T_{L/3}(F)$, proving \eqref{eq:static-N-K}.
+\item For~(b), use $F\log F=\eta(F)+F-1\le\eta(F)+F$ pointwise to get
+\[
+\frac1N\E_F\bigl[\log F\,;\,\mathcal B_L\bigr]\le\frac1N\int_{\mathcal B_L}\eta(F)\dd\pi_N+\frac1N\PP_F(\mathcal B_L)\le\frac1N\int_{\mathcal B_L}\eta(F)\dd\pi_N+\mathsf T_{L/3}(F).
+\]
+On $\mathcal B_L$, $\frac32<\frac1N\sum_{|v_i|^2>L}|v_i|^2\le L^{-(k-1)}\Psi_k(V)$, so $\mathbf1_{\mathcal B_L}\le\frac23L^{-(k-1)}\Psi_k(V)$ pointwise on $\mathcal S_N$. Since $\eta(F)\ge0$, $\frac1N\int_{\mathcal B_L}\eta(F)\dd\pi_N\le\frac23L^{-(k-1)}u_k(F)$; combining with $\mathsf T_{L/3}(F)\le(3/L)^{k-1}M_{2k}(F)$ proves \eqref{eq:static-N-uk}. For stretched-exponential weights, note that $r^2\mathrm e^{-\frac a2r^\beta}\le A_{\beta,a}$ for all $r\ge0$, so $|v|^2\mathbf1_{\{|v|^2>\lambda\}}\le A_{\beta,a}\mathrm e^{-\frac a2\lambda^{\beta/2}}\mathrm e^{a|v|^\beta}$. Hence $\mathsf T_{L/3}(F)\le A_{\beta,a}\mathrm e^{-\frac a2(L/3)^{\beta/2}}E_{\beta,a}(F)$ and $\mathbf1_{\mathcal B_L}\le\frac23A_{\beta,a}\mathrm e^{-\frac a2L^{\beta/2}}\Psi_{\beta,a}(V)$ pointwise on $\mathcal S_N$, proving \eqref{eq:static-N-uexp}.
+\end{itemize}
+To optimize $L$ (assuming $h(F)>0$): let $W$ denote $(1+K)M_{2k}(F)$ in~(a) or $u_k(F)+M_{2k}(F)$ in~(b). In both cases $W\ge h(F)$ (since $h(F)\le K$ and $M_{2k}(F)\ge3^k>3$ in~(a), while $\Psi_k\ge1$ gives $u_k(F)\ge h(F)$ in~(b)). Choosing
+\[
+L:=48\,\Bigl(\frac{2C_{\gamma,b}W}{h(F)}\Bigr)^{\frac{1}{k-1}}\ge48
+\]
+makes the tail term in \eqref{eq:static-N-K} (resp.\ \eqref{eq:static-N-uk}) at most $\frac12h(F)$ (as $(3/48)^{k-1}<1$), yielding \eqref{eq:static-N-K-poly} and \eqref{eq:static-N-uk-opt}. Similarly, letting $W_{\beta,a}$ denote $(1+K)E_{\beta,a}(F)$ in~(a) or $u_{\beta,a}(F)+E_{\beta,a}(F)$ in~(b) (again $W_{\beta,a}\ge h(F)$ since $\mathrm e^{a|v|^\beta}\ge1$) and $\widetilde A_{\beta,a}:=\max(1,A_{\beta,a})$, choosing
+\[
+L:=\max\Bigl\{48,\;3\Bigl(\frac2a\log\frac{2C_{\gamma,b}\widetilde A_{\beta,a}W_{\beta,a}}{h(F)}\Bigr)^{2/\beta}\Bigr\}
+\]
+makes the logarithm at least $\log 2>0$ and the tail term at most $\frac12h(F)$; since $L^{1+|\gamma|/2}\le 48^{1+|\gamma|/2}(1+\frac2a\log\frac{2C_{\gamma,b}\widetilde A_{\beta,a}W_{\beta,a}}{h(F)})^{(2+|\gamma|)/\beta}$, this yields \eqref{eq:static-N-K-exp} and \eqref{eq:static-N-uexp-opt} with $c_{\gamma,b}$ independent of $\beta,a$.
+\end{proof}
+
+Applying Lemma~\ref{lem:weight-3d} directly on $\mathcal S_N$ (without splitting off fast particles or invoking the subelliptic logarithmic bound \eqref{eq:3p-log}) gives an unconditional entropy-production lower bound whose exponent has the same formal expression as the $N^{-(1+|\gamma|/2)}$ cutoff scaling conjectured by Villani \cite{Vi03}, as reported in \cite{Ro14} (stated there for $\gamma\ge-3$).
+
+\begin{corollary}[Unconditional entropy-production bound for soft potentials]\label{cor:rousset-villani}
+Assume case~(i) ($-4\le\gamma\le0$, $0<\nu<2$) or case~(ii) (Landau, $-3\le\gamma\le0$). There exists $c_{\gamma,b}>0$ such that for all $N\ge3$ and every symmetric probability density $F$ on $\mathcal S_N$,
+\[
+D_\gamma(F)\ge c_{\gamma,b}\,N^{-(1+|\gamma|/2)}\,h(F).
+\]
+\end{corollary}
+\begin{proof}
+For $N=3$ this is \eqref{eq:3p-tight} on $\mathcal S_3$. For $N\ge4$, assume first that $F$ is bounded. Every particle satisfies $|v_i|^2\le3N$ on $\mathcal S_N$, so Lemma~\ref{lem:weight-3d} (with $\tau=1$ and $e_t\le3N$) together with the tight three-particle bound \eqref{eq:3p-tight}, $\frac{13+3N}{N(N-2)}\binom{N}{3}=\frac{(13+3N)(N-1)}{6}\le3N^2$, and \eqref{eq:triple-avg-D} gives
+\[
+N\,h(F)\le\frac{13+3N}{N(N-2)}\sum_t\E_F\bigl[H(F_t)\bigr]\le 3N^2\,C_0\,(6N)^{|\gamma|/2}\cdot 3\,D_\gamma(F)=C_{\gamma,b}'\,N^{2+|\gamma|/2}\,D_\gamma(F).
+\]
+Dividing by $N$ proves the claim for bounded $F$. For an arbitrary symmetric density $F$ (including $H(F)=\infty$), apply this bound to the bounded truncations $F_R:=c_R^{-1}\min(F,R)$ ($R\ge2$, $c_R=\int_{\mathcal S_N}\min(F,R)\dd\pi_N\uparrow1$): as in the proof of Proposition~\ref{prop:static-master}, $D_\gamma(F_R)\le c_R^{-1}D_\gamma(F)$, while $h(F_R)\to h(F)\in[0,\infty]$ as $R\to\infty$ (by monotone convergence for the positive part and bounded convergence for the negative part of $\min(F,R)\log\min(F,R)$). Passing $R\to\infty$ yields the inequality for every $F$. As reported in \cite{Ro14} (where the cutoff scaling $N^{-(1+|\gamma|/2)}$ is attributed to Villani \cite{Vi03} for $\gamma\ge-3$), Rousset \cite{Ro14} described the optimal large-$N$ behavior of the modified logarithmic Sobolev constant for diffusive Landau models and non-cutoff models with $\gamma+\nu\ge2$ as open.
+\end{proof}
+
+\subsection{Static nonlinear Villani--Cercignani inequality without smoothness}\label{sec:static-nonlinear}
+Let $M(v)=(2\pi)^{-3/2}\mathrm e^{-|v|^2/2}$, and for a measurable probability density $f$ on $\R^3$ define its relative entropy $H(f\,|\,M):=\int_{\R^3}f(v)\log\frac{f(v)}{M(v)}\dd v$, energy tail $\mathsf T_\lambda(f):=\int_{\{|v|^2>\lambda\}}|v|^2f(v)\dd v$, moments $M_{2k}(f):=\int_{\R^3}|v|^{2k}f(v)\dd v$, $E_{\beta,a}(f):=\int_{\R^3}\mathrm e^{a|v|^\beta}f(v)\dd v$, and nonlinear entropy production (writing $v':=\frac{v+w}{2}+\frac{|v-w|}{2}\omega$ and $w':=\frac{v+w}{2}-\frac{|v-w|}{2}\omega$ for $\omega\in\Sph$, and writing $D_{\mathrm L,\gamma}^{\mathrm{nl}}(f)$ for case~(ii))
+\[
+D_\gamma^{\mathrm{nl}}(f):=\begin{cases}
+\begin{aligned}[b]
+\frac12\iiint_{\R^3\times\R^3\times\Sph}|v-w|^\gamma\,b\Bigl(\frac{v-w}{|v-w|}\cdot\omega\Bigr)&\bigl(f(v)f(w)-f(v')f(w')\bigr)\\
+&\times\log\frac{f(v)f(w)}{f(v')f(w')}\dd\sigma_{\Sph}(\omega)\dd v\dd w
+\end{aligned} & \text{case~(i)},\\[10pt]
+\begin{aligned}[b]
+\frac12\iint_{\R^3\times\R^3}|v-w|^{\gamma+2}\bigl|\Pi_{(v-w)^\perp}\bigl(\nabla\log f(v)&-\nabla\log f(w)\bigr)\bigr|^2\\
+&\times f(v)f(w)\dd v\dd w
+\end{aligned} & \text{case~(ii)},
+\end{cases}
+\]
+defined as an extended nonnegative number in $[0,\infty]$: in case~(ii), we define $D_\gamma^{\mathrm{nl}}(f):=2\iint_{\R^3\times\R^3}|v-w|^{\gamma+2}|\Pi_{(v-w)^\perp}(\sqrt{f(w)}\nabla\sqrt{f(v)}-\sqrt{f(v)}\nabla\sqrt{f(w)})|^2\dd v\dd w$ when $\sqrt f\in H^1_{\mathrm{loc}}(\R^3)$ (global weak gradient on $\R^3$) and $D_\gamma^{\mathrm{nl}}(f):=+\infty$ otherwise (ruling out discontinuous densities such as indicator balls, whose weak gradient on $\{f>0\}$ vanishes).
+
+\begin{theorem}[Nonlinear Villani--Cercignani inequality without smoothness, lower bounds, or $L^\infty$]\label{thm:nonlinear-static}
+Assume case~(i) ($-4\le\gamma\le0$, $0<\nu<2$) or case~(ii) (Landau, $-3\le\gamma\le0$). There exist constants $C_{\gamma,b}\ge1$ and $c_{\gamma,b}>0$ (independent of $k,\beta,a$), together with $c_{k,\gamma,b}>0$ (for each $k>1$) and $C_{\beta,a,\gamma,b}>0$ (for each $\beta\in(0,2]$, $a>0$), such that for \emph{every} measurable probability density $f$ on $\R^3$ with $\int_{\R^3}vf(v)\dd v=0$, $\int_{\R^3}|v|^2f(v)\dd v=3$, and $H(f\,|\,M)<\infty$:
+\begin{enumerate}
+\item[(a)] For every $L\ge48$ such that $\mathsf T_{L/6}(f)<\frac14$,
+\begin{equation}\label{eq:nonlinear-linear}
+H(f\,|\,M)\le C_{\gamma,b}\,L^{1+|\gamma|/2}\,D_\gamma^{\mathrm{nl}}(f)+C_{\gamma,b}\,\mathsf T_{L/18}(f).
+\end{equation}
+\item[(b)] If $M_{2k}(f)<\infty$ for some $k>1$, then
+\begin{equation}\label{eq:nonlinear-poly}
+D_\gamma^{\mathrm{nl}}(f)\ge c_{k,\gamma,b}\,\frac{H(f\,|\,M)\,\min\bigl(1,\,H(f\,|\,M)\bigr)^{\frac{1+|\gamma|/2}{k-1}}}{M_{2k}(f)^{\frac{1+|\gamma|/2}{k-1}}}.
+\end{equation}
+\item[(c)] If $E_{\beta,a}(f)<\infty$ for some $\beta\in(0,2]$ and $a>0$ (interpreting the right-hand side as $0$ when $H(f\,|\,M)=0$), then
+\begin{equation}\label{eq:nonlinear-exp}
+D_\gamma^{\mathrm{nl}}(f)\ge c_{\gamma,b}\,\frac{H(f\,|\,M)}{\Bigl(1+\frac2a\log\frac{C_{\beta,a,\gamma,b}\,E_{\beta,a}(f)}{\min(1,\,H(f\,|\,M))}\Bigr)^{\frac{2+|\gamma|}{\beta}}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We may assume $D_\gamma^{\mathrm{nl}}(f)<\infty$ (in particular, in case~(ii) we have $\sqrt f\in H^1_{\mathrm{loc}}(\R^3)$). Fix $L\ge48$ with $\mathsf T_{L/6}(f)<\frac14$ and fix $\delta\in(0,\frac14]$. For each $N\ge4$, let $v_1,\dots,v_N$ be i.i.d.\ with density $f$, let $\bar v=\frac1N\sum_{i=1}^Nv_i$, $\Theta=\frac1{3N}\sum_{i=1}^N|v_i-\bar v|^2>0$ a.s., and define the good macroscopic event $\mathcal G_\delta:=\{|\bar v|\le\delta,\;|\Theta-1|\le\delta\}$. By the weak law of large numbers, $\PP(\mathcal G_\delta^c)\to0$ as $N\to\infty$.
+
+Let $q_N(s,e)$ be the Lebesgue density of $(S_N,E_N)=(\sum_{i=1}^Nv_i,\sum_{i=1}^N|v_i|^2)\in\R^3\times(0,\infty)$ under $f^{\otimes N}$ and $q_N^0(s,e)$ its density under $M^{\otimes N}$. Then $(\bar v,\Theta)$ has densities
+\[
+p_N(\bar v,\Theta)=3N^4q_N(N\bar v,N|\bar v|^2+3N\Theta),\qquad p_N^0(\bar v,\Theta)=3N^4q_N^0(N\bar v,N|\bar v|^2+3N\Theta),
+\]
+with ratio $r_N(\bar v,\Theta):=p_N/p_N^0=q_N/q_N^0$. For $N=3$, under $M^{\otimes3}$ the sum $S_3\sim\mathcal N(0,3I_3)$ and centered energy $E_3-|S_3|^2/3\sim\chi_6^2$ are independent with bounded densities, so $\sup_{(s,e)}q_3^0(s,e)\le C_0<\infty$. By data processing for relative entropy applied to $(v_1,v_2,v_3)\mapsto(S_3,E_3)$,
+\[
+\int_{\R^4}q_3\log\frac{q_3}{q_3^0}\dd s\dd e\le 3\,H(f\,|\,M)<\infty.
+\]
+Using $\log^+q_3\le(\log\frac{q_3}{q_3^0})_++\log^+C_0$ and $\int q_3(\log\frac{q_3}{q_3^0})_-\le\mathrm e^{-1}\int q_3^0=\mathrm e^{-1}$, we obtain $\int_{\R^4}q_3\log^+q_3\le 3H(f\,|\,M)+\mathrm e^{-1}+\log^+C_0=:K_f<\infty$. Since $(S_N,E_N)=(S_3,E_3)+(S_{N-3}',E_{N-3}')$ is a sum of independent random vectors, $q_N=q_3*\mu_{N-3}$ is the convolution of $q_3$ with the probability law $\mu_{N-3}$ of $(S_{N-3}',E_{N-3}')$ (which is singular when $N=4$). By Jensen's inequality for the nonnegative convex function $\phi_+(x):=x\log^+x$,
+\begin{align*}
+\int_{\mathcal G_\delta}p_N\log p_N\dd\bar v\dd\Theta&\le\log(3N^4)+\int_{\R^4}\phi_+(q_N)\dd s\dd e\\
+&\le\log(3N^4)+\int_{\R^4}\phi_+(q_3)\dd s\dd e\le\log(3N^4)+K_f.
+\end{align*}
+Meanwhile, under $M^{\otimes N}$, $\bar v\sim\mathcal N(0,\frac1NI_3)$ and $3N\Theta\sim\chi_{3N-3}^2$ are independent, so Stirling's formula gives on $\mathcal G_\delta$ (where $|\Theta-1|\le\delta\le\frac14$ implies $\Theta-1-\log\Theta\le\delta^2$):
+\[
+-\frac1N\log p_N^0(\bar v,\Theta)=\frac12|\bar v|^2+\frac32(\Theta-1-\log\Theta)+\frac{5}{2N}\log\Theta+O\Bigl(\frac{\log N}{N}\Bigr)\le 3\delta^2+O\Bigl(\frac{\log N}{N}\Bigr).
+\]
+Adding the two estimates yields
+\begin{equation}\label{eq:nl-rN}
+\limsup_{N\to\infty}\frac1N\E\bigl[\log r_N(\bar v,\Theta)\,;\,\mathcal G_\delta\bigr]\le 3\delta^2.
+\end{equation}
+
+Let $F^{\bar v,\Theta}$ be the conditional density of the rescaled velocities $w_i:=\Theta^{-1/2}(v_i-\bar v)\in\mathcal S_N$ given $(\bar v,\Theta)$ relative to $\pi_N$. Since $\log\frac{f^{\otimes N}(V)}{M^{\otimes N}(V)}=\log r_N(\bar v,\Theta)+\log F^{\bar v,\Theta}(W)$ and $H(f\,|\,M)<\infty$ (so $H(F^{\bar v,\Theta})<\infty$ a.s.), the $L^1$ law of large numbers $\frac1N\sum_{i=1}^N\log\frac{f(v_i)}{M(v_i)}\to H(f\,|\,M)$ in $L^1$ together with $\PP(\mathcal G_\delta^c)\to0$ and \eqref{eq:nl-rN} implies
+\begin{equation}\label{eq:nl-lhs}
+\liminf_{N\to\infty}\E\bigl[h(F^{\bar v,\Theta})\,;\,\mathcal G_\delta\bigr]\ge H(f\,|\,M)-3\delta^2.
+\end{equation}
+
+On the other hand, in case~(ii) the tensor product $U(V):=\prod_{i=1}^N\sqrt{f(v_i)}$ belongs to $H^1(B_R^N)$ on every ball $B_R\subset\R^3$ (since $\sqrt f\in H^1_{\mathrm{loc}}(\R^3)$), so under the smooth diffeomorphism $(\bar v,\Theta,W)\mapsto\bar v+\Theta^{1/2}W$ on $\mathcal G_\delta$ we have $\sqrt{F^{\bar v,\Theta}}\in H^1(\mathcal S_N)$ (hence $\sqrt{F^{\bar v,\Theta}_t}\in H^1(\mathcal S_t)\subset\mathscr D(\mathcal E_{\mathrm L,0})$ after rescaling for a.e.\ triple $t$) for a.e.\ $(\bar v,\Theta)\in\mathcal G_\delta$. Applying Proposition~\ref{prop:static-master} to $F^{\bar v,\Theta}$ on $\mathcal G_\delta$ and taking expectations gives
+\begin{multline}\label{eq:nl-rhs}
+\E\bigl[h(F^{\bar v,\Theta})\,;\,\mathcal G_\delta\bigr]\le\frac1N\E\bigl[\log F^{\bar v,\Theta}(W)\,;\,\mathcal B_L\cap\mathcal G_\delta\bigr]\\
++C_{\gamma,b}\,L^{1+|\gamma|/2}\,\E\bigl[D_\gamma(F^{\bar v,\Theta})\,;\,\mathcal G_\delta\bigr]+C_{\gamma,b}\,\E\bigl[\mathsf T_{L/3}(F^{\bar v,\Theta})\,;\,\mathcal G_\delta\bigr],
+\end{multline}
+where $\mathcal B_L=\{\sum_{i=1}^N|w_i|^2\mathbf1_{\{|w_i|^2>L\}}>\frac32N\}$. We estimate the three terms on the right-hand side of \eqref{eq:nl-rhs} on $\mathcal G_\delta$ (where $\Theta\ge\frac34$ and $|\bar v|\le\frac14$, so $|w_i|^2=\Theta^{-1}|v_i-\bar v|^2\le 3|v_i|^2+1$):
+\begin{itemize}
+\item \emph{Bad set term.} If $|w_i|^2>L\ge48$, then $|v_i|^2>\frac{L-1}{3}>\frac L6$ and $|w_i|^2\le 4|v_i|^2$, so $\frac1N\sum_{i=1}^N|w_i|^2\mathbf1_{\{|w_i|^2>L\}}\le\frac4N\sum_{i=1}^N|v_i|^2\mathbf1_{\{|v_i|^2>L/6\}}$, which converges in probability to $4\mathsf T_{L/6}(f)<1<\frac32$. Hence $\PP(\mathcal B_L\cap\mathcal G_\delta)\to0$. Writing $\log F^{\bar v,\Theta}(W)=\sum_{i=1}^N\log\frac{f(v_i)}{M(v_i)}-\log r_N(\bar v,\Theta)$, the first sum divided by $N$ converges to $0$ on $\mathcal B_L\cap\mathcal G_\delta$ by the $L^1$ law of large numbers, while $-\frac1N\E[\log r_N(\bar v,\Theta);\mathcal B_L\cap\mathcal G_\delta]\le\frac1N\E[(\log r_N(\bar v,\Theta))_-]\le\frac1{\mathrm eN}\to0$ (as $r(\log r)_-\le\mathrm e^{-1}$ integrated against $p_N^0$). Hence $\limsup_{N\to\infty}\frac1N\E[\log F^{\bar v,\Theta}(W);\mathcal B_L\cap\mathcal G_\delta]\le0$.
+\item \emph{Dissipation term.} Because $\sqrt{F^{\bar v,\Theta}}\in H^1(\mathcal S_N)$ for a.e.\ $(\bar v,\Theta)\in\mathcal G_\delta$ in case~(ii), the closed-form production $D_{\mathrm L,\gamma}(F^{\bar v,\Theta})$ coincides with the weak-gradient integral \eqref{eq:DL-H1} by monotone convergence (and the collision-sphere projection annihilates derivatives in $(\bar v,\Theta)$). Since collisions conserve $(\bar v,\Theta)$ and the pair production scales by $\Theta^{\gamma/2}$ under $v_i=\bar v+\Theta^{1/2}w_i$, Fubini's theorem in smooth coordinates on $\mathcal G_\delta$ (and exhausting $\{|\bar v|\le j,\;1/j\le\Theta\le j\}$ globally) yields
+\[
+D_\gamma^{\mathrm{nl}}(f)=\E\bigl[\Theta^{\gamma/2}\,D_\gamma(F^{\bar v,\Theta})\bigr]\ge(1+\delta)^{\gamma/2}\,\E\bigl[D_\gamma(F^{\bar v,\Theta})\,;\,\mathcal G_\delta\bigr],
+\]
+using $\gamma\le0$ and $\Theta\le1+\delta$ on $\mathcal G_\delta$.
+\item \emph{Energy tail term.} If $|w_i|^2>\frac L3\ge16$ on $\mathcal G_\delta$, then $|v_i|^2>\frac{L/3-1}{3}>\frac L{18}$ and $|w_i|^2\le4|v_i|^2$, so $\E[\mathsf T_{L/3}(F^{\bar v,\Theta});\mathcal G_\delta]\le 4\mathsf T_{L/18}(f)$.
+\end{itemize}
+Combining \eqref{eq:nl-lhs} and \eqref{eq:nl-rhs}, letting $N\to\infty$, and then sending $\delta\downarrow0$ proves \eqref{eq:nonlinear-linear}.
+
+Finally, let $\widetilde C_0:=C_{\gamma,b}+1>1$ where $C_{\gamma,b}\ge1$ is the constant in \eqref{eq:nonlinear-linear}, and assume $H(f\,|\,M)>0$. For~(b), set
+\[
+L:=48\,\Bigl(\frac{4\widetilde C_0\,M_{2k}(f)}{\min(1,\,H(f\,|\,M))}\Bigr)^{\frac{1}{k-1}}.
+\]
+Since $M_{2k}(f)\ge3^k>3$ by Jensen's inequality, we have $L\ge48$. Moreover, $\mathsf T_{L/6}(f)\le(6/L)^{k-1}M_{2k}(f)\le(6/48)^{k-1}\frac{\min(1,H(f|M))}{4\widetilde C_0}<\frac14$ and $\widetilde C_0\mathsf T_{L/18}(f)\le \widetilde C_0(18/48)^{k-1}\frac{\min(1,H(f|M))}{4\widetilde C_0}\le\frac14H(f\,|\,M)$. Substituting into \eqref{eq:nonlinear-linear} yields $\frac34H(f\,|\,M)\le \widetilde C_0L^{1+|\gamma|/2}D_\gamma^{\mathrm{nl}}(f)$, which is \eqref{eq:nonlinear-poly}. For~(c), set $\widetilde A_{\beta,a}:=\max\bigl(1,(\frac{4}{a\beta\mathrm e})^{2/\beta}\bigr)$ and
+\[
+L:=\max\Bigl\{48,\;18\Bigl(\frac2a\log\frac{4\widetilde C_0\widetilde A_{\beta,a}E_{\beta,a}(f)}{\min(1,\,H(f\,|\,M))}\Bigr)^{2/\beta}\Bigr\}.
+\]
+Then the logarithm is at least $\log 4>0$, $\mathsf T_{L/6}(f)\le\mathsf T_{L/18}(f)\le\widetilde A_{\beta,a}\mathrm e^{-\frac a2(L/18)^{\beta/2}}E_{\beta,a}(f)\le\frac{\min(1,H(f|M))}{4\widetilde C_0}<\frac14$, and $\widetilde C_0\mathsf T_{L/18}(f)\le\frac14H(f\,|\,M)$, so \eqref{eq:nonlinear-linear} gives \eqref{eq:nonlinear-exp} with $c_{\gamma,b}$ independent of $\beta,a$.
+\end{proof}
+
+
+\section{Uniform-in-\texorpdfstring{$N$}{N} quantitative relaxation for soft potentials and Landau}\label{sec:dynamics}
+
+In this section we combine the uniform-in-$N$ static entropy-production inequalities of Section~\ref{sec:static} with self-contained pointwise moment and weighted-entropy propagation estimates on $\mathcal S_N$ to prove quantitative uniform-in-$N$ relaxation rates without chaos, $L^\infty$, or Fisher-information assumptions. For the non-cutoff Boltzmann particle system with $-2\le\gamma\le0$ and $0<\nu<2$, we obtain every polynomial relaxation rate under finite polynomial moments and weighted entropies (including the strong-singularity Maxwell range $1\le\nu<2$). For the $N$-particle Landau diffusion with $-2\le\gamma\le0$, a pointwise Gaussian Lyapunov bound at $a=\frac{1}{2000}$ yields uniform-in-$N$ stretched-exponential relaxation $\exp(-c_\gamma t^{\frac{2}{4+|\gamma|}})$ without chaos or Fisher information. Throughout this section, constants $c_{k,\gamma,b},C_{k,\gamma,b}>0$ in the non-cutoff Boltzmann case may also depend on $B_2:=\int_{\Sph}\sin^2\theta\,b(\cos\theta)\dd\sigma_{\Sph}(\omega)$ in addition to $(b_1,\theta_0,\nu)$. We also record the immediate nonlinear PDE corollaries for arbitrary measurable density curves (in particular, weak and $H$-solutions) of the homogeneous Boltzmann and Landau equations down to $\gamma=-4$ and Coulomb $\gamma=-3$ obeying \eqref{eq:pde-H-ineq} and an all-time moment bound.
+
+\subsection{Canonical \texorpdfstring{$N$}{N}-particle Markov semigroups via monotone closed forms}\label{sec:dynamics-semigroup}
+Fix $N\ge3$ and $-2\le\gamma\le0$. We define the canonical symmetric Markov semigroups on $L^2(\pi_N)$ (and $L^1(\pi_N)$) in all three models of this paper (non-cutoff Boltzmann, Landau, and the cutoff soft-potential model of Section~\ref{sec:cutoff-counter}) by monotone approximation of closed Dirichlet forms.
+
+\begin{lemma}[Monotone closed-form semigroups and entropy dissipation]\label{lem:semigroup}
+Fix $N\ge3$.
+\begin{enumerate}
+\item[(a)] \emph{(Non-cutoff Boltzmann, $-2\le\gamma\le0$, $0<\nu<2$.)} Let $b:[-1,1]\to[0,\infty]$ satisfy \eqref{eq:b-grazing} and the weak-integrability condition
+\begin{equation}\label{eq:b-weak-int}
+B_1:=\int_{\Sph}(1-\omega\cdot e)\,b(\omega\cdot e)\dd\sigma_{\Sph}(\omega)<\infty.
+\end{equation}
+For each integer $n\ge1$, let $\mathcal L_{\mathrm B,\gamma}^{(n)}$ be the bounded symmetric pure-jump Markov generator on $L^2(\pi_N)$ with kernel $B_n(r,\cos\theta):=\min\{r^\gamma,n\}\min\{b(\cos\theta),n\}\mathbf1_{\{\theta\ge1/n\}}$, rate $\frac{2}{N-1}\sum_{1\le i<j\le N}$, and semigroup $S_t^{(n)}=\mathrm e^{t\mathcal L_{\mathrm B,\gamma}^{(n)}}$. As $n\to\infty$, the Dirichlet forms $\mathcal E_{\mathrm B,\gamma}^{(n)}(u):=\langle-\mathcal L_{\mathrm B,\gamma}^{(n)}u,u\rangle_{L^2(\pi_N)}$ increase monotonically to a densely defined closed Markovian form $\mathcal E_{\mathrm B,\gamma}$ (containing $C^\infty(\mathcal S_N)$) whose self-adjoint Markov semigroup $S_t$ satisfies $S_t^{(n)}u\to S_tu$ strongly in $L^2(\pi_N)$ for every $u\in L^2(\pi_N)$ and $t\ge0$. Moreover, $S_t$ preserves symmetry, nonnegativity, mass, and $L^p(\pi_N)$ bounds ($1\le p\le\infty$), and for every symmetric probability density $F_0$ on $\mathcal S_N$ with $H(F_0)<\infty$ and all $0\le t_1\le t_2$,
+\begin{equation}\label{eq:entropy-dissip-int}
+h\bigl(S_{t_2}F_0\bigr)+\int_{t_1}^{t_2}D_{\mathrm B,\gamma}\bigl(S_sF_0\bigr)\dd s\le h\bigl(S_{t_1}F_0\bigr).
+\end{equation}
+The exact same monotone construction (with $\min\{r^\gamma,n\}\min\{b(\cos\theta),n\}$) defines the canonical cutoff semigroup $S_t=\lim_{n\to\infty}S_t^{(n)}$ for any integrable $b\in L^1(\sigma_{\Sph})$ and $-3<\gamma<0$ used in Section~\ref{sec:cutoff-counter}.
+
+\item[(b)] \emph{(Landau, $-2\le\gamma\le0$.)} For $\varepsilon\in(0,1]$ and $\delta\in(0,1]$, set $A_\varepsilon(z):=(|z|^2+\varepsilon)^{\gamma/2}(|z|^2I_3-z\otimes z)\in C^\infty(\R^3;\R^{3\times3})$ and let $\mathcal L_{\mathrm L,\varepsilon,\delta}:=\mathcal L_{\mathrm L,\varepsilon}+\delta\Delta_{\mathcal S_N}$, where $\Delta_{\mathcal S_N}$ is the Laplace--Beltrami operator on $\mathcal S_N$ and
+\begin{equation}\label{eq:landau-reg-gen}
+\mathcal L_{\mathrm L,\varepsilon}u(V):=\frac{1}{N-1}\sum_{1\le i<j\le N}(\nabla_{v_i}-\nabla_{v_j})\cdot\Bigl(A_\varepsilon(v_i-v_j)(\nabla_{v_i}-\nabla_{v_j})u(V)\Bigr).
+\end{equation}
+Then $\mathcal L_{\mathrm L,\varepsilon,\delta}$ is a smooth uniformly elliptic self-adjoint Markov generator on $\mathcal S_N$ with semigroup $S_t^{\varepsilon,\delta}$. Sending $\delta\downarrow0$ yields a strong $L^2(\pi_N)$ limit $S_t^\varepsilon$ corresponding to the Friedrichs closure $\overline{\mathcal E_{\mathrm L,\varepsilon}}$ of $(\mathcal E_{\mathrm L,\varepsilon},C^\infty(\mathcal S_N))$, and as $\varepsilon\downarrow0$ the closed forms $\overline{\mathcal E_{\mathrm L,\varepsilon}}$ increase monotonically to a densely defined closed Markovian form $\mathcal E_{\mathrm L,\gamma}$ (containing $C^\infty(\mathcal S_N)$) with symmetric Markov semigroup $S_t=\lim_{\varepsilon\downarrow0}S_t^\varepsilon$ (strongly in $L^2(\pi_N)$). For every symmetric probability density $F_0$ on $\mathcal S_N$ with $H(F_0)<\infty$ and all $0\le t_1\le t_2$,
+\begin{equation}\label{eq:entropy-dissip-landau}
+h\bigl(S_{t_2}F_0\bigr)+\int_{t_1}^{t_2}D_{\mathrm L,\gamma}\bigl(S_sF_0\bigr)\dd s\le h\bigl(S_{t_1}F_0\bigr),
+\end{equation}
+where $D_{\mathrm L,\gamma}(G):=\frac4N\mathcal E_{\mathrm L,\gamma}(\sqrt G)$ satisfies $\frac1{\binom{N}{3}}\sum_t\E_G[(2e_t)^{-|\gamma|/2}\mathcal D_{\mathrm L,0}(\widetilde G_t)]\le 3\,D_{\mathrm L,\gamma}(G)$ (matching \eqref{eq:triple-avg-D}, so all static inequalities of Section~\ref{sec:static} apply to $D_{\mathrm L,\gamma}$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $u\in C^\infty(\mathcal S_N)$, the geodesic distance on the sphere $\mathcal S_N$ is at most $\frac{\pi}{2}$ times the Euclidean chord distance, and $|V-V_{ij,\omega}|^2=|v_i-v_j|^2(1-\omega\cdot\hat u_{ij})$, so
+\begin{align*}
+\mathcal E_{\mathrm B,\gamma}^{(n)}(u)&\le\frac{\pi^2\|\nabla_{\mathcal S_N} u\|_\infty^2}{4(N-1)}\sum_{i<j}\int_{\mathcal S_N}\int_{\Sph}|v_i-v_j|^{\gamma+2}(1-\omega\cdot\hat u_{ij})b(\omega\cdot\hat u_{ij})\dd\sigma_{\Sph}(\omega)\dd\pi_N(V)\\
+&\le\frac{\pi^2N}{8}(6N)^{1+\gamma/2}B_1\|\nabla_{\mathcal S_N} u\|_\infty^2<\infty
+\end{align*}
+since $\gamma+2\ge0$ (and in the cutoff case $-3<\gamma<0$ with $N\ge3$, $|v_i-v_j|^\gamma\in L^1(\pi_N)$ while $b\in L^1(\sigma_{\Sph})$). Hence $\mathcal E_{\mathrm B,\gamma}(u):=\sup_n\mathcal E_{\mathrm B,\gamma}^{(n)}(u)$ is finite on the dense subspace $C^\infty(\mathcal S_N)$ and is closed on $\mathscr D(\mathcal E_{\mathrm B,\gamma})=\{u\in L^2(\pi_N):\mathcal E_{\mathrm B,\gamma}(u)<\infty\}$ by Fatou's lemma. For every $\lambda>0$, the resolvents $R_\lambda^{(n)}:=(I-\lambda\mathcal L_{\mathrm B,\gamma}^{(n)})^{-1}$ form a decreasing sequence of positive self-adjoint contractions on $L^2(\pi_N)$ (since $\langle R_\lambda^{(n)}f,f\rangle=\max_{v}\{\langle 2v,f\rangle-\|v\|^2-\lambda\mathcal E_{\mathrm B,\gamma}^{(n)}(v)\}$ decreases with $n$), so $R_\lambda^{(n)}\to R_\lambda$ strongly in $L^2(\pi_N)$, where $R_\lambda=(I-\lambda\mathcal L_{\mathrm B,\gamma})^{-1}$ is the resolvent of the generator of $\mathcal E_{\mathrm B,\gamma}$ (as for each fixed $m$, the variational maximizers $v_n=R_\lambda^{(n)}f$ satisfy $\sup_{n\ge m}\mathcal E_{\mathrm B,\gamma}^{(m)}(v_n)\le\lambda^{-1}\|f\|^2$, whence $v=\lim v_n\in\mathscr D(\mathcal E_{\mathrm B,\gamma})$ attains the limiting maximum). By the Trotter--Kato theorem, $S_t^{(n)}u\to S_tu$ strongly in $L^2(\pi_N)$ uniformly on compact time intervals.
+
+For any bounded strictly positive symmetric density $F_0$ (i.e.\ $0<c\le F_0\le\Lambda$) and any $n\ge m\ge1$, the pure-jump semigroup satisfies the exact identity $h(S_t^{(n)}F_0)+\int_0^tD_{\mathrm B,\gamma}^{(n)}(S_s^{(n)}F_0)\dd s=h(F_0)$, and $D_{\mathrm B,\gamma}^{(n)}\ge D_{\mathrm B,\gamma}^{(m)}$. Passing to a subsequence along which $S_s^{(n)}F_0(V)\to S_sF_0(V)$ for a.e.\ $(s,V)\in[0,t]\times\mathcal S_N$ (since $S_s^{(n)}F_0\to S_sF_0$ in $L^2([0,t]\times\mathcal S_N)$ and remains bounded in $[c,\Lambda]$), Fatou's lemma on the nonnegative integrand of $D_{\mathrm B,\gamma}^{(m)}$ gives $h(S_tF_0)+\int_0^tD_{\mathrm B,\gamma}^{(m)}(S_sF_0)\dd s\le h(F_0)$. Letting $m\to\infty$ by monotone convergence gives \eqref{eq:entropy-dissip-int} for $t_1=0$. For general $F_0$ with $H(F_0)<\infty$, approximating by strictly positive bounded densities $F_{0,\Lambda,\varepsilon}:=(1-\varepsilon)c_\Lambda^{-1}\min(F_0,\Lambda)+\varepsilon$ ($\varepsilon\downarrow0$, then $\Lambda\to\infty$, so $h(F_{0,\Lambda,\varepsilon})\to h(F_0)$ and $S_sF_{0,\Lambda,\varepsilon}\to S_sF_0$ in $L^1([0,t]\times\mathcal S_N)$) and applying Fatou's lemma along an a.e.-convergent subsequence gives \eqref{eq:entropy-dissip-int} for $t_1=0$; applying this to $S_{t_1}F_0$ using the semigroup property gives \eqref{eq:entropy-dissip-int} for all $0\le t_1\le t_2$.
+
+(b) Because $A_\varepsilon(z)\in C^\infty(\R^3;\R^{3\times3})$ is symmetric, positive semidefinite, and satisfies $A_\varepsilon(z)z=0$, the vector fields $A_\varepsilon(v_i-v_j)(\nabla_{v_i}-\nabla_{v_j})u$ are tangent to the collision spheres (hence to $\mathcal S_N$), and integration by parts along the rotation-invariant measure $\pi_N$ yields $\langle-\mathcal L_{\mathrm L,\varepsilon}u,w\rangle_{L^2(\pi_N)}=\mathcal E_{\mathrm L,\varepsilon}(u,w)$ for $u,w\in C^\infty(\mathcal S_N)$. Adding $\delta\Delta_{\mathcal S_N}$ gives a smooth uniformly elliptic self-adjoint operator $\mathcal L_{\mathrm L,\varepsilon,\delta}$ on the compact manifold $\mathcal S_N$. For fixed $\varepsilon>0$ and $\lambda>0$, the closed forms $\mathcal E_{\mathrm L,\varepsilon,\delta}(u)=\mathcal E_{\mathrm L,\varepsilon}(u)+\delta\|\nabla_{\mathcal S_N}u\|_{L^2(\pi_N)}^2$ decrease monotonically as $\delta\downarrow0$, so the positive self-adjoint resolvents $R_\lambda^{\varepsilon,\delta}=(I-\lambda\mathcal L_{\mathrm L,\varepsilon,\delta})^{-1}$ increase strongly to a bounded self-adjoint contraction $R_\lambda^\varepsilon$. For every $f\in L^2(\pi_N)$ and $w\in C^\infty(\mathcal S_N)$, $\langle R_\lambda^{\varepsilon,\delta}f,f\rangle\ge\langle 2w,f\rangle-\|w\|^2-\lambda\mathcal E_{\mathrm L,\varepsilon,\delta}(w)\to\langle 2w,f\rangle-\|w\|^2-\lambda\mathcal E_{\mathrm L,\varepsilon}(w)$ as $\delta\downarrow0$, while $\mathcal E_{\mathrm L,\varepsilon,\delta}\ge\overline{\mathcal E_{\mathrm L,\varepsilon}}$ implies $\langle R_\lambda^{\varepsilon,\delta}f,f\rangle\le\max_{v\in\mathscr D(\overline{\mathcal E_{\mathrm L,\varepsilon}})}\{\langle 2v,f\rangle-\|v\|^2-\lambda\overline{\mathcal E_{\mathrm L,\varepsilon}}(v)\}$; since $C^\infty(\mathcal S_N)$ is a core for $\overline{\mathcal E_{\mathrm L,\varepsilon}}$, $R_\lambda^\varepsilon$ equals the resolvent of $\overline{\mathcal E_{\mathrm L,\varepsilon}}$ and $S_t^{\varepsilon,\delta}\to S_t^\varepsilon$ strongly in $L^2(\pi_N)$. Since $(r^2+\varepsilon)^{\gamma/2}\uparrow r^\gamma$ monotonically as $\varepsilon\downarrow0$ (as $\gamma\le0$), the closed forms $\overline{\mathcal E_{\mathrm L,\varepsilon}}$ increase monotonically with $\varepsilon\downarrow0$ and are uniformly bounded on $C^\infty(\mathcal S_N)$ (since $\gamma+2\ge0$, $|v_i-v_j|^{\gamma+2}\le(6N)^{1+\gamma/2}$), so $\mathcal E_{\mathrm L,\gamma}(u):=\sup_{\varepsilon\in(0,1]}\overline{\mathcal E_{\mathrm L,\varepsilon}}(u)$ is a densely defined closed Markovian form and $S_t^\varepsilon\to S_t$ strongly in $L^2(\pi_N)$ by the same monotone-resolvent argument as in (a).
+
+For any smooth strictly positive symmetric density $F_0\in C^\infty(\mathcal S_N)$ and any $0<\varepsilon\le\varepsilon_0\le1$, $\delta>0$, the smooth positive solution $F_{\varepsilon,\delta}(t)=S_t^{\varepsilon,\delta}F_0$ satisfies
+\[
+h\bigl(F_{\varepsilon,\delta}(t)\bigr)+\frac4N\int_0^t\overline{\mathcal E_{\mathrm L,\varepsilon_0}}\bigl(\sqrt{F_{\varepsilon,\delta}(s)}\bigr)\dd s\le h\bigl(F_{\varepsilon,\delta}(t)\bigr)+\frac4N\int_0^t\mathcal E_{\mathrm L,\varepsilon,\delta}\bigl(\sqrt{F_{\varepsilon,\delta}(s)}\bigr)\dd s=h(F_0).
+\]
+Since $|\sqrt a-\sqrt b|^2\le|a-b|$ for $a,b\ge0$, strong $L^1(\pi_N)$ convergence $F_{\varepsilon,\delta}(s)\to F_\varepsilon(s)\to F(s)$ implies $\sqrt{F_{\varepsilon,\delta}(s)}\to\sqrt{F_\varepsilon(s)}\to\sqrt{F(s)}$ in $L^2(\pi_N)$ as $\delta\downarrow0$ and then $\varepsilon\downarrow0$. By $L^2(\pi_N)$-lower semicontinuity of the closed quadratic form $\overline{\mathcal E_{\mathrm L,\varepsilon_0}}$ and Fatou's lemma, $h(S_tF_0)+\frac4N\int_0^t\overline{\mathcal E_{\mathrm L,\varepsilon_0}}(\sqrt{S_sF_0})\dd s\le h(F_0)$. Letting $\varepsilon_0\downarrow0$ by monotone convergence gives \eqref{eq:entropy-dissip-landau} for smooth positive $F_0$, and approximating general $F_0$ with $H(F_0)<\infty$ by $\mathrm e^{r\Delta_{\mathcal S_N}}F_{0,\Lambda,\varepsilon}$ ($r\downarrow0$, $\varepsilon\downarrow0$, then $\Lambda\to\infty$, again using $|\sqrt a-\sqrt b|^2\le|a-b|$) extends \eqref{eq:entropy-dissip-landau} to all $F_0$ with $H(F_0)<\infty$ and all $0\le t_1\le t_2$. Finally, for any $u\in C^\infty(\mathcal S_N)$ and any triple $t=\{i,j,l\}$, $(|v_r-v_s|^2+\varepsilon)^{\gamma/2}\ge(2e_t+\varepsilon)^{\gamma/2}$ on $\mathcal S_t$ and each unordered pair $\{r,s\}$ lies in $N-2$ triples, giving the exact combinatorial identity $\frac{4}{N(N-1)}\sum_{1\le r<s\le N}=\frac{2}{3\binom{N}{3}}\sum_t\sum_{r<s\in t}$; recalling $\mathcal D_{\mathrm L,0}(\widetilde G_t)=2\sum_{r<s\in t}\int_{\mathcal S_3}|\tilde v_r-\tilde v_s|^2|\Pi(\tilde v_r-\tilde v_s)(\nabla_{\tilde v_r}-\nabla_{\tilde v_s})\sqrt{\widetilde G_t}|^2\dd\pi_3$, we obtain
+\[
+\frac{1}{\binom{N}{3}}\sum_t\E_{\pi_N}\Bigl[(2e_t+\varepsilon)^{\gamma/2}\cdot2\sum_{r<s\in t}|v_r-v_s|^2\bigl|\Pi(v_r-v_s)(\nabla_{v_r}-\nabla_{v_s})u\bigr|^2\Bigr]\le 3\cdot\frac{4}{N}\mathcal E_{\mathrm L,\varepsilon}(u).
+\]
+Passing to the closure $\overline{\mathcal E_{\mathrm L,\varepsilon}}$ (via $u_m\in C^\infty(\mathcal S_N)$ converging in $\mathscr D(\overline{\mathcal E_{\mathrm L,\varepsilon}})$, hence in $\mathscr D(\mathcal E_{\mathrm L,0})$ on a.e.\ $\mathcal S_t$ along a subsequence, and applying Fatou's lemma) and then letting $\varepsilon\downarrow0$ yields $\frac1{\binom{N}{3}}\sum_t\E_G[(2e_t)^{-|\gamma|/2}\mathcal D_{\mathrm L,0}(\widetilde G_t)]\le 3\,D_{\mathrm L,\gamma}(G)$.
+\end{proof}
+
+\subsection{Pointwise 3D Povzner and Gaussian Lyapunov bounds on \texorpdfstring{$\mathcal S_N$}{S\_N}}\label{sec:dynamics-povzner}
+We now establish pointwise upper bounds on the action of the regularized generators on polynomial weights $\Psi_k(V)=1+\frac1N\sum_{i=1}^N|v_i|^{2k}$ ($k\ge2$) and (for Landau) on the Gaussian weight $\Psi_{2,a}(V)=\frac1N\sum_{i=1}^N\mathrm e^{a|v_i|^2}$ at $a=\frac{1}{2000}$.
+
+\begin{proposition}[Pointwise 3D Povzner bound for soft potentials and Landau]\label{prop:povzner-soft}
+Let $-2\le\gamma\le0$ and $k\ge2$.
+\begin{enumerate}
+\item[(a)] \emph{(Non-cutoff Boltzmann.)} Assume \eqref{eq:b-grazing} and \eqref{eq:b-weak-int}, with $B_2:=\int_{\Sph}\sin^2\theta\,b(\cos\theta)\dd\sigma_{\Sph}(\omega)\in(0,2B_1]$. There exist $n_0=n_0(b)\ge1$ and $C_{k,\gamma,b},c_{k,\gamma,b}>0$ (independent of $N,n$) such that for all $N\ge4$, $n\ge n_0$, and $V\in\mathcal S_N$,
+\begin{equation}\label{eq:povzner-B}
+\mathcal L_{\mathrm B,\gamma}^{(n)}\Psi_k(V)\le C_{k,\gamma,b}-c_{k,\gamma,b}\cdot\frac1N\sum_{i=1}^N|v_i|^{2k-|\gamma|}.
+\end{equation}
+\item[(b)] \emph{(Landau.)} There exist constants $C_{k,\gamma},c_{k,\gamma}>0$ (independent of $N$ and $\varepsilon$) such that for all $N\ge4$, all $\varepsilon\in(0,1]$, and every $V\in\mathcal S_N$,
+\begin{equation}\label{eq:povzner-L}
+\mathcal L_{\mathrm L,\varepsilon}\Psi_k(V)\le C_{k,\gamma}-c_{k,\gamma}\cdot\frac1N\sum_{i=1}^N|v_i|^{2k-|\gamma|}.
+\end{equation}
+\end{enumerate}
+Consequently, for the canonical semigroup $F(t)=S_tF_0$ of either model (and all $N\ge4$), every symmetric probability density $F_0$ on $\mathcal S_N$ with finite $M_{2k}(F_0)$ and $u_k(F_0)$ satisfies, for all $t\ge0$:
+\begin{equation}\label{eq:moment-uk-prop}
+M_{2k}\bigl(F(t)\bigr)\le M_{2k}(F_0)+C_{k,\gamma,b}\,t,\qquad u_k\bigl(F(t)\bigr)\le u_k(F_0)+C_{k,\gamma,b}\,t\,h(F_0),
+\end{equation}
+and when $\gamma=0$ (Maxwell molecules with any $0<\nu<2$, or Maxwell Landau), there exists $C'_{k,b}>0$ (independent of $N,t$) such that the bounds are uniform in time:
+\begin{equation}\label{eq:moment-uk-maxwell}
+M_{2k}\bigl(F(t)\bigr)\le M_{2k}(F_0)+C'_{k,b},\qquad u_k\bigl(F(t)\bigr)\le u_k(F_0)+C'_{k,b}\,h(F_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+(a) Fix a pair $(v,w)\in(\R^3)^2$, set $s_1=|v|^2$, $s_2=|w|^2$, $S=s_1+s_2$, $m=\frac{v+w}{2}$, $u=\frac{v-w}{2}$, and parametrize $\omega\in\Sph$ by polar angle $\theta=\angle(\hat u,\omega)\in[0,\pi]$ and unit vector $\xi\perp\hat u$ (with azimuthal angle $\varphi\in[0,2\pi)$). Then $|v'|^2=\tilde s_1+\Delta_2$ and $|w'|^2=\tilde s_2-\Delta_2$, where with $\alpha:=\sin^2(\frac\theta2)\in[0,1]$,
+\[
+\tilde s_1:=(1-\alpha)s_1+\alpha s_2,\qquad\tilde s_2:=\alpha s_1+(1-\alpha)s_2,\qquad\Delta_2:=2|u|(m\cdot\xi)\sin\theta.
+\]
+Here $\Delta_2$ has zero azimuthal mean and azimuthal second moment $\overline{\Delta_2^2}=2|u|^2|m_\perp|^2\sin^2\theta=2|m\times u|^2\sin^2\theta=\frac12|v\times w|^2\sin^2\theta$. Let $f(s)=s^k$ ($k\ge2$). Since $f''(s)=k(k-1)s^{k-2}\le k(k-1)S^{k-2}$ on $[0,S]$ and $\tilde s_1+\Delta_2,\tilde s_2-\Delta_2\in[0,S]$, Taylor's theorem and azimuthal averaging give
+\[
+\overline{f(\tilde s_1+\Delta_2)+f(\tilde s_2-\Delta_2)}-\bigl(f(\tilde s_1)+f(\tilde s_2)\bigr)\le k(k-1)S^{k-2}\overline{\Delta_2^2}=\frac{k(k-1)}{2}S^{k-2}|v\times w|^2\sin^2\theta.
+\]
+Meanwhile, $\alpha\mapsto g(\alpha):=f((1-\alpha)s_1+\alpha s_2)+f(\alpha s_1+(1-\alpha)s_2)$ is convex on $[0,1]$ and symmetric around $\alpha=\frac12$. Writing $\tilde\alpha:=\min\{\alpha,1-\alpha\}\in[0,\frac12]$ (note $2\tilde\alpha\ge\frac12\sin^2\theta$ since $\sin^2\theta=4\alpha(1-\alpha)\le4\tilde\alpha$), convexity gives $g(\alpha)-g(0)\le2\tilde\alpha(g(\frac12)-g(0))\le-\frac12\sin^2\theta\,(s_1^k+s_2^k-2(\frac{S}{2})^k)$. Combining both bounds, the azimuthal average $\mathcal A_\theta^{(k)}(v,w):=\frac{1}{2\pi}\int_0^{2\pi}(|v'|^{2k}+|w'|^{2k}-|v|^{2k}-|w|^{2k})\dd\varphi$ satisfies, for all $v,w\in\R^3$ and $\theta\in[0,\pi]$,
+\begin{equation}\label{eq:povzner-pair}
+\mathcal A_\theta^{(k)}(v,w)\le\sin^2\theta\Bigl[-\frac12\Bigl(s_1^k+s_2^k-2\Bigl(\frac{S}{2}\Bigr)^k\Bigr)+\frac{k(k-1)}{2}S^{k-2}|v\times w|^2\Bigr].
+\end{equation}
+
+Set $R_k:=\max\{4,\,16k(k-1)(\frac54)^{k-2}\}$. If $s_1\ge R_k s_2$, then $S\le\frac54 s_1$, so $s_1^k+s_2^k-2(\frac{S}{2})^k\ge(1-2(\frac58)^k)s_1^k\ge\frac{7}{32}s_1^k$ (for $k\ge2$), while $\frac{k(k-1)}{2}S^{k-2}|v\times w|^2\le\frac{k(k-1)}{2}(\frac54)^{k-2}s_1^{k-1}s_2\le\frac{1}{32}s_1^k$. Hence $\mathcal A_\theta^{(k)}(v,w)\le-\frac{1}{16}\sin^2\theta\,s_1^k$ whenever $s_1\ge R_k s_2$ (strictly negative when $s_1>0$ and $\theta\in(0,\pi)$; similarly $\le-\frac{1}{16}\sin^2\theta\,s_2^k$ whenever $s_2\ge R_k s_1$). Note also that coincident velocities $v=w$ contribute $0$ to $\mathcal A_\theta^{(k)}(v,w)$ and to the Landau pair operator \eqref{eq:landau-radial-id} even at the endpoint $\gamma=-2$.
+
+Now fix $V\in\mathcal S_N$ ($N\ge4$) and $n\ge n_0(b)$, where $n_0(b)$ is chosen so that
+\[
+B_2^{(n)}:=\int_{\{\theta\ge1/n\}}\sin^2\theta\,\min\{b(\cos\theta),n\}\dd\sigma_{\Sph}(\omega)\ge\frac12B_2.
+\]
+We split the sum
+\[
+\frac{1}{N(N-1)}\sum_{i\ne j}\int_{\Sph}\min\{|v_i-v_j|^\gamma,n\}\min\{b(\cos\theta),n\}\mathbf1_{\{\theta\ge1/n\}}\mathcal A_\theta^{(k)}(v_i,v_j)\dd\sigma_{\Sph}(\omega)
+\]
+into two disjoint regimes:
+\begin{itemize}
+\item \emph{Asymmetric pairs ($|v_i|^2\ge R_k|v_j|^2$ or $|v_j|^2\ge R_k|v_i|^2$).} Every such pair contributes $\le0$. By Markov's inequality on $\sum_{j=1}^N|v_j|^2=3N$, at least $\frac34N$ particles satisfy $|v_j|^2\le12$. For every $i$ with $|v_i|^2\ge12R_k$ and every $j$ with $|v_j|^2\le12$ (note $j\ne i$), we have $|v_i|^2\ge R_k|v_j|^2$ and $1<\sqrt{12}\le|v_i-v_j|\le2|v_i|$, so $\min\{|v_i-v_j|^\gamma,n\}=|v_i-v_j|^\gamma\ge2^\gamma|v_i|^\gamma$. Summing over these pairs yields at most
+\[
+-\frac{1}{N(N-1)}\cdot\frac{3N}{4}\cdot\frac{B_2}{2}\cdot\frac{2^\gamma}{16}\sum_{|v_i|^2\ge12R_k}|v_i|^{2k-|\gamma|}\le-2c_{k,\gamma,b}\cdot\frac1N\sum_{i=1}^N|v_i|^{2k-|\gamma|}+C_{k,\gamma,b}^{(1)}.
+\]
+\item \emph{Comparable pairs ($\frac{1}{R_k}|v_j|^2<|v_i|^2<R_k|v_j|^2$, $v_i\ne v_j$).} Here $|v_i|^2+|v_j|^2\le(1+R_k)|v_i||v_j|$, $|v_i\times v_j|^2\le|v_i-v_j|^2|v_i||v_j|$, and $|v_i-v_j|^{\gamma+2}\le(2(1+R_k))^{1+\gamma/2}(|v_i||v_j|)^{1+\gamma/2}$ (since $\gamma+2\in[0,2]$; pairs with $v_i=v_j$ contribute $0$). Using $\min\{|v_i-v_j|^\gamma,n\}\le|v_i-v_j|^\gamma$ and $B_2^{(n)}\le B_2$, the positive term in \eqref{eq:povzner-pair} is bounded by $C_{k,\gamma}^{(2)}B_2\,|v_i|^{k-|\gamma|/2}|v_j|^{k-|\gamma|/2}$. Summing over all $i\ne j$ (with $\frac{N}{N-1}\le2$) gives at most
+\[
+C_{k,\gamma,b}^{(3)}\Bigl(\frac1N\sum_{i=1}^N|v_i|^{s}\Bigr)^2,\qquad s:=k-\frac{|\gamma|}{2}\ge1.
+\]
+If $s\le2$, then $|v_i|^s\le1+|v_i|^2$, so $\frac1N\sum_{i=1}^N|v_i|^s\le4$ and this term is bounded by $16C_{k,\gamma,b}^{(3)}$. If $s>2$, writing $s=2\vartheta+2s(1-\vartheta)$ with $\vartheta=\frac{s}{2(s-1)}$ and $2(1-\vartheta)=\frac{s-2}{s-1}\in(0,1)$, H\"older's inequality and Young's inequality give
+\[
+C_{k,\gamma,b}^{(3)}\Bigl(\frac1N\sum_{i=1}^N|v_i|^s\Bigr)^2\le C_{k,\gamma,b}^{(3)}\,3^{\frac{s}{s-1}}\Bigl(\frac1N\sum_{i=1}^N|v_i|^{2s}\Bigr)^{\frac{s-2}{s-1}}\le c_{k,\gamma,b}\cdot\frac1N\sum_{i=1}^N|v_i|^{2k-|\gamma|}+C_{k,\gamma,b}^{(4)}.
+\]
+\end{itemize}
+Adding the two estimates proves \eqref{eq:povzner-B}.
+
+(b) For any radial function $\Phi(V)=\frac1N\sum_{i=1}^N\phi(|v_i|^2)$ ($\phi\in C^2([0,\infty))$), we compute $\mathcal L_{\mathrm L,\varepsilon}\Phi$ directly from \eqref{eq:landau-reg-gen}. For a pair $(v,w)$ with $z=v-w$, since $A_\varepsilon(z)z=0$ we have $A_\varepsilon(z)(\nabla_v-\nabla_w)(\phi(|v|^2)+\phi(|w|^2))=2(\phi'(|v|^2)-\phi'(|w|^2))A_\varepsilon(z)v$. Using $\nabla_z\cdot A_\varepsilon(z)=-2(|z|^2+\varepsilon)^{\gamma/2}z$, $\operatorname{tr}A_\varepsilon(z)=2(|z|^2+\varepsilon)^{\gamma/2}|z|^2$, $v\cdot A_\varepsilon(z)v=w\cdot A_\varepsilon(z)v=(|z|^2+\varepsilon)^{\gamma/2}|v\times w|^2$, and $|z|^2-2z\cdot v=-(|v|^2-|w|^2)$, applying $(\nabla_v-\nabla_w)\cdot$ yields the exact identity
+\begin{equation}\label{eq:landau-radial-id}
+\begin{split}
+(\nabla_v-\nabla_w)\cdot&\Bigl(A_\varepsilon(z)(\nabla_v-\nabla_w)\bigl(\phi(|v|^2)+\phi(|w|^2)\bigr)\Bigr)\\
+&=4(|z|^2+\varepsilon)^{\gamma/2}\Bigl[\bigl(\phi''(|v|^2)+\phi''(|w|^2)\bigr)|v\times w|^2-\bigl(\phi'(|v|^2)-\phi'(|w|^2)\bigr)\bigl(|v|^2-|w|^2\bigr)\Bigr].
+\end{split}
+\end{equation}
+For $\phi(s)=s^k$ ($k\ge2$), the bracket in \eqref{eq:landau-radial-id} is $k(k-1)(s_1^{k-2}+s_2^{k-2})|v\times w|^2-k(s_1^{k-1}-s_2^{k-1})(s_1-s_2)$. When $s_1\ge \widetilde R_k s_2$ (for $\widetilde R_k=\max\{4,8(k-1)\}$), $(s_1^{k-1}-s_2^{k-1})(s_1-s_2)\ge\frac12 s_1^k$ while $(k-1)(s_1^{k-2}+s_2^{k-2})|v\times w|^2\le2(k-1)s_1^{k-1}s_2\le\frac14 s_1^k$, so the bracket is at most $-\frac{k}{4}s_1^k$; on $|v_i|^2\ge12\widetilde R_k$, $|v_j|^2\le12$, we have $(|v_i-v_j|^2+\varepsilon)^{\gamma/2}\ge(5|v_i|^2)^{\gamma/2}=5^{\gamma/2}|v_i|^\gamma$. On comparable pairs, $(|v_i-v_j|^2+\varepsilon)^{\gamma/2}\le|v_i-v_j|^\gamma$, and repeating the exact same H\"older/Young step as in (a) gives \eqref{eq:povzner-L}.
+
+Finally, for $N\ge4$: in the Boltzmann case, for any bounded strictly positive symmetric $F_0$ (bounded below by a positive constant) and $n\ge n_0(b)$, convexity of $\eta(x)=x\log x-x+1$ gives $\eta'(F)\mathcal L_{\mathrm B,\gamma}^{(n)}F\le\mathcal L_{\mathrm B,\gamma}^{(n)}\eta(F)$, so self-adjointness and \eqref{eq:povzner-B} yield
+\[
+\frac{\dd}{\dd t}M_{2k}\bigl(F^{(n)}(t)\bigr)\le C_{k,\gamma,b},\qquad\frac{\dd}{\dd t}u_k\bigl(F^{(n)}(t)\bigr)\le\frac1N\int_{\mathcal S_N}\eta\bigl(F^{(n)}(t)\bigr)\,\mathcal L_{\mathrm B,\gamma}^{(n)}\Psi_k\dd\pi_N\le C_{k,\gamma,b}\,h(F_0)
+\]
+(and when $\gamma=0$, $\mathcal L_{\mathrm B,0}^{(n)}\Psi_k\le C_{k,b}-c_{k,b}\Psi_k$ gives $\frac{\dd}{\dd t}M_{2k}\le C_{k,b}-c_{k,b}M_{2k}$ and $\frac{\dd}{\dd t}u_k\le C_{k,b}h(F_0)-c_{k,b}u_k$, hence uniform-in-time bounds). Integrating in $t$, sending $n\to\infty$ (bounded convergence), and then approximating general $F_0$ by strictly positive bounded densities $F_{0,\Lambda,\varepsilon}:=(1-\varepsilon)c_\Lambda^{-1}\min(F_0,\Lambda)+\varepsilon$ ($\varepsilon\downarrow0$ then $\Lambda\to\infty$, using dominated convergence on $M_{2k}(F_{0,\Lambda,\varepsilon}),u_k(F_{0,\Lambda,\varepsilon})$ and Fatou's lemma along $S_tF_{0,\Lambda,\varepsilon}\to S_tF_0$ in $L^1(\pi_N)$) proves \eqref{eq:moment-uk-prop}--\eqref{eq:moment-uk-maxwell}. In the Landau case, for smooth strictly positive $F_0$, $\frac{\dd}{\dd t}\eta(F_{\varepsilon,\delta})\le\mathcal L_{\mathrm L,\varepsilon,\delta}\eta(F_{\varepsilon,\delta})$ by the diffusion chain rule, so \eqref{eq:povzner-L} adds only $\delta\|\Delta_{\mathcal S_N}\Psi_k\|_\infty h(F_0)$ to the weighted-entropy drift and $\delta\|\Delta_{\mathcal S_N}\Psi_k\|_\infty$ to the moment drift (both vanishing as $\delta\downarrow0$); integrating in $t$, letting $\delta\downarrow0$, then $\varepsilon\downarrow0$, and finally approximating general $F_0$ via $\mathrm e^{r\Delta_{\mathcal S_N}}F_{0,\Lambda,\varepsilon}$ ($r\downarrow0$, $\varepsilon\downarrow0$, then $\Lambda\to\infty$) yields \eqref{eq:moment-uk-prop}--\eqref{eq:moment-uk-maxwell}.
+\end{proof}
+
+For the $N$-particle Landau diffusion, the exact identity \eqref{eq:landau-radial-id} yields a direct pointwise Gaussian Lyapunov bound for all $-2\le\gamma\le0$.
+
+\begin{proposition}[Pointwise Gaussian propagation for $N$-particle Landau]\label{prop:landau-gauss}
+Let $-2\le\gamma\le0$ and set $a_*:=\frac{1}{2000}$. For all $N\ge4$, all $\varepsilon\in(0,1]$, and every $V\in\mathcal S_N$,
+\begin{equation}\label{eq:landau-gauss-pt}
+\mathcal L_{\mathrm L,\varepsilon}\Psi_{2,a_*}(V)\le 1-\frac{a_*}{10N}\sum_{|v_i|^2\ge\frac{1}{2a_*}}|v_i|^{2+\gamma}\mathrm e^{a_*|v_i|^2}\le 1.
+\end{equation}
+Consequently, for all $N\ge4$ and every symmetric probability density $F_0$ on $\mathcal S_N$ with finite $E_{2,a_*}(F_0)$ and $u_{2,a_*}(F_0)$, the canonical Landau solution $F(t)=S_tF_0$ satisfies, for all $t\ge0$,
+\begin{equation}\label{eq:landau-gauss-prop}
+E_{2,a_*}\bigl(F(t)\bigr)\le E_{2,a_*}(F_0)+t,\qquad u_{2,a_*}\bigl(F(t)\bigr)\le u_{2,a_*}(F_0)+t\,h(F_0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Set $a:=a_*=\frac{1}{2000}$ and apply \eqref{eq:landau-radial-id} to $\phi(s)=\mathrm e^{as}$ ($\phi'(s)=a\mathrm e^{as}$, $\phi''(s)=a^2\mathrm e^{as}$): for each unordered pair $\{i,j\}$ labeled so that $|v_i|\ge|v_j|$, its contribution to $N(N-1)\mathcal L_{\mathrm L,\varepsilon}\Psi_{2,a}(V)$ is
+\[
+\mathcal Q_{ij}:=4(|v_i-v_j|^2+\varepsilon)^{\gamma/2}\Bigl[a^2\bigl(\mathrm e^{a|v_i|^2}+\mathrm e^{a|v_j|^2}\bigr)|v_i\times v_j|^2-a\bigl(\mathrm e^{a|v_i|^2}-\mathrm e^{a|v_j|^2}\bigr)\bigl(|v_i|^2-|v_j|^2\bigr)\Bigr].
+\]
+We consider two cases:
+\begin{itemize}
+\item \emph{Case 1: $|v_i|^2\ge\frac{1}{2a}=1000$ and $|v_j|^2\le12$.} Note $12<\frac{1}{32a}=62.5$. Hence $|v_i|^2-|v_j|^2\ge\frac{15}{16}|v_i|^2\ge\frac{15}{32a}$, so $1-\mathrm e^{-a(|v_i|^2-|v_j|^2)}\ge1-\mathrm e^{-15/32}>\frac13$, and the negative term inside the brackets is at most $-\frac{5}{16}a|v_i|^2\mathrm e^{a|v_i|^2}$. Meanwhile, the positive term is at most $2a^2|v_i|^2|v_j|^2\mathrm e^{a|v_i|^2}\le\frac{1}{16}a|v_i|^2\mathrm e^{a|v_i|^2}$, so the bracket is at most $-\frac14 a|v_i|^2\mathrm e^{a|v_i|^2}$. Since $|v_i-v_j|^2+\varepsilon\le(2|v_i|)^2+1\le5|v_i|^2$ and $\gamma\in[-2,0]$, we have $(|v_i-v_j|^2+\varepsilon)^{\gamma/2}\ge5^{\gamma/2}|v_i|^\gamma\ge\frac15|v_i|^\gamma$, giving $\mathcal Q_{ij}\le-\frac{a}{5}|v_i|^{2+\gamma}\mathrm e^{a|v_i|^2}$.
+\item \emph{Case 2: All remaining pairs with $|v_i|\ge|v_j|$.} Dropping the nonpositive second term inside the brackets and using $(|v_i-v_j|^2+\varepsilon)^{\gamma/2}|v_i\times v_j|^2\le|v_i-v_j|^{\gamma+2}|v_j|^2\le(2|v_i|)^{\gamma+2}|v_j|^2\le4|v_i|^{2+\gamma}|v_j|^2$ (since $\gamma+2\in[0,2]$ and $|v_i-v_j|\le2|v_i|$) gives $\mathcal Q_{ij}\le32a^2|v_i|^{2+\gamma}|v_j|^2\mathrm e^{a|v_i|^2}$.
+\end{itemize}
+On $\mathcal S_N$, $\sum_{j=1}^N|v_j|^2=3N$, so at least $\frac34N$ particles have $|v_j|^2\le12$ (none of which equals $i$ when $|v_i|^2\ge1000$). Summing over all unordered pairs and dividing by $N(N-1)$ yields
+\[
+\mathcal L_{\mathrm L,\varepsilon}\Psi_{2,a}(V)\le-\frac{3a}{20(N-1)}\sum_{|v_i|^2\ge1000}|v_i|^{2+\gamma}\mathrm e^{a|v_i|^2}+\frac{96a^2}{N-1}\sum_{i=1}^N|v_i|^{2+\gamma}\mathrm e^{a|v_i|^2}.
+\]
+Because $a=\frac{1}{2000}$ satisfies $96a^2<\frac{a}{20}$, the high-energy sum has coefficient at most $-\frac{a}{10(N-1)}\le-\frac{a}{10N}$. On $\{|v_i|^2<1000\}$, $|v_i|^{2+\gamma}\mathrm e^{a|v_i|^2}\le1000\,\mathrm e^{1/2}$, contributing at most $\frac{N}{N-1}\cdot96a^2\cdot1000\,\mathrm e^{1/2}\le\frac43\cdot96\cdot\frac{1000}{4\cdot10^6}\cdot\mathrm e^{1/2}<1$ (for $N\ge4$). This proves \eqref{eq:landau-gauss-pt}. Passing from smooth positive $F_0$ through $\delta\downarrow0$, $\varepsilon\downarrow0$, and general truncation/smoothing exactly as in Proposition~\ref{prop:povzner-soft} gives \eqref{eq:landau-gauss-prop}.
+\end{proof}
+
+\subsection{Uniform-in-\texorpdfstring{$N$}{N} relaxation theorems without chaos}\label{sec:dynamics-main}
+We first record an elementary differential-inequality lemma for monotone functions (requiring no differentiability or bounded-variation calculus).
+
+\begin{lemma}[Integral ODE closure for monotone functions]\label{lem:ode-monotone}
+Let $h:[0,T]\to[0,\infty)$ be non-increasing with $h(T)>0$, and let $\Phi:(0,h(0)]\to(0,\infty)$ be continuous and non-decreasing. Suppose that for all $0\le t_1\le t_2\le T$,
+\[
+h(t_2)-h(t_1)\le-\int_{t_1}^{t_2}\Phi\bigl(h(s)\bigr)\dd s.
+\]
+Let $G:(0,h(0)]\to\R$ be any antiderivative of $1/\Phi$. Then $G(h(T))-G(h(0))\le-T$.
+\end{lemma}
+\begin{proof}
+Since $G'=1/\Phi$ is positive and non-increasing, $G$ is concave, so $G(b)-G(a)\le G'(a)(b-a)=(b-a)/\Phi(a)$ for all $0<b\le a$. For any uniform partition $s_j=jT/m$ ($0\le j\le m$), summing over $j=1,\dots,m$ gives
+\[
+G\bigl(h(T)\bigr)-G\bigl(h(0)\bigr)\le\sum_{j=1}^m\frac{h(s_j)-h(s_{j-1})}{\Phi(h(s_{j-1}))}\le-\sum_{j=1}^m\int_{s_{j-1}}^{s_j}\frac{\Phi(h(s))}{\Phi(h(s_{j-1}))}\dd s.
+\]
+The integrand on the right lies in $[0,1]$ (as $h$ is non-increasing and $\Phi$ is non-decreasing) and converges to $1$ at every continuity point of $h$ as $m\to\infty$, hence almost everywhere on $[0,T]$. By the bounded convergence theorem, $G(h(T))-G(h(0))\le-T$.
+\end{proof}
+
+\begin{theorem}[Uniform-in-$N$ polynomial relaxation for non-cutoff soft potentials and strong Maxwell molecules]\label{thm:boltz-relax}
+Assume either the 3D non-cutoff Boltzmann model with $-2\le\gamma\le0$ and angular kernel satisfying \eqref{eq:b-grazing} ($0<\nu<2$) and \eqref{eq:b-weak-int}, or the 3D Landau model with $-2\le\gamma\le0$. Let $k>2+\frac{|\gamma|}{2}$, and set
+\[
+\alpha_{k,\gamma}:=\frac{k-2-|\gamma|/2}{1+|\gamma|/2}>0.
+\]
+There exist constants $C_{k,\gamma,b},C_{k,b}>0$ (independent of $N$) such that for all $N\ge3$, all $t\ge0$, and every symmetric probability density $F_0$ on $\mathcal S_N$ (the bounds being vacuous when the right-hand side is infinite), the canonical solution $F(t)=S_tF_0$ satisfies:
+\begin{enumerate}
+\item[(a)] \emph{(Unbounded densities via weighted entropy.)}
+\begin{equation}\label{eq:boltz-relax-uk}
+h\bigl(F(t)\bigr)\le C_{k,\gamma,b}\,\bigl(u_k(F_0)+M_{2k}(F_0)\bigr)\,(1+t)^{-\alpha_{k,\gamma}},
+\end{equation}
+and when $\gamma=0$ (any $0<\nu<2$), with the sharper exponent $k-1$:
+\begin{equation}\label{eq:boltz-relax-maxwell}
+h\bigl(F(t)\bigr)\le C_{k,b}\,\bigl(u_k(F_0)+M_{2k}(F_0)\bigr)\,(1+t)^{-(k-1)}.
+\end{equation}
+\item[(b)] \emph{(Bounded densities $F_0\le\mathrm e^{KN}$, $K\ge0$.)}
+\begin{equation}\label{eq:boltz-relax-K}
+h\bigl(F(t)\bigr)\le C_{k,\gamma,b}\,(1+K)\,M_{2k}(F_0)\,(1+t)^{-\alpha_{k,\gamma}}
+\end{equation}
+(and with exponent $k-1$ when $\gamma=0$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We prove (a); the proof of (b) is identical using Theorem~\ref{thm:static-N}(a) and the preservation of $F(t)\le\mathrm e^{KN}$ under the Markov semigroup $S_t$. For $N=3$, Corollary~\ref{cor:rousset-villani} gives $D_\gamma(G)\ge c_{\gamma,b}h(G)$ and hence $h(F(t))\le\mathrm e^{-c_{\gamma,b}t}h(F_0)$, which implies both \eqref{eq:boltz-relax-uk} and \eqref{eq:boltz-relax-maxwell} immediately (since $h(F_0)\le u_k(F_0)$). Now fix $N\ge4$ and $T>0$, and assume $h(F(T))>0$ (otherwise there is nothing to prove). Set $W_0:=u_k(F_0)+M_{2k}(F_0)\ge h(F_0)$ (since $\Psi_k\ge1$) and $W_0\ge3^k>3$, and put $\delta:=\frac{1+|\gamma|/2}{k-1}\in(0,1)$ (as $k>2+\frac{|\gamma|}{2}$).
+
+By Proposition~\ref{prop:povzner-soft}, $u_k(F(s))+M_{2k}(F(s))\le W_0+C_0(1+h(F_0))s\le C_1W_0(1+s)$ for all $s\in[0,T]$. Substituting this into Theorem~\ref{thm:static-N}(b) (equation \eqref{eq:static-N-uk-opt}) and Lemma~\ref{lem:semigroup} yields, for all $0\le t_1\le t_2\le T$,
+\[
+h\bigl(F(t_2)\bigr)-h\bigl(F(t_1)\bigr)\le-c_1\int_{t_1}^{t_2}\frac{h(F(s))^{1+\delta}}{(W_0(1+s))^\delta}\dd s\le-\frac{c_1}{(W_0(1+T))^\delta}\int_{t_1}^{t_2}h\bigl(F(s)\bigr)^{1+\delta}\dd s.
+\]
+Applying Lemma~\ref{lem:ode-monotone} with $\Phi(x)=\frac{c_1}{(W_0(1+T))^\delta}x^{1+\delta}$ and $G(x)=-\frac{(W_0(1+T))^\delta}{c_1\delta}x^{-\delta}$ yields
+\[
+h\bigl(F(T)\bigr)^{-\delta}\ge\frac{c_1\delta\,T}{(W_0(1+T))^\delta}.
+\]
+For $T\ge1$, $T/(1+T)^\delta\ge\frac12(1+T)^{1-\delta}$, whence $h(F(T))\le C_2W_0(1+T)^{-(1-\delta)/\delta}=C_2W_0(1+T)^{-\alpha_{k,\gamma}}$ (while for $0\le T<1$, $h(F(T))\le h(F_0)\le W_0\le2^{\alpha_{k,\gamma}}W_0(1+T)^{-\alpha_{k,\gamma}}$). When $\gamma=0$, \eqref{eq:moment-uk-maxwell} gives $u_k(F(s))+M_{2k}(F(s))\le C_1W_0$ uniformly in $s\ge0$, so replacing $(1+T)^\delta$ by $1$ yields $h(F(T))\le C_2W_0(1+T)^{-1/\delta}=C_2W_0(1+T)^{-(k-1)}$.
+\end{proof}
+
+\begin{theorem}[Uniform-in-$N$ stretched-exponential relaxation for $N$-particle Landau without chaos]\label{thm:landau-relax}
+Let $-2\le\gamma\le0$ and $a_*=\frac{1}{2000}$. There exist constants $C_\gamma,c_\gamma>0$ (independent of $N$) such that for all $N\ge3$, all $t\ge0$, and every symmetric probability density $F_0$ on $\mathcal S_N$ (the bounds being vacuous when the right-hand side is infinite), the canonical $N$-particle Landau solution $F(t)=S_tF_0$ satisfies:
+\begin{enumerate}
+\item[(a)] \emph{(Unbounded densities via Gaussian weighted entropy.)}
+\begin{equation}\label{eq:landau-relax-uexp}
+h\bigl(F(t)\bigr)\le C_\gamma\,\bigl(u_{2,a_*}(F_0)+E_{2,a_*}(F_0)\bigr)\,\exp\Bigl(-c_\gamma\,t^{\frac{2}{4+|\gamma|}}\Bigr).
+\end{equation}
+\item[(b)] \emph{(Bounded densities $F_0\le\mathrm e^{KN}$, $K\ge0$.)}
+\begin{equation}\label{eq:landau-relax-K}
+h\bigl(F(t)\bigr)\le C_\gamma\,(1+K)\,E_{2,a_*}(F_0)\,\exp\Bigl(-c_\gamma\,t^{\frac{2}{4+|\gamma|}}\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We prove (a); part (b) is identical using Theorem~\ref{thm:static-N}(a) and $F(t)\le\mathrm e^{KN}$. For $N=3$, Corollary~\ref{cor:rousset-villani} gives $D_{\mathrm L,\gamma}(G)\ge c_\gamma h(G)$ and hence $h(F(t))\le\mathrm e^{-c_\gamma t}h(F_0)$, which implies \eqref{eq:landau-relax-uexp} immediately (as $h(F_0)\le u_{2,a_*}(F_0)$).
+
+Now fix $N\ge4$ and $T\ge1$, and assume $h(F(T))>0$. Set $W_0:=u_{2,a_*}(F_0)+E_{2,a_*}(F_0)\ge 1+h(F_0)$ (since $E_{2,a_*}(F_0)\ge1$ and $u_{2,a_*}(F_0)\ge h(F_0)$) and $\alpha:=1+\frac{|\gamma|}{2}\in[1,2]$. By Proposition~\ref{prop:landau-gauss}, $u_{2,a_*}(F(s))+E_{2,a_*}(F(s))\le W_0+(1+h(F_0))T\le W_0(1+T)$ for all $s\in[0,T]$. By Theorem~\ref{thm:static-N}(b) (equation \eqref{eq:static-N-uexp-opt} with $\beta=2$, $a=a_*$), choosing a constant $A_\gamma\ge\max\{C_{2,a_*,\gamma},\mathrm e^2\}$ so that $W_T:=A_\gamma W_0(1+T)\ge\mathrm e^2h(F_0)$, we have for every $s\in[0,T]$:
+\[
+D_{\mathrm L,\gamma}\bigl(F(s)\bigr)\ge c_1\,\frac{h(F(s))}{\bigl(\log\frac{W_T}{h(F(s))}\bigr)^\alpha}.
+\]
+The function $\Phi(x):=c_1 x(\log(W_T/x))^{-\alpha}$ is continuous and strictly increasing on $(0,W_T)$ (since $\Phi'(x)=c_1(\log(W_T/x))^{-\alpha-1}(\log(W_T/x)+\alpha)>0$ for all $x\in(0,W_T)$), and $h(F(s))\le h(F_0)\le W_T\mathrm e^{-2}<W_T$ for all $s\in[0,T]$. An antiderivative of $1/\Phi(x)$ on $(0,W_T)$ is $G(x)=-\frac{1}{c_1(\alpha+1)}(\log(W_T/x))^{\alpha+1}$. Applying Lemma~\ref{lem:ode-monotone} to Lemma~\ref{lem:semigroup}(b) gives
+\[
+\Bigl(\log\frac{W_T}{h(F(T))}\Bigr)^{\alpha+1}\ge c_1(\alpha+1)\,T.
+\]
+Taking the $(\alpha+1)$-th root (noting $\frac{1}{\alpha+1}=\frac{2}{4+|\gamma|}$) yields
+\[
+h\bigl(F(T)\bigr)\le A_\gamma W_0(1+T)\exp\Bigl(-c_2\,T^{\frac{2}{4+|\gamma|}}\Bigr)\le C_\gamma W_0\exp\Bigl(-\frac{c_2}{2}\,T^{\frac{2}{4+|\gamma|}}\Bigr)
+\]
+for all $T\ge1$ (and for $0\le T<1$, $h(F(T))\le W_0\le C_\gamma W_0\exp(-\frac{c_2}{2}T^{\frac{2}{4+|\gamma|}})$).
+\end{proof}
+
+\subsection{Nonlinear Boltzmann and Landau PDE corollaries with entropy-cap-independent constants}\label{sec:dynamics-pde}
+Finally, combining the static nonlinear Villani--Cercignani inequality (Theorem~\ref{thm:nonlinear-static}) with Lemma~\ref{lem:ode-monotone} immediately yields quantitative relaxation rates for every measurable density curve (in particular, any weak or $H$-solution that satisfies \eqref{eq:pde-H-ineq} on all intervals) of the spatially homogeneous non-cutoff Boltzmann ($-4\le\gamma\le0$, $0<\nu<2$) and Landau ($-3\le\gamma\le0$, including Coulomb $\gamma=-3$) equations obeying the all-interval entropy-dissipation inequality \eqref{eq:pde-H-ineq} (with $D_{\mathrm L,\gamma}^{\mathrm{nl}}(f):=+\infty$ unless $\sqrt f\in H^1_{\mathrm{loc}}(\R^3)$) and an all-time moment bound. For Coulomb Landau ($\gamma=-3$), Carrapatoso, Desvillettes, and He \cite[Theorems~1 and~2]{CDH17} bound dissipation from below by weighted relative Fisher information with a computable constant depending on an entropy cap $\bar H$ and fifth moment $M_5(f)$, and obtain algebraic or logarithmically corrected stretched-exponential decay for global weak or $H$-solutions under their respective initial moment conditions (while \cite[Remarks~1.1(1) and~2.1(5)]{CDH17} discuss adaptations to other soft potentials with a different moment or rate, and \cite[Section~2, Definition~1(c)]{CDH17} states the entropy inequality only from $t_1=0$). Here we assume the all-interval entropy-dissipation inequality \eqref{eq:pde-H-ineq} and the stated moment growth directly; Corollary~\ref{cor:pde-relax} gives explicit Coulomb exponents $(1+t)^{-\frac{2(k-1)}{5}+p}$ and $\exp(-ct^{\frac{\beta}{\beta+5}})$ with constants independent of any initial entropy cap (linear in $1+H(f(0)\,|\,M)$) and applies equally to non-cutoff Boltzmann down to $\gamma=-4$ (while the Coulomb exponents of \cite[Theorem~2]{CDH17} are faster at the same stretched-exponential moment order in their range and at high polynomial moments; for prior nonlinear moderately soft Landau convergence rates, see also \cite{Ca15b}).
+
+\begin{corollary}[Quantitative relaxation from entropy dissipation and moments]\label{cor:pde-relax}
+Assume case~(i) (non-cutoff Boltzmann, $-4\le\gamma\le0$, $0<\nu<2$) or case~(ii) (Landau, $-3\le\gamma\le0$, including Coulomb $\gamma=-3$). Let $t\mapsto f(t)$ be any measurable curve of probability densities on $\R^3$ with $\int_{\R^3}vf(t)\dd v=0$, $\int_{\R^3}|v|^2f(t)\dd v=3$, $H(f(0)\,|\,M)<\infty$, and satisfying the entropy-dissipation inequality
+\begin{equation}\label{eq:pde-H-ineq}
+H\bigl(f(t_2)\,|\,M\bigr)+\int_{t_1}^{t_2}D_\gamma^{\mathrm{nl}}\bigl(f(s)\bigr)\dd s\le H\bigl(f(t_1)\,|\,M\bigr)\qquad\text{for all }0\le t_1\le t_2.
+\end{equation}
+\begin{enumerate}
+\item[(a)] \emph{(Polynomial moments.)} Suppose $M_{2k}(f(t))\le M_*(1+t)^p$ for all $t\ge0$, with $k>1$ and $0\le p<\frac{k-1}{1+|\gamma|/2}$. Then there exists $C_{k,p,\gamma,b}>0$ such that for all $t\ge0$,
+\[
+H\bigl(f(t)\,|\,M\bigr)\le C_{k,p,\gamma,b}\,\bigl(1+H(f(0)\,|\,M)\bigr)\,M_*\,(1+t)^{-\frac{k-1-p(1+|\gamma|/2)}{1+|\gamma|/2}}.
+\]
+\item[(b)] \emph{(Stretched-exponential or Gaussian moments.)} Suppose $E_{\beta,a}(f(t))\le E_*(1+t)^p$ for all $t\ge0$, with $\beta\in(0,2]$, $a>0$, $p\ge0$. Then there exist $C,c>0$ depending only on $\beta,a,p,\gamma,b$ such that for all $t\ge0$,
+\[
+H\bigl(f(t)\,|\,M\bigr)\le C\,\bigl(1+H(f(0)\,|\,M)\bigr)\,(1+E_*)\,\exp\Bigl(-c\,t^{\frac{\beta}{\beta+2+|\gamma|}}\Bigr).
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Set $h(t):=H(f(t)\,|\,M)$ (non-increasing by \eqref{eq:pde-H-ineq}), fix $T\ge1$ with $h(T)>0$ (the range $0\le T<1$ is trivial since $h(T)\le h(0)$, $M_*\ge M_{2k}(f(0))\ge3^k>1$, and $E_*\ge1$), and let $t_1:=\inf\{t\ge0:h(t)\le1\}\in[0,\infty]$. Set $\delta:=\frac{1+|\gamma|/2}{k-1}$ in (a) and $\alpha:=\frac{2+|\gamma|}{\beta}$ in (b).
+
+For (a), write $\Lambda_T:=M_*(1+T)^p$. By Theorem~\ref{thm:nonlinear-static}(b), $D_\gamma^{\mathrm{nl}}(f(s))\ge c_1\Lambda_T^{-\delta}h(s)\min(1,h(s))^\delta$ for all $s\in[0,T]$.
+\begin{itemize}
+\item If $T\le2t_1$, then $h(s)>1$ on $[0,T/2)$, so Lemma~\ref{lem:ode-monotone} on $[0,T/2]$ with $\Phi(x)=c_1\Lambda_T^{-\delta}x$ and $G(x)=\frac{\Lambda_T^\delta}{c_1}\log x$ yields $h(T)\le h(T/2)\le h(0)\exp(-\frac{c_1T}{2\Lambda_T^\delta})$. Using $X^{1/\delta}\mathrm e^{-X}\le(\delta\mathrm e)^{-1/\delta}$ at $X=\frac{c_1T}{2\Lambda_T^\delta}$ gives $h(T)\le C h(0)M_*(1+T)^pT^{-1/\delta}\le C' h(0)M_*(1+T)^{-(1-p\delta)/\delta}$.
+\item If $T>2t_1$, then for every $\eta\in(0,T/4)$ we have $h(s)\le1$ on $[t_1+\eta,T]$, so Lemma~\ref{lem:ode-monotone} on $[t_1+\eta,T]$ with $\Phi(x)=c_1\Lambda_T^{-\delta}x^{1+\delta}$ and $G(x)=-\frac{\Lambda_T^\delta}{c_1\delta}x^{-\delta}$ gives $h(T)^{-\delta}\ge c_1\delta\Lambda_T^{-\delta}(T/2-\eta)$. Letting $\eta\downarrow0$ gives $h(T)\le C' M_*(1+T)^{-(1-p\delta)/\delta}$.
+\end{itemize}
+Combining both cases proves (a).
+
+For (b), Theorem~\ref{thm:nonlinear-static}(c) gives $D_\gamma^{\mathrm{nl}}(f(s))\ge c_1 h(s)(\log(W_T/\min(1,h(s))))^{-\alpha}$ for all $s\in[0,T]$, where $W_T:=A(1+E_*)(1+T)^p\ge\mathrm e^{\alpha+1}$ for a sufficiently large constant $A=A(\beta,a,\gamma,b)$.
+\begin{itemize}
+\item If $T\le2t_1$, then $h(s)>1$ on $[0,T/2)$, so Lemma~\ref{lem:ode-monotone} on $[0,T/2]$ with $\Phi(x)=c_1(\log W_T)^{-\alpha}x$ yields $h(T)\le h(T/2)\le h(0)\exp(-\frac{c_1T}{2(\log W_T)^\alpha})$. Choose $c_2>0$ small enough that $(2c_2^{\alpha+1}/c_1)^{1/\alpha}\le1$; by Young's inequality with dual exponents $(\alpha+1,\frac{\alpha+1}{\alpha})$,
+\[
+c_2\,T^{\frac{1}{\alpha+1}}\le\frac{c_1\,T}{2(\log W_T)^\alpha}+\Bigl(\frac{2c_2^{\alpha+1}}{c_1}\Bigr)^{\frac1\alpha}\log W_T\le\frac{c_1\,T}{2(\log W_T)^\alpha}+\log W_T,
+\]
+whence $h(T)\le h(0)W_T\exp(-c_2T^{\frac{1}{\alpha+1}})\le C h(0)(1+E_*)\exp(-\frac{c_2}{2}T^{\frac{\beta}{\beta+2+|\gamma|}})$.
+\item If $T>2t_1$, then for every $\eta\in(0,T/4)$ we have $h(s)\le1$ on $[t_1+\eta,T]$, so Lemma~\ref{lem:ode-monotone} on $[t_1+\eta,T]$ with $\Phi(x)=c_1 x(\log(W_T/x))^{-\alpha}$ and $G(x)=-\frac{1}{c_1(\alpha+1)}(\log(W_T/x))^{\alpha+1}$ gives $(\log(W_T/h(T)))^{\alpha+1}\ge c_1(\alpha+1)(T/2-\eta)$. Letting $\eta\downarrow0$ gives $h(T)\le W_T\exp(-c_3T^{\frac{1}{\alpha+1}})\le C(1+E_*)\exp(-\frac{c_3}{2}T^{\frac{\beta}{\beta+2+|\gamma|}})$.
+\end{itemize}
+Combining both cases with $c=\frac12\min(c_2,c_3)$ proves (b).
+\end{proof}
+
+\section{Sharpness: failure for cutoff soft potentials}\label{sec:cutoff-counter}
+
+We now show that a non-integrable grazing angular singularity (or Landau diffusion) is essential for soft potentials $\gamma<0$ once chaos and $L^\infty$/Fisher bounds are dropped: for any cutoff soft potential $-3<\gamma<0$ (with any integrable angular kernel $b\in L^1(\sigma_{\Sph})$), both the static entropy-production inequality and uniform-in-$N$ relaxation fail completely---even qualitatively---under arbitrarily strong uniform bounds on $F(0)\le\mathrm e^N$, polynomial moments of every fixed order, Gaussian moments with $0<a\le\frac14$, weighted entropies $u_k(F(0))$, and $L^1$ convergence of the one-particle marginal to the Maxwellian $M$. Proposition~\ref{prop:cutoff-counter-eq} establishes the matching static failure at $N=\infty$ for the nonlinear cutoff Boltzmann entropy production at each prescribed polynomial moment order without an $L^\infty$ bound on $f$.
+
+Throughout this section, let $-3<\gamma<0$, set $\alpha:=-\gamma\in(0,3)$, and let $b:[-1,1]\to[0,\infty)$ be a measurable integrable angular kernel normalized by $\int_{\Sph}b(\omega\cdot e)\dd\sigma_{\Sph}(\omega)=1$. The cutoff $N$-particle soft-potential Kac generator on $\mathcal S_N$ is
+\begin{equation}\label{eq:cutoff-soft-L}
+\mathcal L_\gamma^{\mathrm{cut}}F(V):=\frac{2}{N-1}\sum_{1\le i<j\le N}|v_i-v_j|^\gamma\int_{\Sph}b\Bigl(\frac{v_i-v_j}{|v_i-v_j|}\cdot\omega\Bigr)\bigl(F(V_{ij,\omega})-F(V)\bigr)\dd\sigma_{\Sph}(\omega),
+\end{equation}
+understood as the canonical monotone closed-form limit as $n\to\infty$ of the bounded-rate pure-jump generators $\mathcal L_{\gamma,n}^{\mathrm{cut}}$ obtained by replacing $|v_i-v_j|^\gamma b(\cos\theta)$ with $\min\{|v_i-v_j|^\gamma,n\}\min\{b(\cos\theta),n\}$ (see Section~\ref{sec:dynamics}); let $S_t=\mathrm e^{t\mathcal L_\gamma^{\mathrm{cut}}}$ and $S_t^{(n)}=\mathrm e^{t\mathcal L_{\gamma,n}^{\mathrm{cut}}}$ be the corresponding symmetric Markov semigroups on $L^1(\pi_N)$, with entropy production
+\[
+D_\gamma^{\mathrm{cut}}(F):=\frac12\int_{\mathcal S_N}\int_{\Sph}|v_1-v_2|^\gamma b\Bigl(\frac{v_1-v_2}{|v_1-v_2|}\cdot\omega\Bigr)\bigl(F(V)-F(V_{12,\omega})\bigr)\log\frac{F(V)}{F(V_{12,\omega})}\dd\sigma_{\Sph}(\omega)\dd\pi_N(V).
+\]
+
+\begin{theorem}[No uniform-in-$N$ relaxation for cutoff soft potentials without chaos]\label{thm:cutoff-counter-N}
+Let $-3<\gamma<0$ and let $b:[-1,1]\to[0,\infty)$ be measurable with $\int_{\Sph}b(\omega\cdot e)\dd\sigma_{\Sph}(\omega)=1$ (for any $e\in\Sph$). Writing $\E_M[\phi(v)]:=\int_{\R^3}\phi(v)M(v)\dd v$, there exists a constant $C_\gamma>0$ depending only on $\gamma$ such that for every $R\ge4$, every integer $k_0\ge1$, every $a\in(0,\frac14]$, and every $\varepsilon\in(0,1)$, there exists $N_0=N_0(R,k_0,a,\varepsilon)$ such that for all $N\ge N_0$ there is a symmetric probability density $F_N(0)$ on $\mathcal S_N$ satisfying:
+\begin{enumerate}
+\item[(a)] $F_N(0)\le\mathrm e^N$ pointwise on $\mathcal S_N$, and $h(F_N(0))\ge\frac12-\varepsilon$;
+\item[(b)] for every $1\le k\le k_0$,
+\begin{align*}
+M_{2k}(F_N(0))&\le\E_M[|v|^{2k}]+\varepsilon,\qquad \E_{F_N(0)}[\mathrm e^{a|v_1|^2}]\le\E_M[\mathrm e^{a|v|^2}]+\varepsilon,\\
+u_k(F_N(0))&\le\frac12\bigl(1+\E_M[|v|^{2k}]\bigr)+\varepsilon,
+\end{align*}
+and the one-particle marginal $F_{N,1}(0)$ satisfies $\|F_{N,1}(0)-M\|_{L^1(\R^3)}\le\varepsilon$;
+\item[(c)] \emph{(Static failure.)} $D_\gamma^{\mathrm{cut}}(F_N(0))\le C_\gamma\,R^\gamma$;
+\item[(d)] \emph{(Dynamic failure.)} For $F_N(t)=S_tF_N(0)$ and every $t\ge0$,
+\[
+h(F_N(t))\ge\frac12\,\mathrm e^{-C_\gamma R^\gamma t}-\varepsilon.
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular, for any fixed time $T>0$ (however large), choosing $R=\max\bigl\{4,(2C_\gamma T)^{1/|\gamma|}\bigr\}$ yields a sequence of symmetric initial densities $F_N(0)\le\mathrm e^N$ whose polynomial moments, Gaussian moments, and one-particle marginals all converge to equilibrium as $N\to\infty$ and whose weighted entropies $u_k(F_N(0))$ stay bounded uniformly in $N$ and $R$, yet $\liminf_{N\to\infty}h(F_N(T))\ge\frac12\mathrm e^{-1/2}>0.30$.
+
+\begin{proof}
+Fix $R\ge4$, $k_0\ge1$, $a\in(0,\frac14]$, and $\varepsilon\in(0,1)$. Let $e_1=(1,0,0)\in\R^3$, and take $N\ge N_0$ sufficiently large (in particular $N\ge 4R^2+20$). Under $\pi_N$, the exact marginal density of $v_1$ is proportional to $\bigl(1-\frac{|v_1|^2}{3(N-1)}\bigr)_+^{(3N-8)/2}$, which converges uniformly on compact subsets of $\R^3$ to $M(v)=(2\pi)^{-3/2}\mathrm e^{-|v|^2/2}$ and satisfies $p_{N,1}(v_1)\le C\mathrm e^{-|v_1|^2/3}$ uniformly for all $N\ge6$ and $v_1\in\R^3$ (since $(1-x)^{(3N-8)/2}\le\mathrm e^{-\frac{3N-8}{6(N-1)}|v_1|^2}\le\mathrm e^{-|v_1|^2/3}$ for $x=\frac{|v_1|^2}{3(N-1)}\in[0,1)$ and $N\ge6$). Likewise, for $N\ge 4R^2+20$ and any fixed $v_1\in B(Re_1,1)$, the remaining $N-1$ particles lie on a sphere with mean velocity $\bar u=-\frac{v_1}{N-1}$ ($|\bar u|\le\frac12$) and temperature $\tau=\frac{3N-|v_1|^2-|v_1|^2/(N-1)}{3(N-1)}\in[\frac12,2]$, so the conditional marginal density $p_{N,2|1}(v_2\mid v_1)$ of $v_2$ given $v_1$ satisfies
+\begin{equation}\label{eq:cond-v2-bound}
+p_{N,2|1}(v_2\mid v_1)\le C_0\,\mathrm e^{-|v_2|^2/3}\qquad\text{for all }v_2\in\R^3,\ v_1\in B(Re_1,1),
+\end{equation}
+with an absolute constant $C_0$ (for $N\ge N_1(R)$ large enough that $|\bar u|\le\frac1{10}$, $\tau\le\frac65$, and the finite-$N$ sphere exponent satisfies $\frac{3N-11}{6(N-2)\tau}|v_2-\bar u|^2\ge\frac38|v_2-\bar u|^2\ge\frac{|v_2|^2}3-1$). Moreover, since the two-particle marginal density $p_{N,2}(v_1,v_2)$ converges uniformly to $M(v_1)M(v_2)$ on the compact set $B(Re_1,1)^2$, we have $p_{N,2}(v_1,v_2)\le 2M(v_1)M(v_2)$ on $B(Re_1,1)^2$ for large $N$.
+
+Since $p_{N,1}$ is continuous and positive on $B(Re_1,1)$ with $\pi_N(v_1\in B(Re_1,1))\ge c(R)>0$, for $N$ large enough that $\frac1N\mathrm e^{-(N-1)}<c(R)$ we may choose $r=r(N,R)\in(0,1)$ such that the event $E_i:=\{V\in\mathcal S_N:|v_i-Re_1|<r\}$ has measure $\pi_N(E_i)=\frac1N\mathrm e^{-(N-1)}$. Set
+\[
+E:=\bigcup_{i=1}^N E_i,\qquad F_N(0)(V):=\frac12+\frac{1}{2\pi_N(E)}\,\mathbf1_E(V).
+\]
+By symmetry, $F_N(0)$ is a symmetric probability density on $\mathcal S_N$. By the union bound $\pi_N(E)\le N\pi_N(E_1)=\mathrm e^{-(N-1)}$, while since $p_{N,1}\ge\frac12M$ on $B(Re_1,1)$ for large $N$, we have $\pi_N(E_1\cap E_2)\le 8\pi_N(E_1)^2$ and hence
+\[
+\pi_N(E)\ge N\pi_N(E_1)-\binom{N}{2}\pi_N(E_1\cap E_2)\ge\mathrm e^{-(N-1)}-4\mathrm e^{-2(N-1)}=(1-o(1))\mathrm e^{-(N-1)}\ge\frac12\mathrm e^{-(N-1)}
+\]
+for large $N$.
+
+\emph{Verification of (a) and (b).} Since $\frac{1}{2\pi_N(E)}\le\mathrm e^{N-1}$, we have $F_N(0)\le\frac12+\mathrm e^{N-1}\le\mathrm e^N$ for $N\ge2$. Moreover,
+\begin{align*}
+h(F_N(0))&\ge\frac1N\int_E F_N(0)\log F_N(0)\dd\pi_N-\frac1{\mathrm eN}\\
+&\ge\frac{1}{2N}\log\Bigl(\frac{1}{2\pi_N(E)}\Bigr)-\frac1{\mathrm eN}\ge\frac{N-1-\log2}{2N}-\frac1{\mathrm eN}\ge\frac12-\varepsilon
+\end{align*}
+for $N$ large. For any nonnegative measurable $\phi:\R^3\to[0,\infty)$ satisfying $\phi(v)\le C_\phi\mathrm e^{|v|^2/4}$,
+\[
+\E_{F_N(0)}[\phi(v_1)]\le\frac12\E_{\pi_N}[\phi(v_1)]+\frac{1}{2\pi_N(E)}\int_{E_1}\phi(v_1)\dd\pi_N+\frac{N-1}{2\pi_N(E)}\int_{E_2}\phi(v_1)\dd\pi_N.
+\]
+Using $\frac{\pi_N(E_1)}{\pi_N(E)}\le\frac2N$, the second term is at most $\frac1N\sup_{B(Re_1,1)}\phi\to0$; by \eqref{eq:cond-v2-bound} and $\pi_N(E)=(1-o(1))\mathrm e^{-(N-1)}$, the third term is $\frac{N-1}{2\pi_N(E)}\pi_N(E_2)\E_{\pi_N}[\phi(v_1)\mid v_2\in B(Re_1,r)]\to\frac12\E_M[\phi(v)]$ as $N\to\infty$ (since the conditional density of $v_1$ given $v_2\in B(Re_1,r)$ converges uniformly on compact sets to $M$ and is dominated by $C_0\mathrm e^{-|v_1|^2/3}$, while $\phi(v)\mathrm e^{-|v|^2/3}\le C_\phi\mathrm e^{-|v|^2/12}\in L^1(\R^3)$). Applying this to $\phi(v)=|v|^{2k}$ (for every real $1\le k\le k_0$, uniformly via Scheff\'e's lemma with weight $1+|v|^{2k_0}$) and $\phi(v)=\mathrm e^{a|v|^2}$ ($a\in(0,\frac14]$, dominated by $C\mathrm e^{-|v|^2/12}$ under both $p_{N,1}(v)\le C\mathrm e^{-|v|^2/3}$ and \eqref{eq:cond-v2-bound}) yields the moment bounds in (b) (and together with $F_{N,1}(0)\to M$ in $L^1(\R^3)$ and Fatou's lemma, convergence of both moments to equilibrium). Similarly, writing $F_{N,1}(0)(v)=\frac12p_{N,1}(v)+\frac12q_N(v)$, where $q_N$ is the density of $v_1$ under $\pi_N(\cdot\mid E)$, note that $r(N,R)\to0$ as $N\to\infty$; hence for every fixed $v\ne Re_1$ we have $v\notin B(Re_1,r)$ for large $N$, so applying Bonferroni to $\bigcup_{j=2}^N E_j$ given $v_1=v$ yields
+\begin{align*}
+q_N(v)&=\frac{p_{N,1}(v)}{\pi_N(E)}\PP_{\pi_N}\Bigl(\bigcup_{j=2}^N E_j\,\Big|\,v_1=v\Bigr)\\
+&=\frac{N-1}{\pi_N(E)}\int_{B(Re_1,r)}p_{N,2}(v,w)\dd w+O\Bigl(\frac{N^2}{\pi_N(E)}\iint_{B(Re_1,r)^2}p_{N,3}(v,w_2,w_3)\dd w_2\dd w_3\Bigr).
+\end{align*}
+Since $p_{N,1}(\cdot)\to M(\cdot)$ uniformly on $B(Re_1,1)$, $p_{N,2}(v,\cdot)\to M(v)M(\cdot)$ uniformly on $B(Re_1,1)$, and $p_{N,3}(v,\cdot,\cdot)$ converges uniformly to $M(v)M(\cdot)M(\cdot)$ on $B(Re_1,1)^2$, the main term equals $(1+o(1))M(v)\frac{(N-1)\pi_N(E_1)}{\pi_N(E)}\to M(v)$ while the overlap error is $O(M(v)N^2\pi_N(E_1)^2/\pi_N(E))=O(M(v)\mathrm e^{-(N-1)})\to0$. Hence $q_N(v)\to M(v)$ for every $v\ne Re_1$, and Scheff\'e's lemma gives $\|F_{N,1}(0)-M\|_{L^1(\R^3)}\to0$. For $u_k(F_N(0))$, note that on $E^c$ we have $\eta(F_N(0))=\eta(\frac12)<1$, while on $E$ the constant value $F_N(0)=\frac12+\frac{1}{2\pi_N(E)}$ satisfies $\frac{\pi_N(E)}{N}\eta(\frac12+\frac{1}{2\pi_N(E)})=\frac{1}{2N}(N-1-\log2-1+o(1))\to\frac12$ as $N\to\infty$. Integrating against $\Psi_k(V)=1+\frac1N\sum_{i=1}^N|v_i|^{2k}$ and noting that $\frac{1}{\pi_N(E)}\int_E(1+|v_1|^{2k})\dd\pi_N\to1+\E_M[|v|^{2k}]$ (combining the $\phi(v)=1+|v|^{2k}$ bound above with Fatou's lemma from $q_N\to M$) yields
+\begin{align*}
+u_k(F_N(0))&=\frac{\eta(\frac12)}{N}\int_{E^c}\bigl(1+|v_1|^{2k}\bigr)\dd\pi_N\\
+&\quad+\frac{\pi_N(E)}{N}\eta\Bigl(\frac12+\frac{1}{2\pi_N(E)}\Bigr)\cdot\frac{1}{\pi_N(E)}\int_E\bigl(1+|v_1|^{2k}\bigr)\dd\pi_N\longrightarrow\frac12\bigl(1+\E_M[|v|^{2k}]\bigr)
+\end{align*}
+as $N\to\infty$.
+
+\emph{Key relative-velocity estimate.} For every $v_1\in B(Re_1,1)$, splitting \eqref{eq:cond-v2-bound} at $|v_2|\le\frac{|v_1|}{2}$ (where $|v_1-v_2|\ge\frac{|v_1|}{2}\ge\frac{R}{4}$) and $|v_2|>\frac{|v_1|}{2}\ge\frac{3R}{8}$ (where $\mathrm e^{-|v_2|^2/3}\le\mathrm e^{-R^2/64}\mathrm e^{-|v_2|^2/6}$ and $\int_{\R^3}|v_1-v_2|^{-\alpha}\mathrm e^{-|v_2|^2/6}\dd v_2\le C_\alpha$ because $\alpha<3$) yields
+\begin{equation}\label{eq:key-rel-vel}
+\E_{\pi_N}\bigl[|v_1-v_2|^{-\alpha}\,\big|\,v_1\bigr]\le C_0\int_{\R^3}|v_1-v_2|^{-\alpha}\mathrm e^{-|v_2|^2/3}\dd v_2\le C_\gamma'\,R^{-\alpha}=C_\gamma'\,R^\gamma
+\end{equation}
+uniformly for all $v_1\in B(Re_1,1)$ and $N\ge N_1(R)$.
+
+\emph{Verification of (c).} The integrand of $D_\gamma^{\mathrm{cut}}(F_N(0))$ vanishes unless one of $V,V_{12,\omega}$ lies in $E$ and the other lies in $E^c$. By symmetry of $(V,V_{12,\omega})$ under $\dd\sigma_{\Sph}\dd\pi_N$, $D_\gamma^{\mathrm{cut}}(F_N(0))$ equals twice the integral over $\{V\in E,V_{12,\omega}\notin E\}$. Whenever $V\in E$ and $V_{12,\omega}\notin E$, we cannot have $V\in E_i$ for any $i\ge3$ (since $V_{12,\omega}$ leaves $v_3,\dots,v_N$ unchanged), so $V\in E_1\cup E_2$. By symmetry of particles $1$ and $2$ and $\int_{\Sph}b\dd\sigma_{\Sph}=1$,
+\begin{align*}
+D_\gamma^{\mathrm{cut}}(F_N(0))&\le 2\int_{E_1}|v_1-v_2|^{-\alpha}\,\frac{1}{2\pi_N(E)}\log\Bigl(1+\frac{1}{\pi_N(E)}\Bigr)\dd\pi_N(V)\\
+&\le\frac{2N}{\pi_N(E)}\int_{E_1}|v_1-v_2|^{-\alpha}\dd\pi_N(V)
+\end{align*}
+for $N$ large. Using $\frac{N\pi_N(E_1)}{\pi_N(E)}\le2$ and \eqref{eq:key-rel-vel} gives $D_\gamma^{\mathrm{cut}}(F_N(0))\le 4C_\gamma'R^\gamma$, proving (c).
+
+\emph{Verification of (d).} Fix any truncation level $n\ge1$, and consider the bounded-rate pure-jump Markov process $V^{(n)}(t)$ on $\mathcal S_N$ with generator $\mathcal L_{\gamma,n}^{\mathrm{cut}}$ and initial law $F_N(0)\dd\pi_N$, so that $F_N^{(n)}(t)=S_t^{(n)}F_N(0)$ is its density at time $t$. Using the Bonferroni inequality $\mathbf1_E\ge\sum_{i=1}^N\mathbf1_{E_i}-\sum_{1\le i<j\le N}\mathbf1_{E_i\cap E_j}$ together with symmetry and $\frac{N\pi_N(E_1)}{\pi_N(E)}\ge1$, we obtain
+\[
+\PP\bigl(V^{(n)}(t)\in E\bigr)\ge\frac{N\pi_N(E_1)}{2\pi_N(E)}\,\PP\bigl(V^{(n)}(t)\in E_1\,\big|\,V^{(n)}(0)\sim\pi_N(\cdot\mid E_1)\bigr)-\frac{\binom{N}{2}\pi_N(E_1\cap E_2)}{2\pi_N(E)}.
+\]
+Since $\pi_N(E_1\cap E_2)\le 8\pi_N(E_1)^2$ and $\pi_N(E)\ge\frac12\mathrm e^{-(N-1)}$, the subtracted overlap term is at most $4\mathrm e^{-(N-1)}$. Starting from $V^{(n)}(0)\sim\pi_N(\cdot\mid E_1)$, let $\tau_1$ be the first time at which particle $1$ participates in a collision. Up to $\tau_1$, we couple $V^{(n)}$ with an unrestricted autonomous $(N-1)$-particle jump process $\tilde V_{-1}(s)=(\tilde v_2(s),\dots,\tilde v_N(s))$ started from $\pi_N(\cdot\mid v_1(0))$ (keeping the pair collision rate $\frac{2}{N-1}$ on the $N-1$ background particles, stationary under $\pi_N(\cdot\mid v_1(0))$) and an independent rate-$1$ exponential random variable $\xi$, so that particle $1$ stays fixed at $v_1(0)\in B(Re_1,r)$ prior to $\tau_1:=\inf\{t\ge0:\int_0^t\lambda_n(s)\dd s\ge\xi\}$, where
+\begin{align*}
+\lambda_n(s)&:=\frac{2}{N-1}\sum_{j=2}^N\min\bigl\{|v_1(0)-\tilde v_j(s)|^{-\alpha},n\bigr\}\int_{\Sph}\min\{b(\cos\theta),n\}\dd\sigma_{\Sph}\\
+&\le\frac{2}{N-1}\sum_{j=2}^N|v_1(0)-\tilde v_j(s)|^{-\alpha}.
+\end{align*}
+Since $\{V^{(n)}(t)\in E_1\}\supset\{\tau_1>t\}$, Jensen's inequality for $x\mapsto\mathrm e^{-x}$, stationarity of $\tilde V_{-1}(s)$ under $\pi_N(\cdot\mid v_1(0))$, and \eqref{eq:key-rel-vel} give, uniformly in $n\ge1$ and $t\ge0$,
+\[
+\PP(\tau_1>t)=\E\Bigl[\exp\Bigl(-\int_0^t\lambda_n(s)\dd s\Bigr)\Bigr]\ge\exp\Bigl(-\int_0^t\E[\lambda_n(s)]\dd s\Bigr)=\exp\bigl(-t\,\E[\lambda_n(0)]\bigr)\ge\mathrm e^{-2C_\gamma'R^\gamma t}.
+\]
+Hence $p_n(t):=\int_E F_N^{(n)}(t)\dd\pi_N=\PP(V^{(n)}(t)\in E)\ge\frac12\mathrm e^{-2C_\gamma'R^\gamma t}-4\mathrm e^{-(N-1)}$. Passing to the limit $n\to\infty$ first via $F_N^{(n)}(t)\to F_N(t)$ in $L^1(\pi_N)$ (Lemma~\ref{lem:semigroup}(a)) gives
+\[
+p(t):=\int_E F_N(t)\dd\pi_N=\lim_{n\to\infty}p_n(t)\ge\frac12\mathrm e^{-2C_\gamma'R^\gamma t}-4\mathrm e^{-(N-1)}.
+\]
+Applying the binary data-processing inequality for relative entropy on the event $E$ directly to $F_N(t)$, together with $p\log\frac{p}{\pi_N(E)}\ge p(N-1)-\mathrm e^{-1}$ and $(1-p)\log\frac{1-p}{1-\pi_N(E)}\ge-\mathrm e^{-1}$ (valid for all $p\in[0,1]$ since $\pi_N(E)\le\mathrm e^{-(N-1)}$), yields
+\[
+H\bigl(F_N(t)\bigr)\ge p(t)\log\frac{p(t)}{\pi_N(E)}+\bigl(1-p(t)\bigr)\log\frac{1-p(t)}{1-\pi_N(E)}\ge\Bigl(\frac12\mathrm e^{-2C_\gamma'R^\gamma t}-4\mathrm e^{-(N-1)}\Bigr)(N-1)-\frac2{\mathrm e}.
+\]
+Dividing by $N$ gives $h(F_N(t))\ge\frac12\mathrm e^{-C_\gamma R^\gamma t}-\varepsilon$ for all $N\ge N_0$ and all $t\ge0$, where $C_\gamma:=4C_\gamma'$.
+\end{proof}
+
+We also record the corresponding static failure at $N=\infty$ for the nonlinear cutoff Boltzmann entropy production
+\begin{align*}
+D_{\mathrm{Boltz},\gamma}^{\mathrm{cut}}(f):=\frac12\iint_{\R^3\times\R^3}\int_{\Sph}&|v-w|^\gamma\,b\Bigl(\frac{v-w}{|v-w|}\cdot\omega\Bigr)\\
+&\times\bigl(f(v)f(w)-f(v')f(w')\bigr)\log\frac{f(v)f(w)}{f(v')f(w')}\dd\sigma_{\Sph}(\omega)\dd v\dd w.
+\end{align*}
+Using narrow shifted Gaussians (rather than indicator balls) cancels same-spike collisions identically by Maxwellian invariance.
+
+\begin{proposition}[Static failure for the nonlinear cutoff Boltzmann equation]\label{prop:cutoff-counter-eq}
+Let $-3<\gamma<0$, $k>1$, and let $b:[-1,1]\to[0,\infty)$ be measurable with $\int_{\Sph}b\dd\sigma_{\Sph}=1$. There exist constants $C_k,C_{k,\gamma}>0$ such that for every $R\ge4$ there is a smooth probability density $f_R$ on $\R^3$ with $\int_{\R^3}vf_R(v)\dd v=0$ and $\int_{\R^3}|v|^2f_R(v)\dd v=3$ satisfying
+\[
+M_{2k}(f_R)\le C_k,\qquad 2\le H(f_R\,|\,M)\le 5,\qquad\text{and}\qquad D_{\mathrm{Boltz},\gamma}^{\mathrm{cut}}(f_R)\le C_{k,\gamma}\,R^\gamma.
+\]
+\end{proposition}
+\begin{proof}
+For $R\ge4$, set $\delta:=R^{-2k}\in(0,\frac1{16}]$, $r:=\mathrm e^{-R^{2k}}$, and $\tau_R:=\frac{3-\delta(R^2+3r^2)}{3(1-\delta)}\in[\frac12,2]$ (for $R\ge R_0(k)$; for $4\le R<R_0(k)$ simply fix $f_R:=f_{R_0(k)}$, since $R_0(k)^\gamma\le R^\gamma$ for $\gamma<0$). Let $M_{u,\sigma^2}(v):=(2\pi\sigma^2)^{-3/2}\mathrm e^{-|v-u|^2/(2\sigma^2)}$, and define
+\[
+f_R:=g_0+g_++g_-,\qquad g_0:=(1-\delta)M_{0,\tau_R},\quad g_\pm:=\frac\delta2 M_{\pm Re_1,r^2}.
+\]
+By symmetry $\int_{\R^3}vf_R=0$, and $\int_{\R^3}|v|^2f_R=(1-\delta)3\tau_R+\delta(R^2+3r^2)=3$. Moreover, $M_{2k}(f_R)\le C_k\tau_R^k+\delta C_k(R^{2k}+r^{2k})\le C_k'$. For the entropy, writing $f_R=w_0M_0+w_+M_++w_-M_-$ with weights $(w_0,w_+,w_-)=(1-\delta,\frac\delta2,\frac\delta2)$ and $M_0=M_{0,\tau_R}$, $M_\pm=M_{\pm Re_1,r^2}$, convexity of $H(\,\cdot\,|\,M)$ and $f_R\ge g_a=w_aM_a$ give
+\[
+\sum_{a\in\{0,+,-\}}w_aH(M_a\,|\,M)+\sum_{a\in\{0,+,-\}}w_a\log w_a\le H(f_R\,|\,M)\le\sum_{a\in\{0,+,-\}}w_aH(M_a\,|\,M).
+\]
+Since $H(M_{u,\sigma^2}\,|\,M)=\frac12(|u|^2+3\sigma^2-3-3\log\sigma^2)$, we have $w_0H(M_0\,|\,M)=O((1-\tau_R)^2)$ and $(w_++w_-)H(M_\pm\,|\,M)=\delta(3\log\frac1r+O(R^2))=3+O(\delta R^2)$, while $-\sum_a w_a\log w_a=O(\delta\log\frac1\delta)$, giving $H(f_R\,|\,M)=3+o(1)\in[2,5]$ as $R\to\infty$.
+
+To bound $D_{\mathrm{Boltz},\gamma}^{\mathrm{cut}}(f_R)$, decompose $f_R(v)f_R(w)=A(v,w)+B(v,w)$, where
+\[
+A(v,w):=g_0(v)g_0(w)+g_+(v)g_+(w)+g_-(v)g_-(w),\qquad B(v,w):=\sum_{\substack{j,l\in\{0,+,-\}\\ j\ne l}}g_j(v)g_l(w).
+\]
+Because every Gaussian $M_{u,\sigma^2}$ satisfies $M_{u,\sigma^2}(v')M_{u,\sigma^2}(w')=M_{u,\sigma^2}(v)M_{u,\sigma^2}(w)$ for every elastic collision $(v,w)\to(v',w')$, we have the exact identity $A(v',w')=A(v,w)$. Hence
+\[
+\bigl(f_R(v)f_R(w)-f_R(v')f_R(w')\bigr)\log\frac{f_R(v)f_R(w)}{f_R(v')f_R(w')}=\bigl(B(v,w)-B(v',w')\bigr)\log\frac{A(v,w)+B(v,w)}{A(v,w)+B(v',w')}.
+\]
+By pre/post-collisional symmetry $(v,w)\leftrightarrow(v',w')$, $\int_{\Sph}b\dd\sigma_{\Sph}=1$, and $A+B'\ge g_0(v')g_0(w')=g_0(v)g_0(w)$,
+\[
+D_{\mathrm{Boltz},\gamma}^{\mathrm{cut}}(f_R)\le\iint_{\R^3\times\R^3}|v-w|^{-\alpha}\,B(v,w)\,\Bigl(\log\frac{f_R(v)f_R(w)}{g_0(v)g_0(w)}\Bigr)_+\dd v\dd w.
+\]
+Since $f_R\le C(1+\delta r^{-3})$ and $g_0(v)\ge c\mathrm e^{-|v|^2}$, the logarithmic factor is at most $C(R^{2k}+|v|^2+|w|^2)$, which is symmetric in $(v,w)$. By swapping $v\leftrightarrow w$ on the reversed terms $g_\pm(v)g_0(w)$ and $g_-(v)g_+(w)$, it suffices to bound the three ordered products $g_0(v)g_\pm(w)$ and $g_+(v)g_-(w)$. For $g_0(v)g_\pm(w)$, integrating over $v$ first gives $\int_{\R^3}|v-w|^{-\alpha}(R^{2k}+|v|^2+|w|^2)g_0(v)\dd v\le C_\alpha R^{-\alpha}(R^{2k}+|w|^2+1)$ whenever $|w\mp Re_1|\le\frac R2$ (and $\le C_\alpha(R^{2k}+|w|^2+1)$ everywhere); on $\{|w\mp Re_1|>\frac R2\}$, extracting half the Gaussian exponent gives $g_\pm(w)\le C\delta\mathrm e^{-R^2/(16r^2)}M_{\pm Re_1,2r^2}(w)$, whose integral against $(R^{2k}+|w|^2+1)$ is at most $C\delta(R^{2k}+R^2+1)\mathrm e^{-R^2/(16r^2)}\ll R^{-\alpha}$, so each $g_0(v)g_\pm(w)$ term contributes at most $C_\alpha\delta R^{-\alpha}R^{2k}=C_\alpha R^{-\alpha}$. For $g_+(v)g_-(w)$, $|v-w|\ge R$ whenever $|v-Re_1|\le\frac R2$ and $|w+Re_1|\le\frac R2$, giving at most $C_\alpha\delta^2 R^{-\alpha}R^{2k}\le C_\alpha R^{-\alpha}$; on the complement $\{|v-Re_1|>\frac R2\}\cup\{|w+Re_1|>\frac R2\}$ (by symmetry, consider $|v-Re_1|>\frac R2$), splitting the $w$-integral at $|v-w|\le r$ (where $g_-(w)\le C\delta r^{-3}$) versus $|v-w|>r$ bounds the $w$-integral by $C_\alpha\delta r^{-\alpha}(R^{2k}+|v|^2+R^2+1)$, and integrating against $g_+(v)\mathbf1_{\{|v-Re_1|>R/2\}}\le C\delta\mathrm e^{-R^2/(16r^2)}M_{Re_1,2r^2}(v)$ yields at most $C_\alpha\delta^2(R^{2k}+R^2+1)r^{-\alpha}\mathrm e^{-R^2/(16r^2)}\ll R^{-\alpha}$ (since $r=\mathrm e^{-R^{2k}}$). Summing all six terms yields $D_{\mathrm{Boltz},\gamma}^{\mathrm{cut}}(f_R)\le C_{k,\gamma} R^\gamma$.
+\end{proof}
+
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{BE}
+D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives},
+S\'eminaire de Probabilit\'es XIX, Lecture Notes in Math.\ \textbf{1123}, Springer, 1985, pp.~177--206.
+
+\bibitem{CCLLV}
+E.~A.~Carlen, M.~C.~Carvalho, J.~Le~Roux, M.~Loss, and C.~Villani,
+\emph{Entropy and chaos in the Kac model},
+Kinet.\ Relat.\ Models \textbf{3} (2010), 85--122.
+
+\bibitem{Ca15}
+K.~Carrapatoso,
+\emph{Exponential convergence to equilibrium for the homogeneous Landau equation with hard potentials},
+Bull.\ Sci.\ Math.\ \textbf{139} (2015), 777--805.
+
+\bibitem{Ca15b}
+K.~Carrapatoso,
+\emph{On the rate of convergence to equilibrium for the homogeneous Landau equation with soft potentials},
+J.\ Math.\ Pures Appl.\ \textbf{104} (2015), 276--310.
+
+\bibitem{Ca16}
+K.~Carrapatoso,
+\emph{Propagation of chaos for the spatially homogeneous Landau equation for Maxwellian molecules},
+Kinet.\ Relat.\ Models \textbf{9} (2016), 1--49.
+
+\bibitem{CDH17}
+K.~Carrapatoso, L.~Desvillettes, and L.~He,
+\emph{Estimates for the large time behavior of the Landau equation in the Coulomb case},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{224} (2017), 381--420.
+
+\bibitem{DV00}
+L.~Desvillettes and C.~Villani,
+\emph{On the spatially homogeneous Landau equation for hard potentials, Part II: $H$-theorem and applications},
+Comm.\ Partial Differential Equations \textbf{25} (2000), 261--298.
+
+\bibitem{FG09}
+N.~Fournier and H.~Gu\'erin,
+\emph{Well-posedness of the spatially homogeneous Landau equation for soft potentials},
+J.\ Funct.\ Anal.\ \textbf{256} (2009), 2542--2560.
+
+\bibitem{FH16}
+N.~Fournier and M.~Hauray,
+\emph{Propagation of chaos for the Landau equation with moderately soft potentials},
+Ann.\ Probab.\ \textbf{44} (2016), 3581--3660.
+
+\bibitem{Go26}
+D.~Goel,
+\emph{Mischler and Mouhot's (2013) Hard-Sphere Entropic Relaxation Problem Is Solved},
+Zenodo, doi:10.5281/zenodo.25821218 (2026).
+
+\bibitem{GS25}
+N.~Guillen and L.~Silvestre,
+\emph{The Landau equation does not blow up},
+Acta Math.\ \textbf{234} (2025), 315--375.
+
+\bibitem{Ka56}
+M.~Kac,
+\emph{Foundations of kinetic theory},
+Proc.\ Third Berkeley Symp.\ Math.\ Statist.\ Probab.\ \textbf{3} (1956), 171--197.
+
+\bibitem{MM13}
+S.~Mischler and C.~Mouhot,
+\emph{Kac's program in kinetic theory},
+Invent.\ Math.\ \textbf{193} (2013), 1--147.
+
+\bibitem{Ro14}
+M.~Rousset,
+\emph{A $N$-uniform quantitative Tanaka's theorem for the conservative Kac's $N$-particle system with Maxwell molecules},
+arXiv:1407.1965 (2014).
+
+\bibitem{TV99}
+G.~Toscani and C.~Villani,
+\emph{Sharp entropy dissipation bounds and explicit rate of trend to equilibrium for the spatially homogeneous Boltzmann equation},
+Comm.\ Math.\ Phys.\ \textbf{203} (1999), 667--706.
+
+\bibitem{TV00}
+G.~Toscani and C.~Villani,
+\emph{On the trend to equilibrium for some dissipative systems with slowly increasing a priori bounds},
+J.\ Statist.\ Phys.\ \textbf{98} (2000), 1279--1309.
+
+\bibitem{Vi03}
+C.~Villani,
+\emph{Cercignani's conjecture is sometimes true and always almost true},
+Comm.\ Math.\ Phys.\ \textbf{234} (2003), 455--490.
+
+\end{thebibliography}
+
+\end{document}

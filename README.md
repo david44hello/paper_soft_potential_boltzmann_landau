@@ -1,0 +1,24 @@
+# Grazing Collisions Give 3D Soft-Potential Gases Uniform Entropy Production Without Chaos
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-31)  
+**Permanent record:** https://mathpreprints.org/RFPLW.VLTFK  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25835521  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25835520
+
+## Abstract
+
+We prove uniform-in-N entropy-production inequalities and quantitative entropic relaxation rates for three-dimensional N-particle non-cutoff Boltzmann and Landau systems with soft potentials, without propagation of chaos, L^∞ bounds, lower bounds, or Fisher information, and we prove that both fail for cutoff soft potentials. On the three-particle Boltzmann sphere S₃, an elementary small-angle averaging, divided-difference sublevel, and Rothaus argument gives H(G) ≤ C₁ log(1+D₀(G))+C₂ and H(G) ≤ C₃D₀(G) (including a tight three-particle Landau logarithmic Sobolev inequality) for all non-cutoff kernels b(cos θ) ≥ b₁θ^(−2−ν) (0 < ν < 2) and Landau diffusion. Combined with a weighted sphere inequality for triples, this yields zero-1/N, uniform-in-N static entropy-production bounds on S_N (N ≥ 3) for non-cutoff Boltzmann (−4 ≤ γ ≤ 0, 0 < ν < 2) and Landau (−3 ≤ γ ≤ 0, including Coulomb γ = −3). Passing to N = ∞ via a convolution-convexity estimate gives a static nonlinear Villani–Cercignani inequality on ℝ³ with entropy-cap-independent constants and no smoothness, lower-bound, L^∞, or Fisher-information assumptions. Dynamically, for −2 ≤ γ ≤ 0, pointwise 3D Povzner bounds on S_N give uniform-in-N polynomial relaxation of every order for non-cutoff Boltzmann (0 < ν < 2, under weak angular integrability) and Landau from weighted-entropy and moment data, while a pointwise Gaussian Lyapunov bound at a = 1/2000 gives uniform-in-N stretched-exponential relaxation exp(−c_γ t^(2/(4+|γ|))) for N-particle Landau. Conversely, for any cutoff soft potential (−3 < γ < 0, b ∈ L¹), we construct symmetric densities F_N(0) ≤ e^N with equilibrium-converging one-particle marginals and moments (polynomial of every fixed order, and Gaussian with 0 < a ≤ 1/4) and uniformly bounded polynomial weighted entropies whose entropy production is O(R^γ) and whose relative entropy per particle stays at least (1/2)e^(−C_γ R^γ t) − ε for all t ≥ 0.
+
+## Contents
+
+- `paper/soft_potential_boltzmann_landau_v1.pdf`: the paper (v1, 37 pages).
+- `paper/soft_potential_boltzmann_landau_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
