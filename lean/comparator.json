@@ -1,0 +1,24 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "KacRelaxation.Soft.angular_entropy",
+    "KacRelaxation.Soft.rescaling",
+    "KacRelaxation.Soft.master_inequality",
+    "KacRelaxation.Soft.equilibrium_estimates",
+    "KacRelaxation.Soft.rousset_villani",
+    "KacRelaxation.Soft.nonlinear_equilibrium",
+    "KacRelaxation.Soft.polynomial_relaxation",
+    "KacRelaxation.Soft.stretched_relaxation",
+    "KacRelaxation.Soft.equation_relaxation",
+    "KacRelaxation.Soft.particle_counterexample",
+    "KacRelaxation.Soft.equation_counterexample"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

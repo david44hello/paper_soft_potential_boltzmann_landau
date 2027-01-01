@@ -1,0 +1,235 @@
+version: v0.4
+project:
+  name: "Entropy production and relaxation for soft-potential gases in three dimensions"
+  description: >-
+    For the three-dimensional gas at zero momentum and energy 3N, the comparison covers all
+    nine theorems and corollaries of version 1 and Propositions 3.2 and 5.2. One comparison proves
+    a rescaling implication directly. The other ten use explicit hypotheses from geometry,
+    probability, harmonic analysis or semigroup theory. For the non-cutoff Boltzmann kernel,
+    with a power lower bound at grazing angles of order −2−ν for 0 < ν < 2, the static range is
+    −4 ≤ γ ≤ 0. For Landau diffusion it is −3 ≤ γ ≤ 0. The particle relaxation estimates use
+    −2 ≤ γ ≤ 0. The jump relaxation result also requires weak angular integrability.
+    The three-particle entropy bounds and the rescaling implication give estimates at different
+    internal energies. The master inequality helps give the optimized static bounds.
+    A separate estimate controls entropy by production for every particle count N ≥ 3. The nonlinear result transfers the entropy bounds to
+    probability densities with mean zero and second moment three. For particles the results give
+    polynomial decay and, for Landau diffusion, stretched exponential decay with the specified
+    initial data. For curves satisfying the entropy inequality on all intervals, the corresponding
+    moment assumptions give polynomial and stretched exponential bounds.
+    For normalized integrable angular kernels and −3 < γ < 0, a family of symmetric initial
+    densities with nearly Maxwellian marginals has small production but retains a positive
+    lower bound on entropy per particle at any given time for suitable choices of the parameters.
+    A second example proves the static failure for the nonlinear equation at each fixed
+    polynomial moment order above two.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP, math.PR]
+  msc2020: [35Q20, 82C40, 82C22, 60K35]
+sources:
+- title: "Grazing Collisions Give 3D Soft-Potential Gases Uniform Entropy Production Without Chaos"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25835520
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25835521
+  relationship: formalizes
+  note: "Version 1. All theorem numbers follow this edition."
+- title: "Determination of the Spectral Gap in the Kac Model for Physical Momentum and Energy Conserving Collisions"
+  authors: [Eric A. Carlen, Jeffrey S. Geronimo, Michael Loss]
+  id: "arXiv:0705.3729"
+  type: paper
+  location: https://arxiv.org/abs/0705.3729
+  relationship: background
+  note: "2007 preprint. Theorem 1.1 at three particles with the uniform kernel supplies UniformGap. Section 3 gives the sphere coordinates."
+- title: "A Canonical Decomposition for Quadratic Forms with Applications to Monotone Convergence Theorems"
+  authors: ["Barry Simon"]
+  id: "10.1016/0022-1236(78)90094-0"
+  type: paper
+  location: https://doi.org/10.1016/0022-1236(78)90094-0
+  relationship: background
+  note: "1978. Convergence of increasing nonnegative closed forms in FormTheory."
+- title: "Dirichlet Forms and Symmetric Markov Processes"
+  authors: ["Masatoshi Fukushima","Yoichi Oshima","Masayoshi Takeda"]
+  id: "10.1515/9783110218091"
+  type: book
+  location: https://doi.org/10.1515/9783110218091
+  relationship: background
+  note: "Second edition, 2011, Chapter 1. Reversible heat semigroups in FormTheory and FiniteJumpTheory."
+- title: "A Short Introduction to Dirichlet Spaces"
+  authors: ["Fabrice Baudoin"]
+  id: "https://fabricebaudoin.blog/wp-content/uploads/2025/01/dirichlet.pdf"
+  type: other
+  location: https://fabricebaudoin.blog/wp-content/uploads/2025/01/dirichlet.pdf
+  relationship: background
+  note: "2025, Sections 1 and 2. Closed forms, Markov semigroups and their spectral theory."
+- title: "Analysis and Geometry of Markov Diffusion Operators"
+  authors: ["Dominique Bakry","Ivan Gentil","Michel Ledoux"]
+  id: "10.1007/978-3-319-00227-9"
+  type: book
+  location: https://doi.org/10.1007/978-3-319-00227-9
+  relationship: background
+  note: "2014, Chapters 3 and 5. Heat identities and logarithmic Sobolev inequality used in SurfaceInputs.heat."
+- title: "Approximation Theory and Harmonic Analysis on Spheres and Balls"
+  authors: ["Feng Dai","Yuan Xu"]
+  id: "10.1007/978-1-4614-6660-4"
+  type: book
+  location: https://doi.org/10.1007/978-1-4614-6660-4
+  relationship: background
+  note: "2013, Chapter 1. Spherical harmonics and the Funk–Hecke formula for SphereModes."
+- title: "Orthogonal Polynomials"
+  authors: ["Gábor Szegő"]
+  id: "10.1090/coll/023"
+  type: book
+  location: https://doi.org/10.1090/coll/023
+  relationship: background
+  note: "Fourth edition, 1975. Legendre polynomials and their normalization in SphereModes and LegendreMarkov."
+- title: "O-minimality as an approach to the André-Oort conjecture"
+  authors: ["Thomas Scanlon"]
+  id: "https://math.berkeley.edu/sites/default/files/ominaoscanlon.pdf"
+  type: other
+  location: https://math.berkeley.edu/sites/default/files/ominaoscanlon.pdf
+  relationship: background
+  note: "Lecture notes based on the 2011 lectures, Theorems 3.27 and 3.32. Restricted analytic graphs and cylindrical cell decomposition for FiberCells."
+- title: "rotations: An R Package for SO(3) Data"
+  authors: ["Bryan Stanfill","Heike Hofmann","Ulrike Genschel"]
+  id: "https://rjournal.github.io/articles/RJ-2014-007/"
+  type: paper
+  location: https://rjournal.github.io/articles/RJ-2014-007/
+  relationship: background
+  note: "2014. The Haar angle formula used in AxisAngleFormula."
+- title: "Partial Differential Equations"
+  authors: ["Lawrence C. Evans"]
+  id: "ISBN:9780821849743"
+  type: book
+  location: https://bookstore.ams.org/gsm-19-r/
+  relationship: background
+  note: "Second edition, 2010, §5.3. Local Sobolev approximation in ProductInputs.mollify."
+- title: "Large Deviations Techniques and Applications"
+  authors: ["Amir Dembo","Ofer Zeitouni"]
+  id: "10.1007/978-3-642-03311-7"
+  type: book
+  location: https://doi.org/10.1007/978-3-642-03311-7
+  relationship: background
+  note: "Second edition, 2010 printing, Section 6.2. Variational representation of relative entropy for ProductInputs.dual."
+related_formalizations:
+- id: https://github.com/david44hello/paper_kac_exponential_relaxation_without_chaos/tree/c2436020e472f36f85885b55d6e9561de0b0ef86/lean
+  relationship: builds-on
+  note: >-
+    Companion formalization by Dave Goel. The library reuses proofs about rotations, heat
+    calculus, sampling triples and conditioning on the remaining velocities. The needed
+    declarations are included here and there is no build dependency on a separate project.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Entropy production and relaxation for soft-potential gases in three dimensions"
+  abstract: >-
+    The proofs deduce estimates independent of particle count from three-particle entropy
+    inequalities. They handle soft potentials without a chaos assumption. A conditional
+    argument with empirical tests gives the nonlinear inequality. The particle estimates
+    imply polynomial decay for jumps and diffusion, and stretched exponential decay for
+    Landau diffusion under a Gaussian weight. Two counterexamples treat the integrable angular
+    case. The precise mathematical inputs to the deductions appear in the theorem types.
+status:
+  scope: >-
+    Conditional formalization of the six theorems and three corollaries plus Propositions 3.2
+    and 5.2. Corollary 2.2 is proved as an implication from any valid triple estimates.
+    The remaining statements require the explicit inputs in their signatures. These include
+    analytic cell decomposition, Haar and spherical integration, spherical harmonics, the
+    uniform three-particle gap, surface and conditional heat calculus, Gaussian laws,
+    product integration, weak laws of large numbers, local smooth approximation, entropy
+    duality, Green's formula, lower semicontinuity of spherical energy and Markov form theory.
+    Some applications that the paper explains are supplied directly. They include conditional
+    heat averaging, the integrated logarithmic Sobolev estimate on triple spheres, the specified jump
+    and diffusion evolution laws, regularized entropy inequalities for bounded nonnegative
+    data and approximation of individual test pairings for nonnegative integrable data, the cutoff flow and the single-Gaussian entropy and moment formulas.
+    The guide identifies these inputs separately. Their full construction in Lean,
+    the printed length of the rotation sequence, and the diagonal-sequence observation
+    after Theorem 5.1 are outside the comparison. The estimates used for Propositions 4.2
+    and 4.3 are intermediate steps in the library and have no separate comparison targets.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Lean uses N = n+2. It treats the shell as Gaussian directions and uses the finite branch
+    for bounds involving real production. The proof uses spherical spectral comparison, an
+    empirical entropy test and a different monotone regularization of the forms. The cutoff
+    example averages single-particle indicators and uses a spectral measure. Its threshold
+    and datum work simultaneously for all normalized cutoff kernels. The nonlinear example
+    shifts a broad Gaussian to balance one narrow Gaussian. The locations of the marks and
+    peaks may be farther away than the scale R. The estimates concern the requested bounds
+    in R and do not prescribe the locations.
+review:
+  status: machine-checked
+  reviewers: []
+alignment:
+  namespace: KacRelaxation.Soft
+  statements:
+  - source: "Theorem 2.1. For measurable grazing kernels b with b(cos θ) ≥ m θ^(−2−ν) for 0 < θ ≤ θ₀, m > 0, 0 < θ₀ ≤ π/2, 0 < ν < 2 or Landau diffusion, for probability densities on the three-particle shell at speed exponent 0, finite raw production D implies finite entropy H, H ≤ A log(1+D)+B and H ≤ C D. Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap."
+    lean: KacRelaxation.Soft.angular_entropy
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 2.2. For measurable grazing kernels b with b(cos θ) ≥ m θ^(−2−ν) for 0 < θ ≤ θ₀, m > 0, 0 < θ₀ ≤ π/2, 0 < ν < 2 or Landau diffusion, assume the two three-particle estimates with positive constants A, B and C. For internal energy e = ∑ᵢ ‖vᵢ−mean‖² > 0, γ ≤ 0 and probability densities in pullback coordinates with finite raw production D at speed scale √(e/9), H ≤ C(2e)^(abs(γ)/2) D and H ≤ A D + (abs(γ) A/2) log(2e+1) + B + A log 2."
+    lean: KacRelaxation.Soft.rescaling
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 3.2. For measurable grazing kernels b with b(cos θ) ≥ m θ^(−2−ν) for 0 < θ ≤ θ₀, m > 0, 0 < θ₀ ≤ π/2, 0 < ν < 2 and −4 ≤ γ ≤ 0, or Landau diffusion with −3 ≤ γ ≤ 0, for symmetric probability densities with finite entropy and production, N ≥ 4 and L ≥ 48, entropy per particle is bounded by 1/N times the signed entropy integral where the sum of squared speeds above L exceeds 3N/2 plus C L^(1+abs(γ)/2) times production plus C times the first-coordinate energy tail above L/3. Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap, SurfaceInputs."
+    lean: KacRelaxation.Soft.master_inequality
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.3. For measurable grazing kernels b with b(cos θ) ≥ m θ^(−2−ν) for 0 < θ ≤ θ₀, m > 0, 0 < θ₀ ≤ π/2, 0 < ν < 2 and −4 ≤ γ ≤ 0, or Landau diffusion with −3 ≤ γ ≤ 0, all seven bounds for symmetric probability densities with finite entropy and production, N ≥ 3. The threshold estimates use L ≥ 48. The cap exp(KN) requires K ≥ 0. Moment estimates use polynomial order 2k with k > 1 or the weight exp(a‖v‖^β) with 0 < β ≤ 2 and a > 0. The logarithmic estimates use positive entropy. Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap, SurfaceInputs."
+    lean: KacRelaxation.Soft.equilibrium_estimates
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 3.4. For measurable grazing kernels b with b(cos θ) ≥ m θ^(−2−ν) for 0 < θ ≤ θ₀, m > 0, 0 < θ₀ ≤ π/2, 0 < ν < 2 and −4 ≤ γ ≤ 0, or Landau diffusion with −3 ≤ γ ≤ 0, for symmetric probability densities and N ≥ 3, finite production implies finite entropy and D ≥ c N^(−1−abs(γ)/2) h, where D is production per particle and h is entropy per particle. Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap, SurfaceInputs."
+    lean: KacRelaxation.Soft.rousset_villani
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.5. For measurable grazing kernels b with b(cos θ) ≥ m θ^(−2−ν) for 0 < θ ≤ θ₀, m > 0, 0 < θ₀ ≤ π/2, 0 < ν < 2 and −4 ≤ γ ≤ 0, or Landau diffusion with −3 ≤ γ ≤ 0, take a probability density of mean zero and second moment ∫‖v‖² f(v) dv = 3 with finite entropy relative to the standard Gaussian and finite production. The threshold estimate needs L ≥ 48 and energy less than 1/4 on ‖v‖² > L/6. The optimized bounds require a finite moment of polynomial order 2k with k > 1 or the weight exp(a‖v‖^β) with 0 < β ≤ 2 and a > 0. The logarithmic bound requires positive entropy. Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap, SurfaceInputs, ProductInputs."
+    lean: KacRelaxation.Soft.nonlinear_equilibrium
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.5. For N ≥ 3, −2 ≤ γ ≤ 0 and symmetric initial probability densities, existence and polynomial decay for all solutions with weight ‖v‖^(2k) at exponent (k−2−abs(γ)/2)/(1+abs(γ)/2), k > 2+abs(γ)/2, improved to k−1 for γ = 0. The finite-entropy estimate uses initial weighted entropy plus moment. The cap exp(KN), K ≥ 0, gives the estimate with 1+K times the moment. Applies to Landau diffusion or grazing jumps with the lower bound in Theorem 2.1, finite first angular loss and a prescribed positive upper bound on the second sine moment. Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap, SurfaceInputs, FormTheory, SphericalCalculus, Isotropy."
+    lean: KacRelaxation.Soft.polynomial_relaxation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.6. For N ≥ 3, −2 ≤ γ ≤ 0 and symmetric initial probability densities, Landau flow existence and decay at stretched exponent 2/(4+abs(γ)) for all solutions. The finite-entropy estimate uses initial weighted entropy plus moment at Gaussian weight exp(‖v‖²/2000). The cap exp(KN), K ≥ 0, gives the estimate with 1+K times that moment. Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap, SurfaceInputs, FormTheory, SphericalCalculus, Isotropy."
+    lean: KacRelaxation.Soft.stretched_relaxation
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 4.7. For measurable grazing kernels b with b(cos θ) ≥ m θ^(−2−ν) for 0 < θ ≤ θ₀, m > 0, 0 < θ₀ ≤ π/2, 0 < ν < 2 and −4 ≤ γ ≤ 0, or Landau diffusion with −3 ≤ γ ≤ 0, take jointly measurable curves of probability densities with mean zero and second moment three at each nonnegative time, finite initial relative entropy and the all-interval entropy inequality. With moment growth ≤ M(1+t)^p the polynomial bound requires k > 1 and 0 ≤ p < (k−1)/(1+abs(γ)/2), with prefactor C(1+H₀)M and decay (1+t)^(p−(k−1)/(1+abs(γ)/2)). For exp(a‖v‖^β), 0 < β ≤ 2, a > 0, p ≥ 0, the stretched exponent is β/(β+2+abs(γ)) with prefactor C(1+H₀)(1+M). Given FiberCells, AxisAngleFormula, PairLaw, UnitDirections, SphereModes, LegendreMarkov, UniformGap, SurfaceInputs, ProductInputs."
+    lean: KacRelaxation.Soft.equation_relaxation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1. For −3 < γ < 0 there is C > 0 such that for R ≥ 4, integer k₀ ≥ 1, 0 < a ≤ 1/4 and 0 < ε < 1, all large N admit a symmetric initial probability density ≤ exp(N) relative to uniform shell probability πN with entropy per particle h = (1/N) ∫ G log G dπN ≥ 1/2−ε and first marginal within ε of the standard Gaussian in L¹. Its polynomial moments for real 1 ≤ k ≤ k₀ and Gaussian parameter a are at most the corresponding equilibrium means plus ε, and u_k is at most half of one plus half of the equilibrium moment plus ε. For all measurable nonnegative cutoff kernels finite on [−1,1] with angular probability integral one, initial production ≤ C R^γ and a solution has h(t) ≥ exp(−C R^γ t)/2−ε at all t ≥ 0. Given GaussianIntegrals, ProjectionFormula, DifferenceProjection, RefreshLaw, FiniteJumpTheory."
+    lean: KacRelaxation.Soft.particle_counterexample
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 5.2. For real k > 1, −3 < γ < 0, measurable nonnegative cutoff kernels finite on [−1,1] with angular probability integral one and R ≥ 4, there exists a smooth probability density of mean zero and second moment ∫‖v‖² f(v) dv = 3 with moment of order 2k bounded in terms of k, entropy relative to the standard Gaussian in [2,5] and production (including the factor 1/2) at most C R^γ for C > 0 depending only on k and γ. Given BellLaw, PolarRefresh, GaussianIntegrals."
+    lean: KacRelaxation.Soft.equation_counterexample
+    module: RegistryChallenge
+    status: proved
