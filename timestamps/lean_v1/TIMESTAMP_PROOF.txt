@@ -1,0 +1,345 @@
+Cryptographic Timestamp Proof — paper_soft_potential_boltzmann_landau (lean_v1)
+===============================================================================
+
+This document certifies the exact cryptographic SHA-256 fingerprint(s) of the artifact(s) listed below
+at the stated UTC time(s), using zero-trust, independently verifiable third-party timestamping protocols.
+Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs.
+
+Timestamp Status at a Glance
+----------------------------
+- Certified Artifact / Version: paper_soft_potential_boltzmann_landau (lean_v1)
+- Proof Package Generated: 2027-01-01 03:52:16 UTC
+- Manifest (SHA256SUMS.txt) SHA-256: a9f3c5c65b7c59ee6a22fe2d949f22d8eb2d5892ccaaa5b7900798678a62e136
+- RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2027-01-01 03:52:14 UTC (signed by DigiCert, serial 0x78F505625C613F9D4DF2037D99832292; verified locally with OpenSSL against system CA root bundle)
+- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2027-01-01 03:52 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+
+Certified Files & Exact SHA-256 Fingerprints
+--------------------------------------------
+  File | Size (bytes) | SHA-256
+  lean/.gitignore | 33 | c5cc3e9cc164717a183f4949eb1d0b82183692f929a0dcdea80ee3b62175f0ad
+  lean/AUDIT.md | 1,076 | 23458f77ad879e8d3584f3dfc873e6b1f23dfea063a0676d6d596002179b3b9f
+  lean/CLAIM_MAP.tsv | 7,668 | defb751a4ed3ae221ee4df5d3a8e49c9175190a48bea1d44c0b586d37d2965e3
+  lean/FROZEN_STATEMENTS_SHA256SUMS | 31,267 | 1c600fab3e71945435d5943a4e10a683dbc132ef61e199cacdddb59b1feb7437
+  lean/KacRelaxation/Azimuth.lean | 1,153 | 9047fd37be43d167cf977fc817b25d9cb73b6fc9f61c5636383d99d1430dae8c
+  lean/KacRelaxation/Defs.lean | 74,039 | 9ea9bbc6438c64c6ba0e589bd9572d8ff8282f14884bd4e39d0d433adb965630
+  lean/KacRelaxation/Fourth.lean | 624 | 041466223df7c3a2d801e98153bc1cc8e714b64a612fe82d8cf89abd315c462c
+  lean/KacRelaxation/GasHeat.lean | 634 | 0a4c70b2349c88164399d5fbaf1d4946dfd4fbf777c9be5e08b1aa5a5e40a161
+  lean/KacRelaxation/Maxwell.lean | 446 | 2bc31b18530b91bb6875c3c6876b0f96d6c7f037b7d3b808d077e3d760212160
+  lean/KacRelaxation/Proofs/AnalyticSplit.lean | 5,891 | da8f17a447f17f2ae6b0c714bb3664094e69fb32e7fd6dd13df1bf6f71d9d929
+  lean/KacRelaxation/Proofs/Axial.lean | 2,497 | ec752f906d9838de3cccf7670ceb90747c3a96305081fca514f9333898097362
+  lean/KacRelaxation/Proofs/AxisAngle.lean | 2,409 | 1d55715c882f09be946a7ef54600902e7d33532ed652599facd5d1cc2a668f8e
+  lean/KacRelaxation/Proofs/Bounded.lean | 1,639 | 3b8ad5b1b01ed2a8d89f3b51ed90eb2aa8550c4845218b2096070423d2b4ebc8
+  lean/KacRelaxation/Proofs/Boxed.lean | 1,409 | d22d2cb9e1535c44ead797bf3c045fc49b0f8f7730775b831e56b975dec6bd52
+  lean/KacRelaxation/Proofs/CutBound.lean | 849 | f9c1ebeb71886f619eda6be1af36d50ef3f3f54a030e2eacdeddfdd8844515c6
+  lean/KacRelaxation/Proofs/DensityLift.lean | 4,130 | d4508d97e856bd5ec5122cef91b77f21943ebcc8d4aab663f8658ad1a7ee6b3b
+  lean/KacRelaxation/Proofs/DensityProduct.lean | 5,678 | ba623bd4e38c6a60617bb30be006f0dabf27644a5dc47756ca854e77dbd9046c
+  lean/KacRelaxation/Proofs/EdgeChart.lean | 4,376 | 492cad8a4232f753aa37f68bd1a9a6bf265f4e553694fa07388d57d489835d21
+  lean/KacRelaxation/Proofs/EnergyMoment.lean | 5,164 | 92d7885973c813cbf9cc8cc533467974965bd00dd3798735bd49de82e710cf79
+  lean/KacRelaxation/Proofs/EntropyBasic.lean | 3,592 | 98a2c27d11ae9669ce021bda69dc18a7495f611480d8ee8e9c46b0270611898a
+  lean/KacRelaxation/Proofs/EntropyContinuity.lean | 5,163 | 08582c8383fc98bfeed6403fb0d5823aced779f6cbc4bd3b512ff2610709c887
+  lean/KacRelaxation/Proofs/EntropyDual.lean | 838 | 1cf44251bc7cbe80965d434765ce1def0b479bcf243e836376231bb243fd85fb
+  lean/KacRelaxation/Proofs/ExteriorEnergy.lean | 5,005 | 4f1dd1e9221e4a2ef441cbf5aaa2bfd31ca9fd9a953f165901e144f3f95deeb6
+  lean/KacRelaxation/Proofs/FastEdge.lean | 3,164 | 3d36680e99e989dd10143cd3ee0ceda1013ae85fe62d9d9b66ff3f033a7e4c92
+  lean/KacRelaxation/Proofs/FiberVolume.lean | 4,065 | 50b0c600baf640b862fc02e0f0cd094175182e47e94d6125e57a8a47da398c4b
+  lean/KacRelaxation/Proofs/FieldBound.lean | 558 | 15d330a69cfdf80b7ea2d0a3fc948b3bffa3d711c808b730ff60c2238df99894
+  lean/KacRelaxation/Proofs/FieldCost.lean | 3,117 | b7f99a8091059f615b621bef041b03d075f53457d1ec33ad0cedf9b029bde514
+  lean/KacRelaxation/Proofs/FixedJumps.lean | 959 | 91f5d1c6b61a4d3f648b41af51dfcecac45e3e34f0387442134b03079281dbdf
+  lean/KacRelaxation/Proofs/FourShell.lean | 3,681 | bebbe64d6c1c0f1f431167af288ff6f23a29ee340bdc7aec1e2d7dc587edb84b
+  lean/KacRelaxation/Proofs/GasBalance.lean | 1,549 | 85993a2f4ca90a58947ae6e6bcfbec315785c4a11b19547e30f6920fdbc9615b
+  lean/KacRelaxation/Proofs/GasReference.lean | 5,625 | c7f59aae9c6d41ec9183b6baba49e63c1682a4a5e996d960609d6ee72671eb3c
+  lean/KacRelaxation/Proofs/GramEnergy.lean | 5,345 | 09f999f2136789b0636cb5815252b2c28da8f7391b5fb99e13cf560072d67283
+  lean/KacRelaxation/Proofs/HaarImage.lean | 2,322 | 19bc9f1524e00683dd8974290aca62b8a1bf45781e9702692764ef0688c970ab
+  lean/KacRelaxation/Proofs/HalfLife.lean | 1,941 | 5351de71d3c20882389072c117f2057168195f3c4f24e2480726f0a2d8b2ef32
+  lean/KacRelaxation/Proofs/HeatCompare.lean | 1,793 | e1446a5c1e2295f9d09de3e46b8a905703acd6387ea0a2efa5cffea36741ee9c
+  lean/KacRelaxation/Proofs/Integrated.lean | 1,638 | a66b1139a0d2e51e755f7b3fe75046b6774b996bf1a31a6d0ca7b364547ef87d
+  lean/KacRelaxation/Proofs/LineOrder.lean | 4,566 | c822cdb0dab6c8b67f9073add424e4da803ddf54f59db27e93906b217927e9bc
+  lean/KacRelaxation/Proofs/LineSublevel.lean | 6,014 | a03460f4353c0826112af07425efd78570c0e416ab636b31170580eb5ab34578
+  lean/KacRelaxation/Proofs/LogTestBound.lean | 2,730 | 7ac6e16598f783b28b87790e62d358daaf0b5a58a29a0c00f2728a311d4c472a
+  lean/KacRelaxation/Proofs/MaxwellTaylor.lean | 17,514 | 2adfe09b1c6a5c83b80895f0a22c92c42e489dc90a065900d67caea9ca2bb458
+  lean/KacRelaxation/Proofs/Mirror.lean | 3,133 | 13d91806f7e4c6598624176ca2bf7ff702a879594b69fef934ad994a307f2cf5
+  lean/KacRelaxation/Proofs/MirrorMean.lean | 3,761 | ae39fd19cf719f91191aeabe4ecc3765635e03e08760d11b6606485b21adc3cb
+  lean/KacRelaxation/Proofs/MovingDiss.lean | 4,290 | 8b86fa218324e36f400c66731975d2ac3f458f238493b1019a52aa962b641882
+  lean/KacRelaxation/Proofs/Pair.lean | 3,112 | b731f920dced240bc42054aa111e1c6972fc8393f431c8fd93b321b692050454
+  lean/KacRelaxation/Proofs/ParamProduct.lean | 1,784 | 2c6122a9b5b8b7af364d1e79d7aaa6bb14281cff1927b3e4eb68eddaac9563d2
+  lean/KacRelaxation/Proofs/PeelChain.lean | 5,397 | f7d5ac9a18fab34f5ecf0a958616f15d41f31a70a94b0b7628ccd562ec753fac
+  lean/KacRelaxation/Proofs/PeelCharge.lean | 2,758 | 674c45ea4ba231607a43c842ae6ccbe1d683cb0734f28ded85457bf2f569dc46
+  lean/KacRelaxation/Proofs/PeelFactor.lean | 6,203 | 21b9bb7bae58d8122ebcff5c555abe4377131287a297fbb2d9d8b6f8a69689ef
+  lean/KacRelaxation/Proofs/PeelFill.lean | 4,470 | 83ae7daf1cae4442bfdb1b4a3c64ff01cf9c3f5a5f4e06fc36d66f1e90c57d3c
+  lean/KacRelaxation/Proofs/PeelFrame.lean | 4,131 | 76578f98f45a7bbfaa53a8a6c5b74b48640638aa413930ac4a31b1dc01944a25
+  lean/KacRelaxation/Proofs/PeelHomogeneous.lean | 3,559 | 413d613bd1e5267bdee9473237b7c9f20610f5b45b32ceb6d7c1eec53fcb0eeb
+  lean/KacRelaxation/Proofs/PeelLaw.lean | 1,713 | d143c10f6210e767e62124cda8010f5f813f6e2f2c58b26a87462a91620147c8
+  lean/KacRelaxation/Proofs/PeelMarginal.lean | 3,157 | 75cf300544eda19fc632bc9abc4beb328b96ede9aa714544f27a47fe460f9a29
+  lean/KacRelaxation/Proofs/PeelMask.lean | 8,168 | b0937d34fecd8d761bbac9fe2c113fadbba5e4f307fb474529bed71618d2121b
+  lean/KacRelaxation/Proofs/PeelOffer.lean | 592 | 655b07eb8fa15833219d806e072dc27b3ba53769743f98bc9d2efc724c9dc120
+  lean/KacRelaxation/Proofs/PeelOrbit.lean | 4,692 | 679f19615f58fbed443a3379cae2ddd209a407f017aa6823dd828d83199c78e8
+  lean/KacRelaxation/Proofs/PeelPartner.lean | 3,877 | 4726c7d111a1d051209a5a17374093490086ccc09df4bc2ee0dbc6089606e26b
+  lean/KacRelaxation/Proofs/PeelProject.lean | 2,838 | f17b46a875e5ca741a2c4120c0c363229531d08f3e66b31e037f710614ea48de
+  lean/KacRelaxation/Proofs/PeelRepresentative.lean | 477 | 07f06795682c89dfab7921a5928fb53c83a7627e7bd7f7c3a353a2435a96de93
+  lean/KacRelaxation/Proofs/PeelResidual.lean | 4,106 | 5af87660fe954ca8967b3ca8ce1b5d60f6c4b4f606617b4ff3ad329b67a1be3e
+  lean/KacRelaxation/Proofs/PeelScore.lean | 2,749 | f793aeddf2efd5b1b91487731611c16bef1b38eea9153be6e3027b01690bb4a3
+  lean/KacRelaxation/Proofs/PeelSet.lean | 3,705 | c4ede3045815a63c6c67ccb5ea3714b5fe98b941e8ce7aee20aaf546425c9f78
+  lean/KacRelaxation/Proofs/PeelSymmetry.lean | 3,603 | c6282035c63776c005153f4e84ba0af50cf077120fd0c171a82d86d07ecf045d
+  lean/KacRelaxation/Proofs/PeelTail.lean | 1,544 | ea77c4f0310d9dd78e29caf389cd38f811cca391ec41ecc2044d9c9328f9f4bd
+  lean/KacRelaxation/Proofs/PeelTotal.lean | 682 | 840f139e7b88b9800a906e5f5ba22c99dfbf53278a2010900e7e72c320ad383c
+  lean/KacRelaxation/Proofs/PeelVariance.lean | 4,671 | 092060f947038b2e1167f53b39cb4cf8029d481eefe228c851bbc32a10d97a37
+  lean/KacRelaxation/Proofs/PeelVelocity.lean | 2,723 | 990b230c66f8b46b5261b2ca18a8139df1bb5c5a0bde82ed557e9a0de8db70d9
+  lean/KacRelaxation/Proofs/PeelWeight.lean | 3,370 | e74bc372c9f31d7ad6cf1c6748da72cec8005daad6e9e135c3277f4943add2bb
+  lean/KacRelaxation/Proofs/Polynomial.lean | 4,193 | 7ba42e7b55f471403df5f77cf0150729707b8304bc513a73e3ff03b0b242fbf5
+  lean/KacRelaxation/Proofs/PowerPair.lean | 1,404 | 0ea8d9f6b629d4a368b952e07aabdfd329b3ae36a877658c8c123b41b919ffb1
+  lean/KacRelaxation/Proofs/ProjectedVolume.lean | 4,504 | c832f2c3608eced56ebc9febac51d2bd845c2bfb5d26a25987e2ad6f4a05c44c
+  lean/KacRelaxation/Proofs/PruneGas.lean | 1,287 | c4b96e6c51c8e17f8630a474b72528125de6ccd4fcae2e56a5447b887efc9c91
+  lean/KacRelaxation/Proofs/PruneResult.lean | 443 | 4340af02e3d99936c3f23bb61e17e66aeb08d8ec9d1f4ede332c6129b99341f7
+  lean/KacRelaxation/Proofs/RadialCoordinates.lean | 4,882 | 4bcf439ce099232adb7373645075e8b4e70780aa267e5ecc01357f94d2f49d06
+  lean/KacRelaxation/Proofs/Refresh.lean | 2,303 | 815f7c749cca724ce68179b97611f7d90a7d3527b16fca2414946ff41d8c72ad
+  lean/KacRelaxation/Proofs/RootGap.lean | 3,490 | 0db3f8f368918cad3d1ef2c9723cdbaa57a2b84ab3325aca5a6f67c890841b45
+  lean/KacRelaxation/Proofs/Route.lean | 3,150 | c3d9bf6944982c656b768e6fe8cbc570b76ee5d3af0e44be54882adb5c2d04c8
+  lean/KacRelaxation/Proofs/ShellProjection.lean | 3,076 | cb168fc994680dc90251f518c4b4d2cb7b128013d0688a414f556f6e64e58c48
+  lean/KacRelaxation/Proofs/SkewRank.lean | 4,560 | ee15b099ede38efe3ad5b346685ab21f0cada96f189a78cd7eb78d11b438934d
+  lean/KacRelaxation/Proofs/SliceJacobian.lean | 2,017 | 484217fab91df1330387f4a34f08be367f85785e378f42e589cd2a985deac85b
+  lean/KacRelaxation/Proofs/SliceVolume.lean | 3,802 | 640916b932474b9c0a5470a11f20f13998f859b7e3f51517f8f15654be2bd0b8
+  lean/KacRelaxation/Proofs/SmoothLimit.lean | 3,128 | 022536d69e3a210d760a739669218af84f4fb19e3b76c51faaeba0906860802b
+  lean/KacRelaxation/Proofs/TangentSlice.lean | 2,858 | 2ad8a4d5a4980c8cfcb2aef1d42d62ca92f648e66d5a6bf9f11d143b8ec8d4ce
+  lean/KacRelaxation/Proofs/TreeControl.lean | 3,012 | 9d94ca3b384c1701abac6ec3a2693d7bd5cdedafdf4bc4a345a2a7b9842ff47f
+  lean/KacRelaxation/Proofs/TreeMix.lean | 4,978 | a0ac328c4035619bb764ab08edc15f456c5583cdace7473728277d5a652a099c
+  lean/KacRelaxation/Proofs/TreePerm.lean | 6,385 | 924cf42d8f76340c9414740846f8cdc5bf3d5701771bd5e0e12a8e760eed5d89
+  lean/KacRelaxation/Proofs/TreeSpread.lean | 3,972 | cbcda25d553f65ad6eecab1826d1f1aecfe88b2818ffa41006414f6fd75f0e3b
+  lean/KacRelaxation/Proofs/TreeWords.lean | 1,547 | 737d5028aa8044fe355ac9a6945104cb5e7262a4204e5d8ac2b68a9282bbd7f6
+  lean/KacRelaxation/Proofs/TripleComparison.lean | 2,661 | 594c5b83809d050426055b23de1c6eb7f04195fba3f96ed13bc9190435d4a972
+  lean/KacRelaxation/Proofs/TripleDrift.lean | 3,616 | 5d3c8ffab49a57fe38f8aaf1e1990d04f0d2a540bac02aa5eb103ba17e7b0cc6
+  lean/KacRelaxation/Proofs/TripleFlux.lean | 3,590 | b259eea8f5114b71ced1e1e59ca48c6aba6759f8f3bdd8af0941bcb94d1e961e
+  lean/KacRelaxation/Proofs/TripleHeat.lean | 5,933 | d77f478d1371887b902cbc3c35c52d3d78e88060501cf0061dbb65ae6b0cad72
+  lean/KacRelaxation/Proofs/TripleNames.lean | 2,905 | 4954da04a011285a2946f66b247f1b78b335dfd3413d10f8aa84ffe69068a654
+  lean/KacRelaxation/Proofs/TripleOrbit.lean | 1,463 | 5972d23ccc046a4c3edf0e579ca91bb74d961caa16acde6e9b5ba28da80a13f5
+  lean/KacRelaxation/Proofs/TripleResult.lean | 4,427 | 021b3b5a00846383af2233306d35036d7b056a474a369f357f41c1421a7ddec4
+  lean/KacRelaxation/Proofs/TripleSum.lean | 4,384 | dfb8afa3d503a81139d8cb1a0f53c878c325e20f9e6941e58c611b3454f2031d
+  lean/KacRelaxation/Proofs/TripleTrace.lean | 3,478 | f6990d1788d8f3ec5da9c2fb61ac874631488fc10b132429fbe0c9b7e2deceea
+  lean/KacRelaxation/Proofs/TripleVertical.lean | 4,616 | 8dc5449c03774d53718cc8195c72684231487ac0308055cd277981b7eb03d9ba
+  lean/KacRelaxation/Proofs/TripleZero.lean | 1,861 | bc5f5e8a2ef58aa694265f990d74a14f8d8b70f3e92d21dfd0aeeaf1e522211a
+  lean/KacRelaxation/Proofs/WalkCross.lean | 2,411 | 0146675b7c02ff14a1169b1eac848f63e09a3a85ba0f1650ec2214103c069f13
+  lean/KacRelaxation/Proofs/WedgeSum.lean | 2,948 | 02eebcb3dbb4a116041ef8bb51047d72b27124d9c4398b899d53897d26351801
+  lean/KacRelaxation/Proofs/WedgeTop.lean | 5,772 | e7044370015f76ab979b0ca971a1b896c42a647dc674a8a6669c0014a4093e74
+  lean/KacRelaxation/Proofs/WordAnalytic.lean | 3,439 | 7500fa3b5c3a68abd7c5a3bc2d9ebcf98d78a64e9d9a5aec24571a0e82229996
+  lean/KacRelaxation/Proofs/WordChart.lean | 3,183 | ffda1d255626784978b9b4bd8ba27bb4741034569866dec4dc3e7cc8ad0602f1
+  lean/KacRelaxation/Proofs/WordLaw.lean | 2,417 | 3619960c297a940aa9c10ca2d2c9952f840eb408d089e65ba81e659febe229be
+  lean/KacRelaxation/Proofs/WordLocal.lean | 3,345 | 1c1222eddd2988218b3424bb59ad4eb9bcef90a8d16fde26b449969a08661d78
+  lean/KacRelaxation/Proofs/WordMeasure.lean | 2,289 | 01830a1106cd538cf9064d17d5836ca82fbe939d98f66d24c172f3baa6e34f18
+  lean/KacRelaxation/Proofs/WordRank.lean | 2,798 | 4ab941bf23967fd270c84e804d211c568e1fb5a5c4c04a94fd5c942e0f2233e6
+  lean/KacRelaxation/Quartet.lean | 475 | 0552cc86ce82bfdfe1dd5e1409e78330bd33cf5d7603a1067b7151e17f81bbb2
+  lean/KacRelaxation/Regularized.lean | 320 | 7d6b1e24061fdf2451ffb4f1081e6afdb54a9260a63dab9e1f2c8434e15ebbe1
+  lean/KacRelaxation/Soft/Advance.lean | 2,669 | f41e56ff16ed8f1be151267b6961e6f5b58a6caaa1531605b5350bcc3c408692
+  lean/KacRelaxation/Soft/AffineScale.lean | 3,042 | df6f4f5902249f9efb297449218b2604897cb2a7c0efd8b5ee03285eca79157d
+  lean/KacRelaxation/Soft/AngularCut.lean | 3,775 | 64f80f58e06239a55e68c84fa0a26a74e5e310141b106e1f00cfdffb6bf88025
+  lean/KacRelaxation/Soft/AngularDerivative.lean | 3,532 | 1f356b10bbbf40cb8015d7221faa481f060387220570ea2738da90f786443a77
+  lean/KacRelaxation/Soft/AngularPower.lean | 5,947 | fb5ec1030b9cd3c536218abfc19d2e2f33782f6e1baa4915f8fe86424caa8444
+  lean/KacRelaxation/Soft/Approximate.lean | 2,888 | 3ddee21b79f81f75d013a7716f9d826938b1404079031ec59afbe853d2ded2d0
+  lean/KacRelaxation/Soft/Arc.lean | 586 | 6cfd983fe98ff14e9244a5271ee54cde8e6cfa08117cc9dc7c04d94b549ec337
+  lean/KacRelaxation/Soft/ArcClose.lean | 6,617 | 188efc1ea24f13fbde51f49514e22620fe4743a3ff4a8215de53a8fa257944eb
+  lean/KacRelaxation/Soft/ArcCompare.lean | 1,258 | 3373308f110097576829e0e2ffb090a707af901fb3d414e911402941813d100c
+  lean/KacRelaxation/Soft/BadEntropy.lean | 10,649 | 19b51b573b985e4a8ecea98c8199df34750fad5da812026d64c20e1dddf0658e
+  lean/KacRelaxation/Soft/BalanceChoice.lean | 4,137 | aeafb091021fae9854c846c3c3d3783327e0d7c638fc5d247fee1af8c1e3c6f1
+  lean/KacRelaxation/Soft/BallPower.lean | 2,774 | 6c931850ba697405021de4ac05dec2221169c422ea7033b5335efaee058c7778
+  lean/KacRelaxation/Soft/BellInvariant.lean | 1,712 | 3b6354153b7144ae33f962f1bc2a55e46ecdef84fa71a183553eb536a812b84a
+  lean/KacRelaxation/Soft/BellLaw.lean | 3,534 | ac3e6a9a700adc43b9d29e1024ed3e5703dac603601adb74258f95d52c2c520b
+  lean/KacRelaxation/Soft/BellOverlap.lean | 4,514 | cbdff028d5266eb4d408cb1e6472f2b11851b7f9c9e2e9fd121902467bb7a8aa
+  lean/KacRelaxation/Soft/Binary.lean | 2,737 | 565a1e31cc2a9ad68be7cd7560451caa48773ab284fc2abbaee7e60e13c032a5
+  lean/KacRelaxation/Soft/BlendEntropy.lean | 4,646 | 7817cbc191937c566b100ea12c7ea5abb590f0e47e6c587f3d8b622a3093fa9d
+  lean/KacRelaxation/Soft/BoxBound.lean | 3,612 | 45b160ba5b6e2e4d8e0417abb936066b72654ec373d2312aba04717212e304a7
+  lean/KacRelaxation/Soft/Canonical.lean | 4,507 | 12a1f0c219a099e1c3b124872f5a05c51212bf0ca929c0297acbd89f844ea231
+  lean/KacRelaxation/Soft/Cap.lean | 1,085 | ed5122e1ff22fee1e4a6f343b8c80c7c817f551632fd3239566657eede255bbd
+  lean/KacRelaxation/Soft/CapAlgebra.lean | 3,089 | 6d225a5198a023fd7373f4402c383fb7e8605003af5a753a871ecf6e6bc74fa6
+  lean/KacRelaxation/Soft/CapJump.lean | 5,287 | 5992c0849c6309a04ec77c4198ee875de4ecce5b3654e1dbeb97556571f0de27
+  lean/KacRelaxation/Soft/Chain.lean | 3,034 | 8b4a6426d3f911ceab5cb698190e164acb0431984ccd1ddd27d942e64e77a3e4
+  lean/KacRelaxation/Soft/Charge.lean | 4,035 | 487270f0fbfaeb219aeff068bfe9078cd214fe846d44354f59681d953f73be86
+  lean/KacRelaxation/Soft/Cheap.lean | 4,690 | 70e70dee4ead40ef61884eb14e3608b760723a44d6b690dbcc8c4958a414e050
+  lean/KacRelaxation/Soft/Closure.lean | 5,516 | 74a2fbca1a9aacb4e9298f065c6d8025640c52161076395cd4c2a72e017e4a1d
+  lean/KacRelaxation/Soft/ClosurePermute.lean | 2,732 | 0105eaabc18b95aa225b5d73eee624ed62c411feebea5da3b72ee9e7109d7d97
+  lean/KacRelaxation/Soft/Comove.lean | 2,254 | 84368724cbcdbb794bb04db25497671d7e8d0d02fb93e0bbfad78f0255f8b505
+  lean/KacRelaxation/Soft/Compress.lean | 8,611 | 630ee3119e815f4539ecfae6cae9c74dd405b26df8402014a8b9d615f88eec9c
+  lean/KacRelaxation/Soft/Conclusion.lean | 2,570 | 9c5e8b3e5e1f53e76abccdcb9b5aa0b9839e6ad90bd1ac20ca44e3cea8c1da8c
+  lean/KacRelaxation/Soft/Contract.lean | 3,314 | f91e931edfd90a8cf439afea5b7f79a34b14fbec938e5e786a77f12d5e99ee45
+  lean/KacRelaxation/Soft/ControlIntegral.lean | 1,919 | 2279e75e45405ccfe211745afc91a3964576f638a87bca17d503e7cbdfad7db8
+  lean/KacRelaxation/Soft/CoreBound.lean | 4,315 | 2ad723a28575427bc19fdffa56f2dd330d3fabc281f219b6e4a032a98a30b560
+  lean/KacRelaxation/Soft/CrossDiss.lean | 3,572 | d44c82901e0be276fc028b534fa4fc052e031996f1d07ac4c31fc131870e68e6
+  lean/KacRelaxation/Soft/CrossIntegral.lean | 3,721 | 9f513a70311bd9345388698a1d55feac66d66a253bc5d79349cd72ddf57df3c1
+  lean/KacRelaxation/Soft/Cutoff.lean | 4,099 | 9777aa86ba8d1312834d8a92e93ce5bd14d058762612273d3ed624fc39871ac7
+  lean/KacRelaxation/Soft/DiffProduct.lean | 4,465 | 4885c6f4f1692befa79b2b5bf76dd74cef8c31b4b7f5de4611cce40778532bad
+  lean/KacRelaxation/Soft/DirectionLaw.lean | 2,431 | 23845719d56bc55e2f23801782107c9ea28c6b3d82a9a99434f8f8f214caa2d4
+  lean/KacRelaxation/Soft/Disintegrate.lean | 8,842 | 25f89e622903ab51a70d1d3a95864d29f85ec763b6f547c6d32e85603333717a
+  lean/KacRelaxation/Soft/Dominated.lean | 2,764 | 99eae7f0b4b743c05393429f8c23bc438554dcde208397b67820361f1eb2152b
+  lean/KacRelaxation/Soft/Doublet.lean | 1,178 | 50cf53b71716c8ec79c544c5bfab58fe4656b665f6ab828acca99c9d300cf5c8
+  lean/KacRelaxation/Soft/DynamicResult.lean | 2,348 | bbbf7280609dd0c6b0cc12075f8eb12e4130d78b01f6c219541b347110d22eb6
+  lean/KacRelaxation/Soft/Empirical.lean | 2,949 | 3fac69df24c0a27f8203113e5095a4b8d36860dea2ac0812deb4d225136e5399
+  lean/KacRelaxation/Soft/EmpiricalLimit.lean | 5,573 | 83d18179bf1e3882ce6f13c2ea9905c2756c154b2eb01a0ed588877567d355a7
+  lean/KacRelaxation/Soft/Escape.lean | 4,343 | ca703764e7adb91317ec7412319d68822fa8da2b956651ab2626a7934feeb640
+  lean/KacRelaxation/Soft/Euclid.lean | 2,630 | 8cc8b26e0856baa7f7e44ca90fe5210ae0af18df9bb00395310a201156fa4398
+  lean/KacRelaxation/Soft/Evolve.lean | 1,122 | f4133d54797c219de73adfe3291b16bb454596e285cbf282536fb616dfb83331
+  lean/KacRelaxation/Soft/Exchange.lean | 4,923 | a586de2af6f56afdd479984929122f70821fa25fbce08dab71da1a40e637051d
+  lean/KacRelaxation/Soft/ExpProfile.lean | 4,752 | 9753ed6b9c23084fa8428992b296ca9688e6884af764be6f38a203ebd1e1fe5d
+  lean/KacRelaxation/Soft/ExpTime.lean | 8,449 | 6b5275dc12a9ce3532f8f0bc597bcaebea4319b57c567adf2582ec6a0f19eac5
+  lean/KacRelaxation/Soft/Fast.lean | 6,298 | 32ab2a726119dd13fbbed00af75fa36894970d18f6adac990a3f7cf3197bd368
+  lean/KacRelaxation/Soft/FatouH.lean | 3,667 | 2caa64a78f40f8f9bdb6d75a93550a8f57ea71150a718c7918c46069b30ab249
+  lean/KacRelaxation/Soft/FiberError.lean | 3,676 | f8c8c008d00c9cc2e39ae9461894d4b7d8ec28babf86419b1c685e9f09487e0d
+  lean/KacRelaxation/Soft/FiberLower.lean | 3,671 | d530c86127d2e14d8db9e2740fcd132ac8f3b84941347e7f5af1f7007564f8e0
+  lean/KacRelaxation/Soft/Flux.lean | 3,114 | e73190b85a428341792cacd29cf9af1fac3abc555f315895e26a0a3cf7836dbe
+  lean/KacRelaxation/Soft/Focus.lean | 1,451 | b742b3560aa4bda8433c95ad2c0c240e9079a6a22cba38ce20515d45ee9c8e39
+  lean/KacRelaxation/Soft/FormLimit.lean | 2,439 | 43824362cd41fac01123bbe0ea0b89e7e09c348a19922ab52f23c9d12eb50282
+  lean/KacRelaxation/Soft/Forward.lean | 5,469 | d3bfd90be9cc73c3f966a74c3d634b17534a13e43979bd20c9285715a1d40c16
+  lean/KacRelaxation/Soft/FrameBudget.lean | 6,871 | 63d176c1f8bfcfc4c71a99981318836b6580e115db2e879628079fcccc4cd030
+  lean/KacRelaxation/Soft/FrameScale.lean | 3,820 | 1245e8caa875332d4ffb184dc75e471e726dce5c4f7963bdce5a5d027b351690
+  lean/KacRelaxation/Soft/GaussCold.lean | 3,486 | 1854a1ca29f03dd94c4ea4120c23d43a8328946f8a4b9a6303883e68fba50e1d
+  lean/KacRelaxation/Soft/GaussDrift.lean | 3,095 | 72ab8b5334b076f7644d9dfe7326b916a5e2c6b975d472db45d10c08142b6565
+  lean/KacRelaxation/Soft/GaussHot.lean | 3,880 | eb8952d2c7de8864c34d513debd1f3d7470dc585af35d7cc961ea4cb9e505daa
+  lean/KacRelaxation/Soft/GaussSum.lean | 4,400 | 6e915a89896d6c1c18f286063839071c7f134a633f79e727789a980b0bfefc02
+  lean/KacRelaxation/Soft/GaussUnordered.lean | 1,799 | 79d11e276e69174b53ef9ce43d0330cac158c57c31311cdf45f03c7f7f79b974
+  lean/KacRelaxation/Soft/GaussianPair.lean | 1,035 | a27710712acb277ae5b5a81358c016582290afb08b29c1fa325eee438286b79d
+  lean/KacRelaxation/Soft/Growth.lean | 2,605 | daaf07a73e86634c115bd19f846492136d90c53cd95333bf2eebefed093c8c21
+  lean/KacRelaxation/Soft/Jensen.lean | 4,513 | 45fd3597ba3b0144e23255979e1d5c8c2a67875309692a31458765c71e9d99ef
+  lean/KacRelaxation/Soft/JumpLoss.lean | 3,665 | 2b8c24e54ea85b3dd135a4d7de5993fcb080794c8245e1c447178a6590d05fdc
+  lean/KacRelaxation/Soft/JumpMeasure.lean | 2,138 | 106933259946bf3837bf544f1e4d425fe5a0e7ce3c79dee9155fa655e6655395
+  lean/KacRelaxation/Soft/JumpProduct.lean | 2,498 | 567ed88508e916c83a32b3846b50078e04581f5844a50ead1e9ccf6f4e2fc29d
+  lean/KacRelaxation/Soft/Laplace.lean | 6,214 | f2cea7d166ccdc5c0a768357de3016c467b7f39bd158fb5d6bb7497af3a17517
+  lean/KacRelaxation/Soft/LocalMeas.lean | 5,745 | 3d3fd171a666d30ae81d989f73517e92bdc8d40f2e807606e9c6bff97d42d4cf
+  lean/KacRelaxation/Soft/LogOpt.lean | 4,164 | 07666df19bf841b48bfc22f39dd581cc5f2d46e0ee109b0880486191cf171258
+  lean/KacRelaxation/Soft/LowerDiff.lean | 4,823 | d9bb6be0bfb528774e646033e0bea9995749412d9f1c8bcb3c777ad66c6b9ddf
+  lean/KacRelaxation/Soft/LowerJump.lean | 2,596 | 739d30d82bd183877d4d0b5ae0d05dbcd86ca7bcfaeb92a9c089e6d68bd1eade
+  lean/KacRelaxation/Soft/MassGrowth.lean | 4,730 | f5dc4a1618314431754927fee120fda438da5007a93f37bb60a3993e40be1875
+  lean/KacRelaxation/Soft/MixScalar.lean | 2,981 | 9e5a3511e599b80401529f4339e379ada409cb6cfa27fce56da7fd14cc74aa6b
+  lean/KacRelaxation/Soft/Modes.lean | 5,200 | ffbfd5927edfa7b4eb037c9feffa225928d0d9cc7042796421faa1e5bc8ad17b
+  lean/KacRelaxation/Soft/Mollify.lean | 4,469 | e0abf8f3a60ae06612dfae0951c7a269d6f26d209004f3f2a96e56ff0ba40a59
+  lean/KacRelaxation/Soft/MomentTail.lean | 8,033 | 4325bf3b8eb80b54c3c82fbce07aaa752ec75712ca0544c3bcb57c7cda9ada96
+  lean/KacRelaxation/Soft/Monotone.lean | 2,831 | f8c065ea6fbeeb08c3cea967841e67cd9c5bccc7049759c09db90af8d6373912
+  lean/KacRelaxation/Soft/NLResult.lean | 3,107 | ae4ebfaad7dffaa6136fb63480d3557881b0e3dc83ea47ffb5b782025abdcb8c
+  lean/KacRelaxation/Soft/NLTail.lean | 3,210 | 0fd054798439d9dcdf1e13bd77a90245c49608bd41e3644289a31b02d493903e
+  lean/KacRelaxation/Soft/NegAngle.lean | 1,365 | d83baf7d0f4ef979e4720e311d8d7384bd842a2c8c69d1f23af048e090df1e41
+  lean/KacRelaxation/Soft/NoTies.lean | 5,391 | 2102a9f2c6624a6448edaac96b42d7fe8b04523747ebd88d0f7493cbaf1b0de2
+  lean/KacRelaxation/Soft/NonlinearExample.lean | 4,168 | 50763d79eb5a7cf597ed214c4259ea6e1f37c5532fe746d51e8ca36a163e15e2
+  lean/KacRelaxation/Soft/Observable.lean | 4,474 | 6c30fcbfdac60af3df2bd1592930213d40f0f050403efb161800b4ee266a647b
+  lean/KacRelaxation/Soft/Optimize.lean | 2,432 | f40b5360766aab0589c472fb3900239a84227f185b054c45c2add2802ff4575b
+  lean/KacRelaxation/Soft/PDE.lean | 2,822 | 905f0ed442316db551e3357a33225701aa1f2a0d73cf62405a97a4161f65e504
+  lean/KacRelaxation/Soft/PDEBase.lean | 2,184 | e46d9f34859c300c60885880243d6f83c90b19b2923c4474500b90f4a8d7b4a4
+  lean/KacRelaxation/Soft/PairAveraging.lean | 4,328 | 19881f92c0367ff073d458b51c8db5f448a560dd6e964c3f1d9c5779f0fe39cd
+  lean/KacRelaxation/Soft/PairDirection.lean | 3,616 | 9ab77aa2db3b917100764cdc85a2457785a18e3ee0735a3c681aa29b1eedd794
+  lean/KacRelaxation/Soft/PairOrder.lean | 2,607 | 1a95549415a34f26a38cb17bbae3216605f087662ae021e0780abf7d1203b4fa
+  lean/KacRelaxation/Soft/PairPermute.lean | 3,528 | b458d972bf04a75b322be2dd9b6eb61c8bdf7ef1a4e052a2016aacca269d1b6b
+  lean/KacRelaxation/Soft/PairReturn.lean | 3,013 | 2de46d29b28363454bb1de2b99b80c5e6e7e709993c4310f889a02758e89d747
+  lean/KacRelaxation/Soft/ParticleData.lean | 2,529 | ffb6905a38c4cf5aba8984d87e3ab851da2334d92d9ee8a12d0dd6e7a49fdd29
+  lean/KacRelaxation/Soft/Passage.lean | 1,701 | 341dd1d22857aac44a71ab07314c6d25fc66170a7332d8f9fd59641544686a66
+  lean/KacRelaxation/Soft/Persistence.lean | 3,662 | 56ad175432249fdc223eb27804672f1803ee15fe70d71ab9f000f8cbaf303c14
+  lean/KacRelaxation/Soft/PolarProduct.lean | 545 | f4e4066363d2ade3c4cc54ac6f63f6a9510678244bff9357bcf545d9baad6160
+  lean/KacRelaxation/Soft/Polarize.lean | 4,706 | 2456958a6fd02c388415abb3d255825b1d39e19a2a80a4fd7bf48771e231ecf8
+  lean/KacRelaxation/Soft/PolyD.lean | 1,638 | b3ca9df0d0cbb61ccad8d509b1c1628c5aa357e571c9cceccfb364ee657818e0
+  lean/KacRelaxation/Soft/PolyOpt.lean | 3,454 | 506fcef928a85444d2e75d3caa4b73819c8a40e9a66f652786839744848b42b7
+  lean/KacRelaxation/Soft/PolyProfile.lean | 3,986 | 3199190107c7d24e88025939a82d79b26121947b8481970cf91b14eb7a901bf6
+  lean/KacRelaxation/Soft/Povzner.lean | 5,412 | 6f0590a0acf55409f0092c5e13bc00604408525ca89b51bffcb0e5bdf746c60f
+  lean/KacRelaxation/Soft/PovznerSum.lean | 4,696 | 51eb203f8b0a82aad2b8e27551e6dbc8b9b3f75d4c2da9cd2951dce988cb320d
+  lean/KacRelaxation/Soft/PowerLoss.lean | 3,737 | 194c0666cdc8704562b9037816e4e104d02628d544a251a5f998c3649a79f156
+  lean/KacRelaxation/Soft/PowerTime.lean | 5,438 | 77c70a8e31820cc484bbc34d894282eb96b6c8800d3fd043d39ac40b18957a14
+  lean/KacRelaxation/Soft/Processes.lean | 2,521 | c32cebab4a3ed6cd67f9b833c2612558788240890bbdc183cd5d51e18a1ff573
+  lean/KacRelaxation/Soft/ProductMeas.lean | 5,049 | 4f82a1ce7e1ef294b29fc0d3cc2e8d2ed83f54d27485c2c323848864318d87d4
+  lean/KacRelaxation/Soft/ProjectionLaw.lean | 7,055 | fb34749e1deded9cfd7834185fa3acc6554f69359f27516c116b691c2e081126
+  lean/KacRelaxation/Soft/ProjectionLimit.lean | 5,604 | 9dc73e9c8e6fcf1291afc23560befb028736ac29ed8d5cd1a546ae6f0b6d0af7
+  lean/KacRelaxation/Soft/Quadratic.lean | 5,477 | 2b595b89b92a0cc2138befa2a93a72e6f174782769c01f3ebd86902c4fb8b189
+  lean/KacRelaxation/Soft/Radial.lean | 3,949 | 51499a3ad86553e190de78f760105d0152478724ca2d672f354ed1b9c23e0372
+  lean/KacRelaxation/Soft/RateExp.lean | 5,908 | 0bb998aabdcf6f039df18e624afd9eb9eafaa986ed5c1f21d84e5755fae93c1d
+  lean/KacRelaxation/Soft/RateLimit.lean | 5,856 | 74c8960c96c327172fd0ec9aa1329f5ff6f40c4253908f03af60c19532874a70
+  lean/KacRelaxation/Soft/RatePower.lean | 3,881 | 27e279845b773674458b1853895dc8c2b493370f601fa2c1c4128b4d69348fa5
+  lean/KacRelaxation/Soft/Rates.lean | 6,496 | b9cf838ab6e8fba37ba3e3de62c618023276776aa3861287861d21e9401f043e
+  lean/KacRelaxation/Soft/Reference.lean | 6,861 | ae3e3091b3da6f8f3b2af98ef3883842494edb1609167abf252bed80ca4eda4c
+  lean/KacRelaxation/Soft/Regularize.lean | 6,306 | 4bcd17b5288064b5cd2f0eb4f71f8320699d5e59ac8b10b9615e7a3cc9623f22
+  lean/KacRelaxation/Soft/RelabelForm.lean | 4,855 | d04949ba6250d0189c40c0e78fb01731bd417cd11c6abee17b0197a8c5562e89
+  lean/KacRelaxation/Soft/RelativePos.lean | 1,642 | 396455d040460e237dd01ff00a8c29bd2539668b304e2f3f6327b1924d4ced75
+  lean/KacRelaxation/Soft/RemoteSpeed.lean | 7,674 | 459dca250d1cbde19726f91a9cd0ddb226695efcf0e61cd1f34156828fc6ac6b
+  lean/KacRelaxation/Soft/Results.lean | 4,500 | 4414d9a745b296749a8ddae2c3bc83311e2e877ee05a1c73d80b249ee350c13e
+  lean/KacRelaxation/Soft/SamplePair.lean | 5,958 | d7be0c7962527a8fc68f4bb9f73a37fcb4ce3de1d49f398ccadd135f2a2a13f5
+  lean/KacRelaxation/Soft/ScalarTails.lean | 3,541 | 4881de0c302eb9df68a748d6a5f8687d17c02d8d603a89f7c0aaff9e96de24a1
+  lean/KacRelaxation/Soft/Scale.lean | 1,941 | 9affc88dc7e1e7a914182a7ff8f90497d5b6970894118cd34112eeeb1fc488bc
+  lean/KacRelaxation/Soft/ScaleDiff.lean | 6,652 | e868dab86d8b80e91c2bbdbf54a3f75d0390fde54cccc0b3018ed6749527f6b1
+  lean/KacRelaxation/Soft/ScaleJump.lean | 3,294 | 4ea00690796ada4d05a85ee18bfd3fe420dd1ad372ecd5de0111e702a7f03472
+  lean/KacRelaxation/Soft/SecondMoment.lean | 4,105 | eb1d4b7df8a6fe9a1921db3012ff526b07a673a9da1c415d92ad7d893911023f
+  lean/KacRelaxation/Soft/ShellChord.lean | 4,392 | 04c5c67a0d66cad521e4fbed30bd37030472d30b316d89b5e22f3f2da88a188d
+  lean/KacRelaxation/Soft/ShellGradient.lean | 5,544 | 1ea20eab95e51597a84c2cf7f76e5066d1042fd056b04f1348826d51d610c1de
+  lean/KacRelaxation/Soft/ShellLipschitz.lean | 1,844 | 504f381795104cecd45e3ad0f00e64782f785ca4dfb6c112a2967144d520c1d2
+  lean/KacRelaxation/Soft/Signed.lean | 3,302 | e3913fc80727c7b873ec27e98e5c96d46329e198e61a61d833cc90805c53cb02
+  lean/KacRelaxation/Soft/Slice.lean | 1,876 | 11a0fe4eb08852497d4a24edeb3395a9cee66f43028a5648dd956d2a17eb81a3
+  lean/KacRelaxation/Soft/SliceGeom.lean | 4,291 | f18483276a12424847458c14a35a54ab491b90acd4189b3a222e41d1263d53db
+  lean/KacRelaxation/Soft/SliceLaw.lean | 4,445 | 727adfb42f61bffd71f3684386b47ddd827930c7654039be8c1a5d89f8f12b8a
+  lean/KacRelaxation/Soft/SliceLimit.lean | 5,800 | de0509eab8fc4302481f600a5a74b137a49595f6c2d99a918adf12dd403e1f77
+  lean/KacRelaxation/Soft/SlicePoint.lean | 4,697 | 11ffd17a3f86d826682250875b508eebea43ae92cc32d2ac062804fd9868e453
+  lean/KacRelaxation/Soft/Slow.lean | 2,797 | cdbaa39b26297376d59d2cd1e6ed8738ab6a1084a9bacfdd8af2dec281bdf67b
+  lean/KacRelaxation/Soft/SmoothWeight.lean | 1,207 | 9deec2f85919a9466e96b5aee5309695c59c46d754ac4d7a9225803f410494c2
+  lean/KacRelaxation/Soft/Sobolev.lean | 4,784 | 412c36ec10c1c23a98695bbab68eb654a6ca67f98a4bf57c3f718b20379c8cb2
+  lean/KacRelaxation/Soft/Spectrum.lean | 3,805 | 1d96914ed03537ad530bd1493a626489e5eb42a7f32218a563fb3d8666de30cb
+  lean/KacRelaxation/Soft/SphereGreen.lean | 3,607 | 0edfcc44cbd47726ad9b7a291783be586cdc996e477cade8cfc5a812237bb959
+  lean/KacRelaxation/Soft/SphericalDensity.lean | 2,213 | 170f298a8a1b97f5b570040be8dcc6c3732f6783ed22a802b643514d7ba52f91
+  lean/KacRelaxation/Soft/Split.lean | 2,944 | eabef8c2d4b47294e50fe0215cd57f5f533a5231735f33bc6bac08b6da6f5f2a
+  lean/KacRelaxation/Soft/StaticFinish.lean | 5,308 | 2ee465848e5a343cfc2e9d9c6fc921bcfb5fa963cdb2687563e31eab911d3205
+  lean/KacRelaxation/Soft/StaticJoin.lean | 6,849 | 2f3780bc28dca59f14cc6df77b3b95a9c0ae1c1a3ad43f805ce9dda2bfb7b248
+  lean/KacRelaxation/Soft/StaticParts.lean | 1,884 | 338500bf22110fcb6a4137ed1556ee952c3660ff037942ca891049e40a85716e
+  lean/KacRelaxation/Soft/StaticPrep.lean | 2,175 | 5f1fa94ddfeba35d2e4a325facaa028a1d66464d02849a693f73d262122aa18e
+  lean/KacRelaxation/Soft/Strict.lean | 5,152 | 44642418d79a1f8b7623f610fdf46b6db9b302413e007651ae464c15b707e16f
+  lean/KacRelaxation/Soft/Sublevel.lean | 2,067 | a2f507ad40ff8982b127acb3af7b6607e266727705b50a062dc3f33f6cdbfe56
+  lean/KacRelaxation/Soft/SublevelProof.lean | 4,592 | ebd0affd269106c7c27c10b6f171496e37992ba239a43d303eaa92e39acc3f45
+  lean/KacRelaxation/Soft/SummableError.lean | 807 | 82ad3e4c9ec64ae2be99957a8d64322a1f873ae702af0df9b632aa0f5e2d395c
+  lean/KacRelaxation/Soft/Tag.lean | 1,261 | 0b63025db6d40b620bafc302e904bbb0a74f07c6a3c00ddc135ec11308473878
+  lean/KacRelaxation/Soft/TagBounds.lean | 10,918 | 3256c8ef6e0f4e9ac68b14feb40dee4c567d503d4fa7a6c497b320a43967b6e0
+  lean/KacRelaxation/Soft/TagDelta.lean | 4,786 | 7e66298c849b552fa41e384c938c12a3784b142715654924135c441dc55ee8c2
+  lean/KacRelaxation/Soft/TagEnergy.lean | 5,832 | 2df3b70a3fef8990680e0d8bd39c520ef68739ea12e3eddddc9bd8c2e1836789
+  lean/KacRelaxation/Soft/TagExchange.lean | 3,230 | fd4157ea9d0c31146c676b808720cfa66e2b805147d9824d43abb14ef3eb70d5
+  lean/KacRelaxation/Soft/TagInitial.lean | 4,572 | 77f0e2574130314180b95a7f7863eb717f79c84625bb81e0607a7c990933b114
+  lean/KacRelaxation/Soft/TagKernel.lean | 3,918 | 77cf3722dce9b9ab72fbf6c40b6b132388dd68fe1b8ba6e907a70bb757c5d9e8
+  lean/KacRelaxation/Soft/TagTV.lean | 7,540 | 2decd5e12612ef87d3a84d70104836cf16e9c1a3ba83ed7a23ec4a4ad7bdc861
+  lean/KacRelaxation/Soft/TagTests.lean | 6,918 | a01fc55c8e1c3774571b85526e74f4dbb0e995467607d31be5c705e1fa6062ec
+  lean/KacRelaxation/Soft/TagTime.lean | 8,150 | b73077999c15786d8d129392b9b8ec4a86e947116bb78159664d1145dc875086
+  lean/KacRelaxation/Soft/TagWeight.lean | 3,725 | 51cac878ecb466243839f420c59e2f78ec8cfcc641bb9717e3663d99ce74f950
+  lean/KacRelaxation/Soft/TailMass.lean | 7,048 | ea3485313f44ed820d50fc7082bb282beba953b04f5616470a0feda169bb1a0c
+  lean/KacRelaxation/Soft/TailTight.lean | 5,267 | b01aa0f013b378c7c36b9b3d617d97c59a2de54c7d034b711d6f30ec3306ca41
+  lean/KacRelaxation/Soft/Tangent.lean | 5,294 | 83374c4d0ef5e64fdbb7c16a2de922633a64077d9ae1f7a0e34b4fc5290c9582
+  lean/KacRelaxation/Soft/TestClosure.lean | 5,531 | eb25a6d2435ab24f5aac8ef889b4168aae82b5fbd47432cedca1dc57699651d3
+  lean/KacRelaxation/Soft/TestDomain.lean | 5,410 | 36822977da1809a1d514091719d33d85bfe8ce3185c52f24cb0767de8140c6f5
+  lean/KacRelaxation/Soft/TestMaster.lean | 5,324 | c83b92e8778f2bb4e714c5bd04b228efaf2690aa4acbd53ad9fba58897f1d02a
+  lean/KacRelaxation/Soft/ThermalEnvelope.lean | 4,434 | c4f88499e68d2ae3f46ff037ae561f802383a015a962456af30af8bc04a62c05
+  lean/KacRelaxation/Soft/ThinSet.lean | 5,475 | eb0276846dacdf64bc17321254e549655f70d276a1b4307a47a879c7223fae88
+  lean/KacRelaxation/Soft/Three.lean | 5,282 | 82da14e05547cd790319bf768675ea208f9c779319a8d944ff7bacf373dd3e69
+  lean/KacRelaxation/Soft/Total.lean | 4,022 | 6b22d7fb9a5eb4456ffa824410e15399ab122d3d5145720c3b0295e301daf94a
+  lean/KacRelaxation/Soft/Transfer.lean | 3,825 | 10ea5a67c0e898c68e1ccdfd20fe9706d9a9cef894ec9c7b29597cba146feee5
+  lean/KacRelaxation/Soft/Triangle.lean | 9,041 | 88e05637a22f120be3940a31105086f4bcf335c9fd885af8afdff68af3bd8a76
+  lean/KacRelaxation/Soft/Triples.lean | 1,942 | f01986bd823872f6796bd8ff68a921dacc4f11e8b25b14e05424dda4679a6cc2
+  lean/KacRelaxation/Soft/Typical.lean | 9,826 | 912baa83a7a9f33b7c937e2d0bebc92642bf71ea6fe76c22e37655e48b2554a5
+  lean/KacRelaxation/Soft/Uniform.lean | 1,541 | ab7ff3d9364031d22207f6ca489e55c823431b836df2bc968edb7b83e692d9c3
+  lean/KacRelaxation/Soft/WeightedLimit.lean | 3,095 | a9dc6f9024caaffd092cd61ab2c0b309f63b32fe8f49514b57a65f794fb78086
+  lean/KacRelaxation/Soft/WeightedSizes.lean | 4,523 | 7425b2c32e83c61b0b3faf0c359e4199a7351a875a8881e69dadbbef809e81c3
+  lean/KacRelaxation/Soft/Word.lean | 6,183 | cd0e48d565695104db80f53a653d30efd322691208cf210b8c7af2646180b73f
+  lean/KacRelaxation/Static.lean | 695 | f273a45d6a8b1595dc32230b81912bcbde0898d9f9551702d827b6a7cf35b277
+  lean/KacRelaxation/Steps.lean | 487 | 49d0a3744864aa85fb5312686f8bdb9da7acc741c63450639297073d9774c32d
+  lean/KacRelaxation/Tightening.lean | 493 | 6cd2ca8d85e6a62b20c2413e2f20e07399397896abf909f01dfca2931baa93ff
+  lean/KacRelaxation.lean | 100 | d0546996e86732da285a474b0bcee1fa4427caaa76fe3b7d458fcf37cb57603d
+  lean/PrintAxioms.lean | 1,170 | a9506270b5dcd9dbbb28b031acf33f8fcb2a58d8e1393ebe7c8fdbc5a1b7fc94
+  lean/README.md | 2,968 | 8d4674a7ce8d85a1e8ba1dd28ecdbcf08d3620c2a2806271ebcc5c56cbcb1a58
+  lean/RegistryChallenge.lean | 56,397 | b4ab9becd8cb8d64c7505fdcd55955b38698fb2ee3f3e4f4279a8086787ca8a4
+  lean/RegistrySolution.lean | 79 | 5e5f4030d2b63209173b17361c2b5434f2b5b1d1d63aea0cbf6bacc273bcf2f4
+  lean/WHAT_TO_READ.md | 18,125 | 16667cd778f5b65bf985c23147b61d969a628be6be36b1ba50e52e91e6c7b25a
+  lean/comparator/README.md | 1,854 | aaef2c8f03746aea2c8f29c50b99acaccea86be76aa0daa86f58280cb5174293
+  lean/comparator.json | 749 | 3f585175bea20bff8afab13c4b73261aa747db88793335443d0c668636be7500
+  lean/lake-manifest.json | 3,132 | 943ac5a35a85b750a2dc3f7de6ae405f0c2718812dd22007255a37ccfe55d25b
+  lean/lakefile.toml | 436 | 7f63935085446f5d74eb2649b0b041236c292dd81530c87ee10fc259273958a6
+  lean/lean-toolchain | 25 | 8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205
+  lean/scripts/audit.py | 3,976 | 9972266bc1f12651faa381232a9c72026b524bd15d56f1f407dfda88504c6893
+  lean/scripts/check.sh | 646 | 8a886000f2564b636dc89e5213069a6a09bca57dbc0eced069ef0ed019773aef
+
+Cryptographic Proof Files in This Folder
+----------------------------------------
+- RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 a9f3c5c65b7c59ee6a22fe2d949f22d8eb2d5892ccaaa5b7900798678a62e136) at 2027-01-01 03:52:14 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 a9f3c5c65b7c59ee6a22fe2d949f22d8eb2d5892ccaaa5b7900798678a62e136) — Pending Bitcoin confirmation — submitted 2027-01-01 03:52 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+
+How Anyone Can Independently Verify This Proof
+----------------------------------------------
+
+1. Check that the artifact files match the signed manifest:
+   (cd ../.. && sha256sum -c timestamps/lean_v1/SHA256SUMS.txt)
+2. Verify the OpenTimestamps Bitcoin proof (no installation required):
+   - Drag and drop SHA256SUMS.txt and SHA256SUMS.txt.ots onto https://opentimestamps.org
+   - Or from the command line (opentimestamps-client):
+     ots verify SHA256SUMS.txt.ots
+3. Verify the instant RFC 3161 UTC timestamp with standard OpenSSL:
+   openssl ts -verify -in SHA256SUMS.txt.tsr -data SHA256SUMS.txt -CAfile /etc/ssl/certs/ca-certificates.crt
+   openssl ts -reply -in SHA256SUMS.txt.tsr -text
